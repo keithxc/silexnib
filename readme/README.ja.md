@@ -80,8 +80,8 @@
 
 ## ダウンロード・Nix バイナリ導入
 
-- **iPad / iPhone**：Apple App Store / TestFlight（**SilexNib**）
-- **macOS / Linux（x86_64・`glibc >= 2.39`）**：[GitHub Releases](https://github.com/keithxc/silexnib/releases) から `.dmg` / `.zip` および `.deb` / `.rpm` / `.pkg.tar.zst` / `.AppImage` / `.flatpak` / `.tar.gz` を配布
+- **iPad / iPhone（ユニバーサルわずか `3.8 MB`）**：[Apple App Store](https://apps.apple.com/developer/id6810277149)（**SilexNib**）
+- **macOS / Linux（x86_64・`glibc >= 2.39`）**：[GitHub Releases](https://github.com/keithxc/silexnib/releases) から macOS `.dmg`（`58 MB`）/ `.zip`（`44 MB`・Nix 版アプリ本体 `4.6 MB`）および Linux ネイティブ版（`7.9 MB` バイナリ、`.deb` / `.rpm` / `.pkg.tar.zst` / `.AppImage` / `.flatpak` / `.tar.gz`）を配布
 - **NixOS / nix-darwin / Home Manager**：`nix run github:keithxc/silexnib`（`nixosModules.silex` / `darwinModules.silex` / `homeManagerModules.silex` 対応）
 - **ライセンス**：無料プロプライエタリ（[LICENSE](../LICENSE)）・サードパーティ表記（[THIRD_PARTY_LICENSES.md](../THIRD_PARTY_LICENSES.md)）
 - お問い合わせ・バグ報告：[GitHub Issues](https://github.com/keithxc/silexnib/issues)

@@ -80,8 +80,8 @@ SilexNib 앱 바이너리는 무료로 배포(소스 비공개)되지만, **필�
 
 ## 다운로드 및 Nix 바이너리 설치
 
-- **iPad / iPhone**: Apple App Store / TestFlight(**SilexNib**)
-- **macOS / Linux (x86_64, `glibc >= 2.39`)**: [GitHub Releases](https://github.com/keithxc/silexnib/releases)에서 `.dmg` / `.zip` 및 `.deb` / `.rpm` / `.pkg.tar.zst` / `.AppImage` / `.flatpak` / `.tar.gz` 제공
+- **iPad / iPhone (유니버설 단 `3.8 MB`)**: [Apple App Store](https://apps.apple.com/developer/id6810277149)(**SilexNib**)
+- **macOS / Linux (x86_64, `glibc >= 2.39`)**: [GitHub Releases](https://github.com/keithxc/silexnib/releases)에서 macOS `.dmg`(`58 MB`) / `.zip`(`44 MB`, Nix 앱 바이너리 `4.6 MB`) 및 Linux 네이티브 패키지(`7.9 MB` 바이너리, `.deb` / `.rpm` / `.pkg.tar.zst` / `.AppImage` / `.flatpak` / `.tar.gz`) 제공
 - **NixOS / nix-darwin / Home Manager**: `nix run github:keithxc/silexnib` (`nixosModules.silex`, `darwinModules.silex`, `homeManagerModules.silex` 지원)
 - **라이선스**: 무료 독점 바이너리([LICENSE](../LICENSE)) 및 서드파티 고지([THIRD_PARTY_LICENSES.md](../THIRD_PARTY_LICENSES.md))
 - 버그 제보 및 제안: [GitHub Issues](https://github.com/keithxc/silexnib/issues)

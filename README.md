@@ -58,7 +58,8 @@ Measured on the **exact same 2,383-file / 1.88 GB local vault** (`1,134` Markdow
 | **Proportional RAM (PSS)** | **164.5 MB** | **91.2 MB** | 625.2 MB | **3.8×–6.9× lower** |
 | **Private Dirty RAM** | **146.8 MB** | **66.7 MB** | 442.2 MB | **3.0×–6.6× lower** |
 | **OS Threads / Open FDs** | **17 / 40** | **15 / 33** | 116 / 302 | **6.8×–7.6× fewer** |
-| **App + Runtime Footprint** | **7.9 MB** (`5.9 MB` bin) | — | 341 MB (`26 MB` + `315 MB` Electron) | **43× smaller** |
+| **Desktop App + Runtime Footprint** | **7.9 MB** (`5.9 MB` bin) | **4.6 MB** (macOS bin) | 341 MB (`26 MB` + `315 MB` Electron) | **43× smaller** |
+| **Install Package Size** | **3.8 MB** (iPad + iPhone App Store) | **44 MB** `.zip` / **58 MB** `.dmg` (self-contained macOS) | — | **Ultra-lightweight** |
 | **Quick Switcher (`Cmd/Ctrl+P`)** | **0.84 ms** (M4) / **1.49 ms** (Ryzen 7) | — | — | Sub-millisecond |
 | **Global Full-Text Search (1,134 `.md`)** | **2.76 ms** (M4) / **8.62 ms** (Ryzen 7) | — | — | Instant |
 | **Open EPUB 3 Book / Chapter Decode** | **0.31 ms** / **0.07 ms** (M4) | — | — | Pure native C++20 |
@@ -170,8 +171,8 @@ We warmly encourage other Markdown editors, handwriting apps, sync tools, and co
 ## Downloads & Nix Binary Installation
 
 - **Product Website & Interactive Download Hub**: **[keithxc.github.io/silexnib](https://keithxc.github.io/silexnib/#download)**
-- **iPad & iPhone**: Available on the **[Apple App Store](https://apps.apple.com/developer/id6810277149)** (**SilexNib**)
-- **macOS (Apple Silicon)**: Download signed `.dmg` or `.zip` from **[GitHub Releases](https://github.com/keithxc/silexnib/releases)**
+- **iPad & iPhone (Universal `3.8 MB`)**: Available on the **[Apple App Store](https://apps.apple.com/developer/id6810277149)** (**SilexNib**) — only **`3.8 MB`** for full Markdown, Books EPUB 3, PDF editor, Metal Apple Pencil handwriting & mTLS 1.3 sync
+- **macOS (Apple Silicon)**: Download signed self-contained `.dmg` (`58 MB`) or `.zip` (`44 MB`) from **[GitHub Releases](https://github.com/keithxc/silexnib/releases)** (`4.6 MB` app binary via Nix)
 - **Linux (x86_64, `glibc >= 2.39`)**: Download native packages from **[GitHub Releases](https://github.com/keithxc/silexnib/releases)**:
   - **Debian / Ubuntu / Mint / Pop!_OS**: `silex_<ver>_amd64.deb` (`sudo apt install ./silex_<ver>_amd64.deb`)
   - **Fedora / openSUSE / RHEL / Bazzite**: `silex-<ver>.x86_64.rpm` (`sudo dnf install ./silex-<ver>.x86_64.rpm`)

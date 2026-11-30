@@ -122,9 +122,9 @@
             <div class="metric-sub" data-i18n="m3.sub">Direct LAN / Tailscale mTLS 1.3 mesh</div>
           </div>
           <div class="metric-card">
-            <div class="metric-val">7.9 MB</div>
-            <div class="metric-label" data-i18n="m4.label">Native Footprint</div>
-            <div class="metric-sub" data-i18n="m4.sub">43× smaller than Electron (341 MB)</div>
+            <div class="metric-val">3.8 MB</div>
+            <div class="metric-label" data-i18n="m4.label">iPad &amp; iPhone App Size</div>
+            <div class="metric-sub" data-i18n="m4.sub">Universal iOS · 4.6 MB macOS · 7.9 MB Linux bin</div>
           </div>
         </div>
       </div>
@@ -399,11 +399,18 @@
                 <td><span class="delta-pill">6.8×–7.6× fewer</span></td>
               </tr>
               <tr>
-                <th scope="row">App + Runtime Footprint</th>
+                <th scope="row">Desktop App + Runtime Footprint</th>
                 <td><span><strong>7.9 MB</strong> (5.9 MB bin)</span></td>
-                <td>—</td>
+                <td><span><strong>4.6 MB</strong> macOS bin</span></td>
                 <td>341 MB (26 MB + 315 MB)</td>
                 <td><span class="delta-pill">43× smaller</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Install Package Size</th>
+                <td><span><strong>3.8 MB</strong> (iPad + iPhone)</span></td>
+                <td><span><strong>44 MB</strong> .zip / <strong>58 MB</strong> .dmg</span></td>
+                <td>—</td>
+                <td><span class="delta-pill">Ultra-lightweight</span></td>
               </tr>
               <tr>
                 <th scope="row">Quick Switcher (Cmd/Ctrl+P)</th>
@@ -450,24 +457,24 @@
 
         <div class="cards-4 reveal">
           <div class="info-card">
-            <span class="tag">macOS</span>
+            <span class="tag">macOS · 4.6 MB bin</span>
             <h3>Apple Silicon Native</h3>
-            <p>C++20 + Qt 6 + AppKit + PDFKit. Embedded Liquid Glass titlebar chrome, native IME, mouse/KB <code>.snb</code> editing, and menu-bar background sync.</p>
+            <p>C++20 + Qt 6 + AppKit + PDFKit. Embedded Liquid Glass titlebar chrome, native IME, mouse/KB <code>.snb</code> editing, and menu-bar sync (44 MB <code>.zip</code> / 58 MB <code>.dmg</code> self-contained).</p>
           </div>
           <div class="info-card">
-            <span class="tag">Linux</span>
+            <span class="tag">Linux · 7.9 MB bin</span>
             <h3>Wayland &amp; X11 Parity</h3>
             <p>C++20 + Qt 6 + Apache-2.0 PDFium. Frameless chrome, Fcitx5 CJK IME, 67 MB systemd sync daemon, and DEB/RPM/Arch/AppImage/Flatpak/Nix.</p>
           </div>
           <div class="info-card">
-            <span class="tag warm">iPadOS</span>
+            <span class="tag warm">iPadOS · 3.8 MB</span>
             <h3>Flagship Apple Pencil</h3>
-            <p>C++20 + Swift + UIKit + triple-buffered Metal (~0% idle CPU) + TextKit 2 + PDFKit. Full handwriting, Live Preview, EPUB 3, PDF ink, and QR sync.</p>
+            <p>Only <strong>3.8 MB</strong> universal App Store binary: C++20 + Swift + UIKit + triple-buffered Metal (~0% idle CPU) + TextKit 2 + PDFKit. Full handwriting, EPUB 3, PDF ink &amp; QR sync.</p>
           </div>
           <div class="info-card">
-            <span class="tag warm">iOS</span>
+            <span class="tag warm">iOS · 3.8 MB</span>
             <h3>One-Handed iPhone</h3>
-            <p>Compact Markdown &amp; Daily Notes authoring, full offline EPUB/PDF library, QR sync, and strict view-only <code>.snb</code> inspection with PDF/<code>.xopp</code> export.</p>
+            <p>Same <strong>3.8 MB</strong> universal binary: compact Markdown &amp; Daily Notes authoring, full offline EPUB/PDF library, QR sync, and strict view-only <code>.snb</code> inspection with PDF/<code>.xopp</code> export.</p>
           </div>
         </div>
       </div>
@@ -535,18 +542,18 @@
               <div class="panel-inner">
                 <div class="dl-grid">
                   <div class="dl-card">
-                    <h4>Apple Silicon Installer <span class="dl-meta">.dmg</span></h4>
-                    <p>Drag-and-drop <code>Silex.app</code> for macOS arm64 (M1–M5). Native AppKit chrome, PDFKit annotations, and menu-bar background sync.</p>
+                    <h4>Apple Silicon Installer <span class="dl-meta">.dmg · 58 MB</span></h4>
+                    <p>Self-contained drag-and-drop <code>Silex.app</code> (bundles Qt 6) for macOS arm64 (M1–M5). Native AppKit chrome, PDFKit annotations, and menu-bar background sync.</p>
                     <a class="btn primary" href="https://github.com/keithxc/silexnib/releases">Download macOS .dmg</a>
                   </div>
                   <div class="dl-card">
-                    <h4>Portable App Archive <span class="dl-meta">.zip</span></h4>
-                    <p>Standalone compressed <code>Silex.app</code> bundle with SHA-256 verification for automated deployment or nix-darwin.</p>
+                    <h4>Portable App Archive <span class="dl-meta">.zip · 44 MB</span></h4>
+                    <p>Self-contained compressed <code>Silex.app</code> bundle with SHA-256 verification for automated deployment or direct install.</p>
                     <a class="btn" href="https://github.com/keithxc/silexnib/releases">Download macOS .zip</a>
                   </div>
                   <div class="dl-card">
-                    <h4>nix-darwin Flake <span class="dl-meta">Prebuilt</span></h4>
-                    <p>Run directly or declare per-vault sync circles in your <code>flake.nix</code> without compiling Qt or C++ from source.</p>
+                    <h4>nix-darwin Flake <span class="dl-meta">4.6 MB App</span></h4>
+                    <p>Uses shared Nix Qt 6 (only <code>4.6 MB</code> app binary). Run directly or declare per-vault sync circles in your <code>flake.nix</code> with zero compilation.</p>
                     <div class="cmd-box">
                       <code>nix run github:keithxc/silexnib</code>
                       <button type="button" class="copy-btn" data-copy="nix run github:keithxc/silexnib" data-i18n="dl.copy">Copy</button>
@@ -622,8 +629,8 @@
               <div class="panel-inner">
                 <div class="dl-grid">
                   <div class="dl-card">
-                    <h4>iPad &amp; iPhone Universal App <span class="dl-meta warm">App Store</span></h4>
-                    <p>One universal pure-native binary: flagship Metal Apple Pencil notebooks on iPad + one-handed Markdown, Books, PDF, and QR mTLS 1.3 sync on iPhone.</p>
+                    <h4>iPad &amp; iPhone Universal App <span class="dl-meta warm">3.8 MB · App Store</span></h4>
+                    <p>Only <strong>3.8 MB</strong> for both iPad and iPhone: flagship Metal Apple Pencil notebooks, Live Preview Markdown, EPUB 3 reader, ISO 32000-1 PDF editor, and QR mTLS 1.3 sync.</p>
                     <a class="btn primary" href="https://apps.apple.com/developer/id6810277149">View on Apple App Store</a>
                   </div>
                   <div class="dl-card">

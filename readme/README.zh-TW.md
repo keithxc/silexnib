@@ -51,7 +51,7 @@
   <img src="../docs/assets/benchmark-obsidian-vs-silex.svg" width="100%" alt="SilexNib vs Obsidian 實測效能對比" />
 </p>
 
-- **記憶體與程序**：桌面 GUI 僅 **1 個程序、RSS 202.9 MB、PSS 164.5 MB**（背景同步模式 PSS 僅 **91.2 MB** / Private Dirty **66.7 MB**），對比 Obsidian 1.13.7（Electron 43）的 **7 個程序、RSS 1,039.4 MB、PSS 625.2 MB**，記憶體低 **3.8–6.9 倍**，安裝體積小 **43 倍**（`7.9 MB` vs `341 MB`）。
+- **記憶體與安裝體積**：桌面 GUI 僅 **1 個程序、RSS 202.9 MB、PSS 164.5 MB**（背景同步模式 PSS 僅 **91.2 MB** / Private Dirty **66.7 MB**），對比 Obsidian 1.13.7（Electron 43）的 **7 個程序、RSS 1,039.4 MB、PSS 625.2 MB**，記憶體低 **3.8–6.9 倍**；**iPad / iPhone 通用 App 安裝包僅 `3.8 MB`**，macOS 原生執行檔 **`4.6 MB`**（獨立 `.zip` `44 MB` / `.dmg` `58 MB`），Linux 原生套件 **`7.9 MB`**（對比 Electron `341 MB` 精簡 **43 倍**）。
 - **操作延遲**：快速切換 `0.84 ms`、全庫全文搜尋 `2.76 ms`、開啟 EPUB 3 電子書 `0.31 ms`、載入 592 本書架 `41.7 ms`、6 裝置端對端即時同步 `< 400 ms`。
 
 ---
@@ -130,8 +130,8 @@ SilexNib 應用程式免費提供使用（程式碼不開源），但**底層手
 
 ## 下載、Nix 二進位安裝與回饋
 
-- **iPad / iPhone**：透過 Apple App Store / TestFlight 安裝 **SilexNib**
-- **macOS（Apple Silicon）**：前往 **[GitHub Releases](https://github.com/keithxc/silexnib/releases)** 下載 `.dmg` 或 `.zip`
+- **iPad / iPhone（雙平台通用僅 `3.8 MB`）**：透過 **[Apple App Store](https://apps.apple.com/developer/id6810277149)** 安裝 **SilexNib**
+- **macOS（Apple Silicon）**：前往 **[GitHub Releases](https://github.com/keithxc/silexnib/releases)** 下載獨立 `.dmg`（`58 MB`）或 `.zip`（`44 MB`），透過 Nix 安裝僅 `4.6 MB` 執行檔
 - **Linux（x86_64，`glibc >= 2.39`）**：前往 **[GitHub Releases](https://github.com/keithxc/silexnib/releases)** 下載各發行版原生套件：
   - **Debian / Ubuntu / Mint / Pop!_OS**：`silex_<ver>_amd64.deb`
   - **Fedora / openSUSE / RHEL / Bazzite**：`silex-<ver>.x86_64.rpm`

@@ -80,8 +80,8 @@ Andere Apps und Konverter sind herzlich eingeladen, `ILP1` und `*.snb/` zu unter
 
 ## Downloads & Nix-Binärinstallation
 
-- **iPad / iPhone**: Apple App Store / TestFlight (**SilexNib**)
-- **macOS / Linux (x86_64, `glibc >= 2.39`)**: `.dmg` / `.zip` sowie `.deb`, `.rpm`, `.pkg.tar.zst`, `.AppImage`, `.flatpak` und `.tar.gz` über [GitHub Releases](https://github.com/keithxc/silexnib/releases)
+- **iPad / iPhone (Universal nur `3,8 MB`)**: [Apple App Store](https://apps.apple.com/developer/id6810277149) (**SilexNib**)
+- **macOS / Linux (x86_64, `glibc >= 2.39`)**: macOS `.dmg` (`58 MB`) / `.zip` (`44 MB`, `4,6 MB` App-Binärdatei via Nix) sowie Linux-Pakete (`7,9 MB` native Binärdatei; `.deb`, `.rpm`, `.pkg.tar.zst`, `.AppImage`, `.flatpak`, `.tar.gz`) über [GitHub Releases](https://github.com/keithxc/silexnib/releases)
 - **NixOS / nix-darwin / Home Manager**: `nix run github:keithxc/silexnib` (inkl. `nixosModules.silex`, `darwinModules.silex`, `homeManagerModules.silex`)
 - **Lizenz**: Kostenlose proprietäre Binärpakete ([LICENSE](../LICENSE)), Drittanbieter-Hinweise in [THIRD_PARTY_LICENSES.md](../THIRD_PARTY_LICENSES.md)
 - Feedback & Fehlerberichte: [GitHub Issues](https://github.com/keithxc/silexnib/issues)
