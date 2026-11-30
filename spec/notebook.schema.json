@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://keithxc.github.io/silexnib/spec/notebook.schema.json",
+  "title": "SilexNib Notebook Manifest (notebook.json)",
+  "description": "Schema for <notebook>.snb/notebook.json (v1.1, CC0 1.0 Public Domain).",
+  "type": "object",
+  "required": ["format", "version", "id", "title", "pages"],
+  "properties": {
+    "format": {
+      "const": "silex-notebook"
+    },
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 512
+    },
+    "coverColor": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$"
+    },
+    "defaultPreset": {
+      "type": "string",
+      "enum": ["A5", "B5", "A4", "iPad3x4"]
+    },
+    "defaultLandscape": {
+      "type": "boolean",
+      "default": false
+    },
+    "defaultPaperStyle": {
+      "type": "string",
+      "enum": ["grid", "ruled", "dotted", "blank"]
+    },
+    "defaultBgArgb": {
+      "oneOf": [
+        { "type": "string", "pattern": "^(0[xX]|#)?[0-9A-Fa-f]{8}$" },
+        { "type": "integer", "minimum": 0, "maximum": 4294967295 }
+      ]
+    },
+    "updatedHlcMs": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "pages": {
+      "type": "array",
+      "maxItems": 16384,
+      "items": {
+        "type": "object",
+        "required": ["id", "file", "orderKey", "createdHlcMs", "orderUpdatedHlcMs"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[^/\\\\]+$"
+          },
+          "file": {
+            "type": "string",
+            "pattern": "^pages/(?!.*\\.\\.)[^/\\\\\\x00-\\x1f]+\\.[iI][lL][pP]$"
+          },
+          "orderKey": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "createdHlcMs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "orderUpdatedHlcMs": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "deletedPages": {
+      "type": "array",
+      "maxItems": 65536,
+      "items": {
+        "type": "object",
+        "required": ["id", "deletedHlcMs"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+          "deletedHlcMs": { "type": "integer", "minimum": 0 }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

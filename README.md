@@ -57,7 +57,7 @@
 
 ### 1. Local Markdown, Daily Notes & Plain Text
 - Pure-native **Live Preview** editing (headings, callouts, GFM tables, syntax-highlighted code blocks, wikilinks `[[path|alias]]`, checklists, and automatic link rewriting on rename).
-- Drop-in Daily Notes (`00_inbox/daily/YYYY-MM-DD.md` + template expansion).
+- Drop-in Daily Notes (`00_journal/YYYY/YYYY-MM-DD.md` + optional `00_journal/template.md` expansion).
 - Portable per-note assets (`./<note_stem>.assets/`) that automatically move/rename alongside the note.
 - Fast global filename + full-text search and native syntax highlighting for 26+ programming & config languages.
 
@@ -80,9 +80,10 @@
 
 While SilexNib's application binaries are distributed free of charge with proprietary source code, **the handwriting file formats (`ILP1` `*.ilp` and `*.snb/`) are completely open and dedicated to the Public Domain ([CC0 1.0](LICENSE-SPEC))**.
 
-- Full binary & JSON specification: **[`spec/FORMAT.md`](spec/FORMAT.md)**
-- Single-header pure C99 codec & CRDT merger (`stb` style, zero dependencies): **[`spec/ilp1.h`](spec/ilp1.h)** (tests: [`spec/ilp1_test.c`](spec/ilp1_test.c))
-- Zero-dependency Python 3 reference parser & inspector: **[`spec/ilp1_tool.py`](spec/ilp1_tool.py)**
+- Full binary & JSON specification (v1.1): **[`spec/FORMAT.md`](spec/FORMAT.md)** + JSON Schema **[`spec/notebook.schema.json`](spec/notebook.schema.json)**
+- Single-header pure C99 `ILP1` page codec & CRDT merger (`stb` style, zero dependencies): **[`spec/ilp1.h`](spec/ilp1.h)** (tests: [`spec/ilp1_test.c`](spec/ilp1_test.c))
+- Single-header pure C99 `*.snb/` notebook manifest codec & CRDT merger (`stb` style, zero dependencies): **[`spec/snb.h`](spec/snb.h)** (tests: [`spec/snb_test.c`](spec/snb_test.c))
+- Zero-dependency Python 3 CLI & library (`inspect`, `snb-create`, `snb-validate`, `snb-merge`, `snb-export-svg`, `snb-export-xopp`): **[`spec/ilp1_tool.py`](spec/ilp1_tool.py)**
 
 We warmly encourage other Markdown editors, handwriting apps, sync tools, and converters to read, write, and interoperate with `ILP1` and `*.snb/`!
 

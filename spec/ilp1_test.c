@@ -159,6 +159,43 @@ static int run_unit_tests(void) {
         CHECK(dec.stroke_count == 2 && dec.tombstone_count == 2);
     }
 
+    /* 4. Non-finite / out-of-bounds float rejection + equal-HLC deterministic tie-breaker */
+    {
+        ilp1_page bad;
+        uint8_t *mut = (uint8_t *)malloc(len_a);
+        CHECK(mut != NULL);
+        memcpy(mut, raw_a, len_a);
+        /* Set page_width_pt = NaN (0x7FC00000) */
+        mut[8] = 0x00; mut[9] = 0x00; mut[10] = 0xC0; mut[11] = 0x7F;
+        CHECK(ilp1_decode(mut, len_a, &bad) == ILP1_ERR_INVALID_DATA);
+        /* Set page_width_pt = 99999.0f (> 8192) */
+        memcpy(mut, raw_a, len_a);
+        {
+            float huge = 99999.0f;
+            memcpy(mut + 8, &huge, sizeof(huge));
+        }
+        CHECK(ilp1_decode(mut, len_a, &bad) == ILP1_ERR_INVALID_DATA);
+        free(mut);
+
+        /* Equal offset_updated_hlc_ms tie-breaker must remain strictly commutative */
+        ilp1_stroke sa = s_in[0], sb = s_in[0];
+        ilp1_page pa, pb, m1, m2;
+        uint8_t *b1 = NULL, *b2 = NULL;
+        size_t l1 = 0, l2 = 0;
+        sa.offset_updated_hlc_ms = 5000; sa.offset_x = 12.0f; sa.base_width_pt = 2.0f;
+        sb.offset_updated_hlc_ms = 5000; sb.offset_x = 12.0f; sb.base_width_pt = 3.5f;
+        ilp1_page_init(&pa); pa.strokes = &sa; pa.stroke_count = 1;
+        ilp1_page_init(&pb); pb.strokes = &sb; pb.stroke_count = 1;
+        CHECK(ilp1_merge(&pa, &pb, &m1) == ILP1_OK);
+        CHECK(ilp1_merge(&pb, &pa, &m2) == ILP1_OK);
+        CHECK(m1.strokes[0].base_width_pt == 3.5f && m2.strokes[0].base_width_pt == 3.5f);
+        CHECK(ilp1_encode(&m1, &b1, &l1) == ILP1_OK);
+        CHECK(ilp1_encode(&m2, &b2, &l2) == ILP1_OK);
+        CHECK(l1 == l2 && memcmp(b1, b2, l1) == 0);
+        ilp1_free(b1); ilp1_free(b2);
+        ilp1_page_free(&m1); ilp1_page_free(&m2);
+    }
+
     ilp1_free(raw_a);
     ilp1_free(raw_ab);
     ilp1_free(raw_ba);

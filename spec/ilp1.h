@@ -40,9 +40,14 @@ extern "C" {
 
 #define ILP1_MAX_STROKES            500000u
 #define ILP1_MAX_POINTS             500000u
+#define ILP1_MAX_TOTAL_POINTS       2000000u
 #define ILP1_MAX_TEXT_BLOCKS        100000u
 #define ILP1_MAX_TEXT_BYTES         (4u * 1024u * 1024u)
+#define ILP1_MAX_TOTAL_TEXT_BYTES   (16u * 1024u * 1024u)
 #define ILP1_MAX_TOMBSTONES         500000u
+#define ILP1_MIN_PAGE_PT            32.0f
+#define ILP1_MAX_PAGE_PT            8192.0f
+#define ILP1_MAX_COORD_ABS          100000.0f
 #define ILP1_STROKE_FLAG_HIGHLIGHTER 1u
 
 typedef enum ilp1_paper_style {
@@ -58,7 +63,8 @@ typedef enum ilp1_status {
     ILP1_ERR_LIMIT_EXCEEDED = -5,
     ILP1_ERR_NOMEM = -6,
     ILP1_ERR_OVERFLOW = -7,
-    ILP1_ERR_BUFFER_TOO_SMALL = -8
+    ILP1_ERR_BUFFER_TOO_SMALL = -8,
+    ILP1_ERR_INVALID_DATA = -9
 } ilp1_status;
 
 typedef struct ilp1_point { float x, y, pressure; } ilp1_point;
@@ -114,6 +120,7 @@ ILP1_API ilp1_status ilp1_merge(const ilp1_page *a, const ilp1_page *b, ilp1_pag
 
 #ifdef ILP1_IMPLEMENTATION
 
+#include <math.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -164,6 +171,34 @@ static void ilp1__put_f32(uint8_t *p, float f) {
     memcpy(&bits, &f, sizeof(bits));
     ilp1__put_u32(p, bits);
 }
+static float ilp1__clampf(float v, float lo, float hi) {
+    return (v < lo) ? lo : ((v > hi) ? hi : v);
+}
+static int ilp1__cmp_f32(float a, float b) {
+    return (a < b) ? -1 : ((a > b) ? 1 : 0);
+}
+static int ilp1__stroke_rival_wins(const ilp1_stroke *cur, const ilp1_stroke *cand) {
+    int c;
+    if (cand->offset_updated_hlc_ms != cur->offset_updated_hlc_ms) {
+        return cand->offset_updated_hlc_ms > cur->offset_updated_hlc_ms;
+    }
+    if ((c = ilp1__cmp_f32(cand->offset_x, cur->offset_x)) != 0) return c > 0;
+    if ((c = ilp1__cmp_f32(cand->offset_y, cur->offset_y)) != 0) return c > 0;
+    if ((c = ilp1__cmp_f32(cand->base_width_pt, cur->base_width_pt)) != 0) return c > 0;
+    if (cand->argb_color != cur->argb_color) return cand->argb_color > cur->argb_color;
+    return cand->point_count > cur->point_count;
+}
+static int ilp1__text_rival_wins(const ilp1_text_block *cur, const ilp1_text_block *cand) {
+    if (cand->updated_hlc_ms != cur->updated_hlc_ms) {
+        return cand->updated_hlc_ms > cur->updated_hlc_ms;
+    }
+    if (cand->text_len != cur->text_len) return cand->text_len > cur->text_len;
+    if (cand->text_len > 0 && cand->text && cur->text) {
+        int c = memcmp(cand->text, cur->text, (size_t)cand->text_len);
+        if (c != 0) return c > 0;
+    }
+    return cand->argb_color > cur->argb_color;
+}
 static int ilp1__cmp_u64(uint64_t a, uint64_t b) { return (a < b) ? -1 : ((a > b) ? 1 : 0); }
 static int ilp1__cmp_id(uint64_t a_hi, uint64_t a_lo, uint64_t b_hi, uint64_t b_lo) {
     int c = ilp1__cmp_u64(a_hi, b_hi);
@@ -212,6 +247,11 @@ ILP1_API ilp1_status ilp1_decode(const uint8_t *data, size_t len, ilp1_page *out
     memset(&tmp, 0, sizeof(tmp));
     tmp.page_width_pt  = ilp1__f32(data + 8);
     tmp.page_height_pt = ilp1__f32(data + 12);
+    if (!isfinite(tmp.page_width_pt) || !isfinite(tmp.page_height_pt) ||
+        tmp.page_width_pt < ILP1_MIN_PAGE_PT || tmp.page_width_pt > ILP1_MAX_PAGE_PT ||
+        tmp.page_height_pt < ILP1_MIN_PAGE_PT || tmp.page_height_pt > ILP1_MAX_PAGE_PT) {
+        return ILP1_ERR_INVALID_DATA;
+    }
     style              = ilp1__u32(data + 16);
     tmp.paper_style    = (style > (uint32_t)ILP1_PAPER_BLANK) ? (uint32_t)ILP1_PAPER_BLANK : style;
     tmp.bg_argb        = ilp1__u32(data + 20);
@@ -223,6 +263,7 @@ ILP1_API ilp1_status ilp1_decode(const uint8_t *data, size_t len, ilp1_page *out
     }
 
     if (s_cnt > 0) {
+        uint64_t total_points = 0;
         if (!ilp1__mul_sz((size_t)s_cnt, ILP1_STROKE_HEADER_SIZE, &need) || need > len - pos) {
             err = ILP1_ERR_TRUNCATED; goto fail;
         }
@@ -244,7 +285,15 @@ ILP1_API ilp1_status ilp1_decode(const uint8_t *data, size_t len, ilp1_page *out
             s->offset_updated_hlc_ms = ilp1__u64(data + pos + 44);
             p_cnt = ilp1__u32(data + pos + 52);
             pos += ILP1_STROKE_HEADER_SIZE;
-            if (p_cnt > ILP1_MAX_POINTS) { err = ILP1_ERR_LIMIT_EXCEEDED; goto fail; }
+            if (!isfinite(s->base_width_pt) || !isfinite(s->offset_x) || !isfinite(s->offset_y) ||
+                fabsf(s->offset_x) > ILP1_MAX_COORD_ABS || fabsf(s->offset_y) > ILP1_MAX_COORD_ABS) {
+                err = ILP1_ERR_INVALID_DATA; goto fail;
+            }
+            s->base_width_pt = ilp1__clampf(s->base_width_pt, 0.1f, 200.0f);
+            if (p_cnt > ILP1_MAX_POINTS || (uint64_t)p_cnt > (uint64_t)ILP1_MAX_TOTAL_POINTS - total_points) {
+                err = ILP1_ERR_LIMIT_EXCEEDED; goto fail;
+            }
+            total_points += (uint64_t)p_cnt;
             if (!ilp1__mul_sz((size_t)p_cnt, ILP1_POINT_SIZE, &need) || need > len - pos) {
                 err = ILP1_ERR_TRUNCATED; goto fail;
             }
@@ -253,15 +302,23 @@ ILP1_API ilp1_status ilp1_decode(const uint8_t *data, size_t len, ilp1_page *out
                 if (!s->points) { err = ILP1_ERR_NOMEM; goto fail; }
                 s->point_count = p_cnt;
                 for (k = 0; k < p_cnt; ++k, pos += ILP1_POINT_SIZE) {
-                    s->points[k].x = ilp1__f32(data + pos);
-                    s->points[k].y = ilp1__f32(data + pos + 4);
-                    s->points[k].pressure = ilp1__f32(data + pos + 8);
+                    float px = ilp1__f32(data + pos);
+                    float py = ilp1__f32(data + pos + 4);
+                    float pr = ilp1__f32(data + pos + 8);
+                    if (!isfinite(px) || !isfinite(py) || !isfinite(pr) ||
+                        fabsf(px) > ILP1_MAX_COORD_ABS || fabsf(py) > ILP1_MAX_COORD_ABS) {
+                        err = ILP1_ERR_INVALID_DATA; goto fail;
+                    }
+                    s->points[k].x = px;
+                    s->points[k].y = py;
+                    s->points[k].pressure = ilp1__clampf(pr, 0.0f, 2.0f);
                 }
             }
         }
     }
 
     if (t_cnt > 0) {
+        uint64_t total_text_bytes = 0;
         if (!ilp1__mul_sz((size_t)t_cnt, ILP1_TEXT_BLOCK_HEADER_SIZE, &need) || need > len - pos) {
             err = ILP1_ERR_TRUNCATED; goto fail;
         }
@@ -282,7 +339,16 @@ ILP1_API ilp1_status ilp1_decode(const uint8_t *data, size_t len, ilp1_page *out
             tb->argb_color = ilp1__u32(data + pos + 40);
             ulen = ilp1__u32(data + pos + 44);
             pos += ILP1_TEXT_BLOCK_HEADER_SIZE;
-            if (ulen > ILP1_MAX_TEXT_BYTES) { err = ILP1_ERR_LIMIT_EXCEEDED; goto fail; }
+            if (!isfinite(tb->x) || !isfinite(tb->y) || !isfinite(tb->width) || !isfinite(tb->font_size_pt) ||
+                fabsf(tb->x) > ILP1_MAX_COORD_ABS || fabsf(tb->y) > ILP1_MAX_COORD_ABS) {
+                err = ILP1_ERR_INVALID_DATA; goto fail;
+            }
+            tb->width = ilp1__clampf(tb->width, 16.0f, 16384.0f);
+            tb->font_size_pt = ilp1__clampf(tb->font_size_pt, 4.0f, 512.0f);
+            if (ulen > ILP1_MAX_TEXT_BYTES || (uint64_t)ulen > (uint64_t)ILP1_MAX_TOTAL_TEXT_BYTES - total_text_bytes) {
+                err = ILP1_ERR_LIMIT_EXCEEDED; goto fail;
+            }
+            total_text_bytes += (uint64_t)ulen;
             if ((size_t)ulen > len - pos) { err = ILP1_ERR_TRUNCATED; goto fail; }
             tb->text = (char *)ILP1_MALLOC((size_t)ulen + 1u);
             if (!tb->text) { err = ILP1_ERR_NOMEM; goto fail; }
@@ -504,11 +570,14 @@ ILP1_API ilp1_status ilp1_merge(const ilp1_page *a, const ilp1_page *b, ilp1_pag
                 const ilp1_point *pts = cur.points;
                 uint32_t j = i + 1u;
                 while (j < rn && srefs[j].s->id_high == cur.id_high && srefs[j].s->id_low == cur.id_low) {
-                    if (srefs[j].s->offset_updated_hlc_ms > cur.offset_updated_hlc_ms) {
+                    if (ilp1__stroke_rival_wins(&cur, srefs[j].s)) {
                         cur.offset_x = srefs[j].s->offset_x;
                         cur.offset_y = srefs[j].s->offset_y;
                         cur.offset_updated_hlc_ms = srefs[j].s->offset_updated_hlc_ms;
                         cur.argb_color = srefs[j].s->argb_color;
+                        cur.base_width_pt = srefs[j].s->base_width_pt;
+                        cur.point_count = srefs[j].s->point_count;
+                        pts = srefs[j].s->points;
                     }
                     j++;
                 }
@@ -551,7 +620,7 @@ ILP1_API ilp1_status ilp1_merge(const ilp1_page *a, const ilp1_page *b, ilp1_pag
                 uint32_t j = i + 1u;
                 ilp1_text_block copy;
                 while (j < rn && trefs[j].t->id_high == best->id_high && trefs[j].t->id_low == best->id_low) {
-                    if (trefs[j].t->updated_hlc_ms > best->updated_hlc_ms) best = trefs[j].t;
+                    if (ilp1__text_rival_wins(best, trefs[j].t)) best = trefs[j].t;
                     j++;
                 }
                 copy = *best;
