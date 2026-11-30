@@ -1,0 +1,644 @@
+/* SilexNib GitHub Pages — Interactive Controller
+ * - Strict 5-language i18n (en, zh-TW, ja, ko, de — never zh-CN)
+ * - 2-state OS-reverting color-scheme toggle synchronized across tabs
+ * - Accessible WAI-ARIA tablists (with beforematch find-in-page activation)
+ * - Native <dialog closedby="any"> Lightbox with Safari/Firefox exit fallbacks
+ * - OS-aware download tab selection + one-click clipboard copy
+ */
+(function () {
+  "use strict";
+
+  var SUPPORTED = ["en", "zh-TW", "ja", "ko", "de"];
+  var THEME_KEY = "silexnib_theme";
+  var LANG_KEY = "silexnib_lang";
+
+  /* ==================== 1. Color Scheme Toggle ==================== */
+  var metaScheme = document.querySelector('meta[name="color-scheme"]');
+  var darkMQ = window.matchMedia("(prefers-color-scheme: dark)");
+
+  function getStoredTheme() {
+    try {
+      var v = localStorage.getItem(THEME_KEY);
+      return v === "light" || v === "dark" ? v : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function applyTheme(stored) {
+    if (!metaScheme) return;
+    metaScheme.content = stored || "light dark";
+  }
+
+  function toggleTheme() {
+    var stored = getStoredTheme();
+    var sys = darkMQ.matches ? "dark" : "light";
+    var rendered = stored || sys;
+    var target = rendered === "dark" ? "light" : "dark";
+    if (target === sys) {
+      try { localStorage.removeItem(THEME_KEY); } catch (e) {}
+      applyTheme(null);
+    } else {
+      try { localStorage.setItem(THEME_KEY, target); } catch (e) {}
+      applyTheme(target);
+    }
+  }
+
+  var themeBtn = document.getElementById("themeToggle");
+  if (themeBtn) {
+    themeBtn.addEventListener("click", toggleTheme);
+  }
+  window.addEventListener("storage", function (e) {
+    if (e.key === THEME_KEY) applyTheme(getStoredTheme());
+  });
+
+  /* ==================== 2. 5-Language i18n ==================== */
+  var I18N = {
+    en: {
+      "nav.features": "Features",
+      "nav.performance": "Performance",
+      "nav.sync": "Sync",
+      "nav.format": "Open Format",
+      "nav.download": "Download",
+      "nav.privacy": "Privacy",
+      "nav.support": "Support",
+      "hero.badge": "Pure Native C++20 & Metal · Zero Electron · Free Forever",
+      "hero.title": "Notes, Books & Handwriting — Pure Native, Zero Cloud.",
+      "hero.lead": "SilexNib unites fast Live Preview Markdown, year-archived Daily Notes, a pure-native EPUB 2/3 & PDF library, physical Apple Pencil notebooks, and zero-server mTLS 1.3 sync across macOS, Linux, iPad, and iPhone.",
+      "hero.ctaDownload": "Download SilexNib",
+      "hero.ctaFormat": "Open ILP1 / .snb Format",
+      "hero.ctaGithub": "GitHub",
+      "m1.label": "Lower RAM vs Electron",
+      "m1.sub": "203 MB GUI · 178 MB BG vs 1,039 MB",
+      "m2.label": "Quick Switcher",
+      "m2.sub": "Fuzzy match on 2,383-file vault (M4)",
+      "m3.label": "6-Device QuickPush",
+      "m3.sub": "Direct LAN / Tailscale mTLS 1.3 mesh",
+      "m4.label": "Native Footprint",
+      "m4.sub": "43× smaller than Electron (341 MB)",
+      "feat.kicker": "Built for Real Workflows",
+      "feat.title": "Four Native Pillars, One Clean Local Vault.",
+      "feat.lead": "Every Markdown note, attachment bundle, EPUB book, annotated PDF, and physical handwriting notebook stays an ordinary file you own forever.",
+      "tab.daily": "Daily Notes & Markdown",
+      "tab.books": "Books & PDF Reader",
+      "tab.ink": "Apple Pencil & .snb",
+      "tab.sync": "mTLS 1.3 Sync",
+      "f1.title": "Daily Notes with Borderless Companion Sketches",
+      "f1.desc": "Write in crisp pure-native Live Preview with GFM tables, callouts, wikilinks, and Tasks Rollup — and sketch freely right below your journal in a sibling .snb notebook.",
+      "f1.b1": "Hardcoded 00_journal/YYYY/YYYY-MM-DD.md with optional template expansion & single-click calendar stepping",
+      "f1.b2": "Portable ./<note>.assets/ bundles automatically follow renames & moves with zero broken links",
+      "f1.b3": "Sibling <note>.snb sketches render borderlessly below Markdown on macOS, Linux, iPad & iPhone",
+      "f1.b4": "Native syntax highlighting for 26+ programming languages & instant 2.76 ms full-text search",
+      "f2.title": "Instant Offline Bookshelf & ISO 32000-1 PDF Editor",
+      "f2.desc": "A zero-WebView EPUB 2/3 engine in C++20 + TextKit 2 / Qt opens books in 0.31 ms alongside first-class native PDF annotations saved directly inside the standard PDF.",
+      "f2.b1": "Browse by All, Reading, Folders, Authors, Format, or Language with 2-tier cover caching (41.7 ms for 592 books)",
+      "f2.b2": "5 warm & Soft Dark paper themes, Latin + CJK font stacks, collapsible multi-level TOC & #fragment bookmarks",
+      "f2.b3": "One-click Quote-to-Note inserts formatted citations straight into today's Daily Note",
+      "f2.b4": "PDF highlights, sticky notes, FreeText, Apple Pencil vector /Ink & page organizer — zero sidecars",
+      "f3.title": "Physical Page-by-Page Notebooks, Never an Infinite Void",
+      "f3.desc": "Fixed A5, B5, A4, and iPad 3:4 paper presets driven by a triple-buffered Metal ink engine (~0% idle CPU) on iPad and full mouse/keyboard parity on Desktop.",
+      "f3.b1": "Fountain pen, gel pen, brush, highlighter, lasso move, text blocks & discrete per-page ILP1 storage",
+      "f3.b2": "iPhone opens handwritten notebooks safely in view-only mode (zoom, flip, export) — zero pocket edits",
+      "f3.b3": "One-click export to multi-page vector PDF (.pdf) and Xournal++ (.xopp)",
+      "f3.b4": "Open CC0 1.0 Public Domain binary format (ilp1.h, snb.h, Python CLI) for lifelong portability",
+      "f4.title": "Direct LAN & Tailscale Sync — Zero Servers, Zero Accounts",
+      "f4.desc": "Pair macOS, Linux, iPad, and iPhone by scanning a one-time QR code with SHA-256 certificate pinning. Changes propagate across your private mesh in under 400 ms.",
+      "f4.b1": "Mutual TLS 1.3 (TLS_AES_256_GCM_SHA384) directly between your own devices — never touches a cloud relay",
+      "f4.b2": "Monotonic CRDT merging for .ilp pages and notebook.json prevents overwrites on concurrent Apple Pencil edits",
+      "f4.b3": "100% pure vaults with zero .silex/ hidden directories — safe for Git, rsync, or Syncthing",
+      "f4.b4": "Black-hole circuit breaker automatically halts sync if an unmounted volume drops >80% of files",
+      "perf.kicker": "Measured, Not Claimed",
+      "perf.title": "5.1× Less Memory. Sub-Millisecond Navigation.",
+      "perf.lead": "Benchmarked side-by-side on the exact same 2,383-file / 1.88 GB local vault (1,134 Markdown notes, 480 EPUBs, 112 PDFs, 394 images, 3 .snb notebooks).",
+      "perf.caption": "Real 2,383-file / 1.88 GB Vault · AMD Ryzen 7 7840U (NixOS KDE Wayland) & Apple M4 (macOS)",
+      "plat.kicker": "One Shared C++20 Core",
+      "plat.title": "Native on Every Screen You Own",
+      "plat.lead": "Zero cross-platform web wrappers. Every platform renders with its native UI toolkit while sharing one verified C++20 engine.",
+      "spec.kicker": "Open Standard · CC0 1.0 Public Domain",
+      "spec.title": "Your Handwriting Is Never Locked In.",
+      "spec.lead": "While SilexNib's compiled binaries are freeware, the ILP1 page format and *.snb/ notebook container are dedicated to the Public Domain with single-header C99 SDKs and a zero-dependency Python CLI.",
+      "dl.kicker": "100% Free Forever · Zero Accounts",
+      "dl.title": "Download SilexNib",
+      "dl.lead": "Pick your platform below. Desktop releases ship signed binaries for Apple Silicon macOS, 6 native Linux package formats, and a zero-compile Nix Flake.",
+      "dl.tabMac": "macOS",
+      "dl.tabLinux": "Linux",
+      "dl.tabNix": "Nix / NixOS",
+      "dl.tabIos": "iPad & iPhone",
+      "dl.releasesBtn": "Browse All GitHub Releases",
+      "dl.copy": "Copy",
+      "dl.copied": "Copied",
+      "footer.copy": "© 2026 SilexNib · Pure Native, Offline-First, Free Forever."
+    },
+    "zh-TW": {
+      "nav.features": "核心功能",
+      "nav.performance": "效能實測",
+      "nav.sync": "零伺服器同步",
+      "nav.format": "開放格式",
+      "nav.download": "立即下載",
+      "nav.privacy": "隱私權",
+      "nav.support": "支援與 FAQ",
+      "hero.badge": "純原生 C++20 與 Metal · 零 Electron · 永久免費",
+      "hero.title": "本地筆記、書籍閱讀與實體手寫 — 純原生，無雲端。",
+      "hero.lead": "SilexNib 整合高速即時預覽 Markdown、按年歸檔每日日記、純原生 EPUB 2/3 與 PDF 書架、Apple Pencil 實體分頁手寫筆記本，以及涵蓋 macOS、Linux、iPad 與 iPhone 的零伺服器 mTLS 1.3 跨裝置同步。",
+      "hero.ctaDownload": "下載 SilexNib",
+      "hero.ctaFormat": "開放手寫規範（ILP1 / .snb）",
+      "hero.ctaGithub": "GitHub",
+      "m1.label": "記憶體更低（對比 Electron）",
+      "m1.sub": "桌面 GUI 203 MB · 背景 178 MB vs 1,039 MB",
+      "m2.label": "快速檔案切換",
+      "m2.sub": "2,383 檔真實知識庫模糊檢索（M4）",
+      "m3.label": "六裝置即時推送",
+      "m3.sub": "區網 / Tailscale 直連 mTLS 1.3 網狀同步",
+      "m4.label": "原生執行檔體積",
+      "m4.sub": "較 Electron（341 MB）精簡 43 倍",
+      "feat.kicker": "為真實知識工作而生",
+      "feat.title": "四大純原生核心，一座純淨本地知識庫。",
+      "feat.lead": "所有 Markdown 筆記、單篇附件資料夾、EPUB 電子書、批註 PDF 與實體手寫筆記本皆為標準本機檔案，資料永遠屬於你。",
+      "tab.daily": "每日日記與 Markdown",
+      "tab.books": "書架與 EPUB / PDF",
+      "tab.ink": "Apple Pencil 手寫本",
+      "tab.sync": "mTLS 1.3 同步",
+      "f1.title": "每日日記與無邊框伴生手繪",
+      "f1.desc": "以純原生即時預覽流暢書寫 GFM 表格、Callout、雙向連結與待辦彙總，並在日記下方直接檢視同名 .snb 手寫草圖。",
+      "f1.b1": "標準 00_journal/YYYY/YYYY-MM-DD.md 按年歸檔，支援範本展開與單鍵日期步進",
+      "f1.b2": "可攜式 ./<筆記名>.assets/ 附件資料夾隨更名與搬移自動同步更新連結",
+      "f1.b3": "同名 <筆記名>.snb 草圖於 macOS、Linux、iPad、iPhone 筆記正文下方無邊框呈現",
+      "f1.b4": "原生支援 26+ 種程式語言語法高亮與 2.76 ms 全庫全文搜尋",
+      "f2.title": "離線書架與標準 ISO 32000-1 PDF 編輯器",
+      "f2.desc": "零 WebView 的 C++20 + TextKit 2 / Qt 原生 EPUB 2/3 引擎僅需 0.31 ms 開書，並提供零隱藏附檔的原生 PDF 標註與頁面整理。",
+      "f2.b1": "依全部、閱讀中、資料夾、作者、格式、語言六維瀏覽，兩層封面快取（592 本書 41.7 ms 開啟）",
+      "f2.b2": "5 款溫潤紙張與柔暗主題、中西文字體堆疊、多層目錄、#fragment 錨點書籤",
+      "f2.b3": "一鍵「引用至筆記」直接將摘錄與出處寫入當日日記",
+      "f2.b4": "螢光標記、便利貼、文字框、Apple Pencil 向量筆跡與頁面整理直接寫入標準 PDF",
+      "f3.title": "真實紙本分頁手寫本，拒絕迷失的無限畫布",
+      "f3.desc": "固定 A5、B5、A4 與 iPad 3:4 紙張規格，iPad 採三重緩衝 Metal 筆跡引擎（靜止 CPU 接近 0%），桌面端亦可直接檢視與編輯。",
+      "f3.b1": "鋼筆、中性筆、筆刷、螢光筆、套索移動、文字方塊，每頁獨立儲存為 ILP1 二進位檔",
+      "f3.b2": "iPhone 端嚴格唯讀檢視（縮放、翻頁、匯出），杜絕口袋誤觸破壞筆跡",
+      "f3.b3": "一鍵匯出多頁向量 PDF（.pdf）與 Xournal++（.xopp）",
+      "f3.b4": "以 CC0 1.0 公眾領域完全公開 ILP1 / *.snb/ 格式，附單標頭 C99 函式庫與 Python 工具",
+      "f4.title": "區網與 Tailscale 直連同步 — 零伺服器、零帳號",
+      "f4.desc": "掃描一次性 QR 碼並核對 SHA-256 證書指紋即可串聯 macOS、Linux、iPad 與 iPhone，多裝置筆跡與筆記 400 ms 內即時收斂。",
+      "f4.b1": "裝置間以雙向 mTLS 1.3（TLS_AES_256_GCM_SHA384）點對點直連，絕不經過任何雲端中繼",
+      "f4.b2": ".ilp 與 notebook.json 採單調 CRDT 無損合併，多裝置同時手寫絕不覆蓋遺失",
+      "f4.b3": "知識庫目錄 100% 純淨無 .silex/ 隱藏設定檔，可放心搭配 Git、rsync 或 Syncthing",
+      "f4.b4": "內建大量刪除防黑洞熔斷保護，硬碟未掛載或誤清超過 80% 檔案時自動暫停同步",
+      "perf.kicker": "真實知識庫實測",
+      "perf.title": "記憶體低 5.1 倍，毫秒級回應。",
+      "perf.lead": "於同一份 2,383 個檔案 / 1.88 GB 本地知識庫（1,134 篇 Markdown、480 本 EPUB、112 份 PDF、394 張圖片、3 本 .snb 手寫本）實測對比。",
+      "perf.caption": "真實 2,383 檔 / 1.88 GB 知識庫 · AMD Ryzen 7 7840U（NixOS Wayland）與 Apple M4（macOS）",
+      "plat.kicker": "共享純 C++20 核心",
+      "plat.title": "每一塊螢幕都是 100% 原生體驗",
+      "plat.lead": "絕不使用跨平台網頁外殼。各系統皆採用原生介面框架，底層共用同一套經過完整測試的 C++20 核心。",
+      "spec.kicker": "開放標準 · CC0 1.0 公眾領域",
+      "spec.title": "您的手寫筆記永不被綁定。",
+      "spec.lead": "SilexNib 執行檔永久免費提供，底層 ILP1 頁面格式與 *.snb/ 筆記本規範更以 CC0 1.0 完全公開，附帶零相依 C99 單標頭 SDK 與 Python CLI，歡迎所有筆記軟體互通相容。",
+      "dl.kicker": "永久免費 · 無需帳號",
+      "dl.title": "下載 SilexNib",
+      "dl.lead": "選擇您的平台。桌面版提供 Apple Silicon macOS 簽章套件、6 種 Linux 原生格式與免編譯 Nix Flake。",
+      "dl.tabMac": "macOS",
+      "dl.tabLinux": "Linux",
+      "dl.tabNix": "Nix / NixOS",
+      "dl.tabIos": "iPad 與 iPhone",
+      "dl.releasesBtn": "前往 GitHub Releases 查看全部版本",
+      "dl.copy": "複製",
+      "dl.copied": "已複製",
+      "footer.copy": "© 2026 SilexNib · 純原生、離線優先、永久免費。"
+    },
+    ja: {
+      "nav.features": "機能",
+      "nav.performance": "性能測定",
+      "nav.sync": "同期",
+      "nav.format": "オープン仕様",
+      "nav.download": "ダウンロード",
+      "nav.privacy": "プライバシー",
+      "nav.support": "サポート",
+      "hero.badge": "ピュアネイティブ C++20 & Metal · Zero Electron · 完全無料",
+      "hero.title": "ノート・電子書籍・手書きを、クラウドなしの純ネイティブで。",
+      "hero.lead": "SilexNib は高速ライブプレビュー Markdown、年別デイリーノート、ネイティブ EPUB 2/3 & PDF リーダー、Apple Pencil ページ手書きノート、サーバー不要の mTLS 1.3 同期を macOS・Linux・iPad・iPhone で統合します。",
+      "hero.ctaDownload": "SilexNib をダウンロード",
+      "hero.ctaFormat": "オープン仕様 (ILP1 / .snb)",
+      "hero.ctaGithub": "GitHub",
+      "m1.label": "Electron 比でメモリ削減",
+      "m1.sub": "GUI 203 MB・常駐 178 MB vs 1,039 MB",
+      "m2.label": "クイックスイッチャー",
+      "m2.sub": "2,383 ファイル保管庫で即座に検索 (M4)",
+      "m3.label": "6 端末クイック同期",
+      "m3.sub": "LAN / Tailscale 直接 mTLS 1.3 メッシュ",
+      "m4.label": "ネイティブ容量",
+      "m4.sub": "Electron (341 MB) の 43 分の 1",
+      "feat.kicker": "実務のための設計",
+      "feat.title": "4 つのネイティブ体験、1 つの純粋なローカル保管庫。",
+      "feat.lead": "すべての Markdown、添付フォルダ、EPUB、注釈付き PDF、手書きノートは標準ファイルのまま手元に保存されます。",
+      "tab.daily": "デイリーノート",
+      "tab.books": "本棚 & EPUB/PDF",
+      "tab.ink": "手書きノート",
+      "tab.sync": "mTLS 1.3 同期",
+      "f1.title": "デイリーノートとシームレスな手書きスケッチ",
+      "f1.desc": "GFM テーブル、コールアウト、Wiki リンクを備えた純ネイティブ Markdown の直下に、同名 .snb スケッチを枠なしで表示します。",
+      "f1.b1": "00_journal/YYYY/YYYY-MM-DD.md 自動整理、テンプレート展開・日付ステッパー対応",
+      "f1.b2": "./<note>.assets/ が名前変更や移動に自動追従しリンク切れを防止",
+      "f1.b3": "同名 .snb スケッチを macOS / Linux / iPad / iPhone 全機種でノート直下に表示",
+      "f1.b4": "26 言語以上の構文ハイライトと 2.76 ms の全文検索",
+      "f2.title": "WebView 不使用の本棚 & ISO 32000-1 PDF 編集",
+      "f2.desc": "C++20 + TextKit 2 / Qt 製 EPUB 2/3 エンジンは 0.31 ms で書籍を開き、標準 PDF へ直接保存する本格注釈機能を備えます。",
+      "f2.b1": "6 軸フィルターと 2 層表紙キャッシュ（592 冊の書棚を 41.7 ms で表示）",
+      "f2.b2": "5 種の紙テーマ（Soft Dark 含む）、多階層目次、#fragment ブックマーク",
+      "f2.b3": "ワンクリック「Quote-to-Note」で引用を今日のデイリーノートへ記録",
+      "f2.b4": "ハイライト、付箋、テキスト、Apple Pencil ベクターインクをサイドカーなしで保存",
+      "f3.title": "無限キャンバスではなく、本物のページ単位ノート",
+      "f3.desc": "固定用紙（A5 / B5 / A4 / iPad 3:4）とトリプルバッファ Metal インク（待機時 CPU 約 0%）で紙のような書き心地を実現。",
+      "f3.b1": "万年筆・ゲルペン・ブラシ・蛍光ペン・投げ縄・テキスト、ページ別 ILP1 保存",
+      "f3.b2": "iPhone は安全な閲覧専用モード（ズーム・ページ送り・書き出し）で誤操作を防止",
+      "f3.b3": "複数ページベクター PDF（.pdf）と Xournal++（.xopp）へワンクリック出力",
+      "f3.b4": "CC0 1.0 パブリックドメイン仕様（ilp1.h / snb.h / Python CLI）を公開",
+      "f4.title": "LAN / Tailscale 直接同期 — サーバーもアカウントも不要",
+      "f4.desc": "ワンタイム QR コードと SHA-256 証明書ピンニングでペアリング。変更は 400 ms 未満で全端末へ反映されます。",
+      "f4.b1": "相互認証 TLS 1.3 で端末間を直接暗号化通信、クラウド中継は一切なし",
+      "f4.b2": ".ilp / notebook.json の単調 CRDT マージで複数端末の同時手書きも無損失統合",
+      "f4.b3": "保管庫内に .silex/ 隠し設定を作らず、Git や rsync とも完全に調和",
+      "f4.b4": "80% 超のファイル消失を検知して同期を自動停止するブラックホール保護",
+      "perf.kicker": "実測ベンチマーク",
+      "perf.title": "メモリ消費 5.1 分の 1、サブミリ秒の応答。",
+      "perf.lead": "同一の 2,383 ファイル / 1.88 GB 実保管庫で Obsidian 1.13.7（Electron 43）と直接比較計測。",
+      "perf.caption": "2,383 ファイル / 1.88 GB 実保管庫 · AMD Ryzen 7 7840U (NixOS) & Apple M4 (macOS)",
+      "plat.kicker": "共通 C++20 コア",
+      "plat.title": "すべての端末で妥協のないネイティブ体験",
+      "plat.lead": "Web ラッパーは一切不使用。共通 C++20 エンジンの上で各 OS 固有のツールキットが動作します。",
+      "spec.kicker": "オープン規格 · CC0 1.0",
+      "spec.title": "手書きデータを永遠にロックインしない。",
+      "spec.lead": "ILP1 ページ形式と *.snb/ コンテナは CC0 1.0 で完全公開。単一ヘッダ C99 SDK と Python CLI を同梱しています。",
+      "dl.kicker": "完全無料 · アカウント不要",
+      "dl.title": "SilexNib をダウンロード",
+      "dl.lead": "お使いのプラットフォームを選択してください。macOS、6 種の Linux パッケージ、Nix Flake、App Store をサポート。",
+      "dl.tabMac": "macOS",
+      "dl.tabLinux": "Linux",
+      "dl.tabNix": "Nix / NixOS",
+      "dl.tabIos": "iPad & iPhone",
+      "dl.releasesBtn": "GitHub Releases ですべての版を見る",
+      "dl.copy": "コピー",
+      "dl.copied": "コピー済み",
+      "footer.copy": "© 2026 SilexNib · ピュアネイティブ・オフライン優先・完全無料。"
+    },
+    ko: {
+      "nav.features": "주요 기능",
+      "nav.performance": "성능 벤치마크",
+      "nav.sync": "동기화",
+      "nav.format": "오픈 규격",
+      "nav.download": "다운로드",
+      "nav.privacy": "개인정보",
+      "nav.support": "지원",
+      "hero.badge": "순수 네이티브 C++20 & Metal · Zero Electron · 평생 무료",
+      "hero.title": "노트, 전자책, 필기를 클라우드 없는 순수 네이티브로.",
+      "hero.lead": "SilexNib는 빠른 라이브 프리뷰 Markdown, 연도별 데일리 노트, 네이티브 EPUB 2/3 & PDF 서재, 페이지 단위 Apple Pencil 필기 노트, 서버 없는 mTLS 1.3 동기화를 macOS·Linux·iPad·iPhone에 통합했습니다.",
+      "hero.ctaDownload": "SilexNib 다운로드",
+      "hero.ctaFormat": "오픈 규격 (ILP1 / .snb)",
+      "hero.ctaGithub": "GitHub",
+      "m1.label": "Electron 대비 낮은 메모리",
+      "m1.sub": "GUI 203 MB · 백그라운드 178 MB vs 1,039 MB",
+      "m2.label": "빠른 전환기",
+      "m2.sub": "2,383개 파일 보관함 즉시 검색 (M4)",
+      "m3.label": "6대 기기 즉시 동기화",
+      "m3.sub": "LAN / Tailscale 직접 mTLS 1.3 메시",
+      "m4.label": "네이티브 설치 크기",
+      "m4.sub": "Electron (341 MB) 대비 43배 경량",
+      "feat.kicker": "실전 워크플로 설계",
+      "feat.title": "네 가지 순수 네이티브 핵심, 하나의 깨끗한 로컬 보관함.",
+      "feat.lead": "모든 Markdown 노트, 첨부 번들, EPUB, 주석 PDF, 필기 노트가 일반 로컬 파일로 영구 보존됩니다.",
+      "tab.daily": "데일리 노트 & Markdown",
+      "tab.books": "서재 & EPUB/PDF",
+      "tab.ink": "Apple Pencil 필기",
+      "tab.sync": "mTLS 1.3 동기화",
+      "f1.title": "데일리 노트와 경계 없는 동반 스케치",
+      "f1.desc": "GFM 표, 콜아웃, 위키링크를 네이티브로 편집하면서 노트 바로 아래에 동반 .snb 스케치를 자연스럽게 표시합니다.",
+      "f1.b1": "00_journal/YYYY/YYYY-MM-DD.md 자동 정리, 템플릿 전개 및 원클릭 날짜 이동",
+      "f1.b2": "휴대용 ./<note>.assets/ 번들이 파일 이름 변경·이동 시 링크를 자동 갱신",
+      "f1.b3": "동반 .snb 스케치를 macOS·Linux·iPad·iPhone 전 기기에서 Markdown 아래에 표시",
+      "f1.b4": "26개 이상 언어 구문 강조와 2.76 ms 전체 전문 검색",
+      "f2.title": "WebView 없는 오프라인 서재 & ISO 32000-1 PDF 편집",
+      "f2.desc": "C++20 + TextKit 2 / Qt 네이티브 EPUB 2/3 엔진으로 0.31 ms 만에 책을 열고, 사이드카 없이 표준 PDF 주석을 저장합니다.",
+      "f2.b1": "6가지 차원 필터와 2단 표지 캐시(592권 서재 41.7 ms 로드)",
+      "f2.b2": "5가지 종이 테마(Soft Dark 포함), 다단계 목차, #fragment 북마크",
+      "f2.b3": "원클릭 Quote-to-Note로 책 인용구를 오늘의 데일리 노트에 바로 기록",
+      "f2.b4": "형광펜, 스티커 메모, 텍스트, Apple Pencil 벡터 잉크와 페이지 구성",
+      "f3.title": "무한 캔버스가 아닌 실제 종이 페이지 필기 노트",
+      "f3.desc": "고정 용지(A5·B5·A4·iPad 3:4)와 트리플 버퍼 Metal 엔진(유휴 CPU 약 0%)으로 iPad와 데스크톱에서 일관된 필기를 제공합니다.",
+      "f3.b1": "만년필·젤펜·브러시·형광펜·올가미·텍스트 및 페이지별 ILP1 바이너리 저장",
+      "f3.b2": "iPhone에서는 안전한 읽기 전용 모드(확대·페이지 넘김·내보내기)로 오작동 방지",
+      "f3.b3": "다중 페이지 벡터 PDF(.pdf) 및 Xournal++(.xopp) 원클릭 내보내기",
+      "f3.b4": "CC0 1.0 퍼블릭 도메인 규격(ilp1.h, snb.h, Python CLI) 완전 공개",
+      "f4.title": "LAN / Tailscale 직접 동기화 — 서버 없음, 계정 없음",
+      "f4.desc": "일회용 QR 코드와 SHA-256 인증서 피닝으로 페어링하면 400 ms 이내에 모든 기기가 동기화됩니다.",
+      "f4.b1": "상호 TLS 1.3으로 내 기기 간 직접 암호화 통신 — 클라우드 중계 없음",
+      "f4.b2": ".ilp 및 notebook.json 단조 CRDT 병합으로 동시 필기 충돌 무손실 해결",
+      "f4.b3": "보관함 폴더에 숨김 .silex/ 설정 파일 생성 없음 — Git/rsync 완전 호환",
+      "f4.b4": "80% 이상 파일 유실 감지 시 동기화를 자동 차단하는 블랙홀 보호 회로",
+      "perf.kicker": "실측 성능 데이터",
+      "perf.title": "5.1배 적은 메모리, 1밀리초 미만의 응답.",
+      "perf.lead": "동일한 2,383개 파일 / 1.88 GB 실제 로컬 보관함에서 Obsidian 1.13.7(Electron 43)과 직접 비교했습니다.",
+      "perf.caption": "실제 2,383파일 / 1.88 GB 보관함 · AMD Ryzen 7 7840U (NixOS) & Apple M4 (macOS)",
+      "plat.kicker": "공유 순수 C++20 코어",
+      "plat.title": "모든 기기에서 타협 없는 네이티브 경험",
+      "plat.lead": "웹 래퍼 없이 단일 C++20 코어 위에서 각 OS 고유의 네이티브 UI 툴킷으로 구동됩니다.",
+      "spec.kicker": "오픈 표준 · CC0 1.0 퍼블릭 도메인",
+      "spec.title": "당신의 필기 데이터는 절대 종속되지 않습니다.",
+      "spec.lead": "ILP1 페이지 규격과 *.snb/ 컨테이너는 단일 헤더 C99 SDK 및 Python CLI와 함께 CC0 1.0으로 공개되어 있습니다.",
+      "dl.kicker": "평생 무료 · 계정 불필요",
+      "dl.title": "SilexNib 다운로드",
+      "dl.lead": "플랫폼을 선택하세요. Apple Silicon macOS, 6종 Linux 네이티브 패키지, Nix Flake 및 App Store를 지원합니다.",
+      "dl.tabMac": "macOS",
+      "dl.tabLinux": "Linux",
+      "dl.tabNix": "Nix / NixOS",
+      "dl.tabIos": "iPad & iPhone",
+      "dl.releasesBtn": "GitHub Releases 전체 보기",
+      "dl.copy": "복사",
+      "dl.copied": "복사됨",
+      "footer.copy": "© 2026 SilexNib · 순수 네이티브, 오프라인 우선, 평생 무료."
+    },
+    de: {
+      "nav.features": "Funktionen",
+      "nav.performance": "Benchmarks",
+      "nav.sync": "Sync",
+      "nav.format": "Offenes Format",
+      "nav.download": "Download",
+      "nav.privacy": "Datenschutz",
+      "nav.support": "Support",
+      "hero.badge": "100 % Nativ C++20 & Metal · Ohne Electron · Dauerhaft Gratis",
+      "hero.title": "Notizen, Bücher & Handschrift — Nativ, ohne Cloud.",
+      "hero.lead": "SilexNib vereint blitzschnelles Live-Preview-Markdown, jahresarchivierte Tagesnotizen, eine native EPUB-2/3- & PDF-Bibliothek, seitenbasierte Apple-Pencil-Notizbücher und serverlose mTLS-1.3-Synchronisierung für macOS, Linux, iPad und iPhone.",
+      "hero.ctaDownload": "SilexNib herunterladen",
+      "hero.ctaFormat": "Offenes ILP1 / .snb Format",
+      "hero.ctaGithub": "GitHub",
+      "m1.label": "Weniger RAM als Electron",
+      "m1.sub": "203 MB GUI · 178 MB BG vs. 1.039 MB",
+      "m2.label": "Quick Switcher",
+      "m2.sub": "Fuzzy-Suche über 2.383 Dateien (M4)",
+      "m3.label": "6-Geräte-QuickPush",
+      "m3.sub": "Direktes LAN / Tailscale mTLS-1.3-Mesh",
+      "m4.label": "Native Größe",
+      "m4.sub": "43× kompakter als Electron (341 MB)",
+      "feat.kicker": "Für echte Arbeitsabläufe",
+      "feat.title": "Vier native Säulen, ein sauberer lokaler Tresor.",
+      "feat.lead": "Jede Markdown-Notiz, jedes Anhangspaket, jedes EPUB, jedes annotierte PDF und jedes Notizbuch bleibt eine gewöhnliche Datei auf Ihrem Datenträger.",
+      "tab.daily": "Tagesnotizen & Markdown",
+      "tab.books": "Bücher & PDF-Editor",
+      "tab.ink": "Apple Pencil & .snb",
+      "tab.sync": "mTLS-1.3-Sync",
+      "f1.title": "Tagesnotizen mit rahmenlosen Begleit-Skizzen",
+      "f1.desc": "Schreiben Sie flüssig in nativem Live-Preview-Markdown mit Tabellen, Callouts und Aufgaben — und sehen Sie zugehörige .snb-Skizzen direkt darunter.",
+      "f1.b1": "Jahresstruktur 00_journal/YYYY/YYYY-MM-DD.md mit Vorlagen & Kalender-Stepper",
+      "f1.b2": "Portable ./<note>.assets/-Ordner aktualisieren Links beim Umbenennen automatisch",
+      "f1.b3": "Zugehörige .snb-Skizzen erscheinen unter Markdown auf macOS, Linux, iPad & iPhone",
+      "f1.b4": "Syntax-Highlighting für 26+ Sprachen & 2,76 ms Volltextsuche",
+      "f2.title": "Offline-Bücherregal & nativer ISO-32000-1-PDF-Editor",
+      "f2.desc": "Eine C++20-EPUB-Engine ohne WebView öffnet Bücher in 0,31 ms; PDF-Anmerkungen werden ohne Sidecars direkt im Standard-PDF gespeichert.",
+      "f2.b1": "6 Ansichtsdimensionen & zweistufiger Cover-Cache (41,7 ms für 592 Bücher)",
+      "f2.b2": "5 Papier-Themes inkl. Soft Dark, Typografie-Regler, mehrstufiges Inhaltsverzeichnis & Lesezeichen",
+      "f2.b3": "Ein-Klick Quote-to-Note übernimmt Zitate direkt in die heutige Tagesnotiz",
+      "f2.b4": "Markierungen, Haftnotizen, Freitext, Apple-Pencil-Vektortinte & Seitenverwaltung",
+      "f3.title": "Echte Papierseiten statt endloser Leinwand",
+      "f3.desc": "Feste Formate (A5, B5, A4, iPad 3:4), dreifach gepufferte Metal-Engine (~0 % Leerlauf-CPU) am iPad und volle Desktop-Bearbeitung.",
+      "f3.b1": "Füller, Gelstift, Pinsel, Textmarker, Lasso, Textblöcke & diskrete ILP1-Seitendateien",
+      "f3.b2": "Auf dem iPhone sicher im reinen Ansichtsmodus (Zoom, Blättern, Export) ohne Fehleingaben",
+      "f3.b3": "Ein-Klick-Export als mehrseitiges Vektor-PDF (.pdf) und Xournal++ (.xopp)",
+      "f3.b4": "CC0-1.0-Public-Domain-Format (ilp1.h, snb.h, Python-CLI) für dauerhafte Offenheit",
+      "f4.title": "Direkte LAN- & Tailscale-Synchronisierung ohne Server",
+      "f4.desc": "Koppeln Sie macOS, Linux, iPad und iPhone per Einmal-QR-Code mit SHA-256-Pinning — Änderungen konvergieren in unter 400 ms.",
+      "f4.b1": "Gegenseitiges TLS 1.3 direkt zwischen Ihren Geräten — kein Cloud-Relay",
+      "f4.b2": "Monotoner CRDT-Merge für .ilp & notebook.json schützt parallele Handschrift-Striche",
+      "f4.b3": "100 % saubere Tresore ohne versteckte .silex/-Ordner — ideal für Git & rsync",
+      "f4.b4": "Schutzschalter stoppt Sync automatisch, falls >80 % der Dateien plötzlich fehlen",
+      "perf.kicker": "Gemessen statt versprochen",
+      "perf.title": "5,1× weniger Speicher. Sub-Millisekunden-Tempo.",
+      "perf.lead": "Direkt verglichen auf demselben 2.383-Dateien / 1,88-GB-Tresor gegen Obsidian 1.13.7 (Electron 43).",
+      "perf.caption": "Realer 2.383-Dateien / 1,88-GB-Tresor · AMD Ryzen 7 7840U (NixOS) & Apple M4 (macOS)",
+      "plat.kicker": "Ein gemeinsamer C++20-Kern",
+      "plat.title": "Nativ auf jedem Ihrer Bildschirme",
+      "plat.lead": "Keine Web-Wrapper. Jede Plattform nutzt ihr natives UI-Toolkit über derselben C++20-Engine.",
+      "spec.kicker": "Offener Standard · CC0 1.0 Public Domain",
+      "spec.title": "Ihre Handschrift bleibt für immer frei.",
+      "spec.lead": "Das ILP1-Seitenformat und *.snb/-Notizbücher sind gemeinfrei (CC0 1.0) inklusive Single-Header-C99-SDKs und Python-CLI.",
+      "dl.kicker": "Dauerhaft Gratis · Ohne Konto",
+      "dl.title": "SilexNib herunterladen",
+      "dl.lead": "Wählen Sie Ihre Plattform: Apple-Silicon-macOS, 6 native Linux-Paketformate, Nix Flake und App Store.",
+      "dl.tabMac": "macOS",
+      "dl.tabLinux": "Linux",
+      "dl.tabNix": "Nix / NixOS",
+      "dl.tabIos": "iPad & iPhone",
+      "dl.releasesBtn": "Alle GitHub Releases ansehen",
+      "dl.copy": "Kopieren",
+      "dl.copied": "Kopiert",
+      "footer.copy": "© 2026 SilexNib · 100 % Nativ, Offline-First, Dauerhaft Gratis."
+    }
+  };
+
+  function pickLocale(tag) {
+    if (!tag) return "en";
+    var low = tag.toLowerCase();
+    if (low.indexOf("zh-tw") === 0 || low.indexOf("zh-hant") === 0 || low.indexOf("zh-hk") === 0) return "zh-TW";
+    if (low.indexOf("ja") === 0) return "ja";
+    if (low.indexOf("ko") === 0) return "ko";
+    if (low.indexOf("de") === 0) return "de";
+    return "en";
+  }
+
+  function applyLang(lang) {
+    if (SUPPORTED.indexOf(lang) < 0) lang = "en";
+    document.documentElement.lang = lang;
+    var dict = I18N[lang] || I18N.en;
+    var nodes = document.querySelectorAll("[data-i18n]");
+    for (var i = 0; i < nodes.length; i++) {
+      var key = nodes[i].getAttribute("data-i18n");
+      if (dict[key]) nodes[i].textContent = dict[key];
+    }
+    var picker = document.getElementById("langPicker");
+    if (picker && picker.value !== lang) picker.value = lang;
+  }
+
+  var savedLang = null;
+  try { savedLang = localStorage.getItem(LANG_KEY); } catch (e) {}
+  applyLang(SUPPORTED.indexOf(savedLang) >= 0 ? savedLang : pickLocale(navigator.language));
+
+  var langPicker = document.getElementById("langPicker");
+  if (langPicker) {
+    langPicker.addEventListener("change", function () {
+      applyLang(langPicker.value);
+      try { localStorage.setItem(LANG_KEY, langPicker.value); } catch (e) {}
+    });
+  }
+
+  /* ==================== 3. Accessible Tabs (with beforematch & keyboard fallback) ==================== */
+  function initTabGroup(root) {
+    var tablist = root.querySelector('[role="tablist"], [focusgroup*="tablist"]');
+    if (!tablist) return;
+    if (!tablist.hasAttribute("role")) tablist.setAttribute("role", "tablist");
+    var tabs = Array.prototype.slice.call(tablist.querySelectorAll("button[data-panel]"));
+    var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute("data-panel")); });
+
+    function selectIndex(idx, shouldFocus) {
+      if (idx < 0 || idx >= tabs.length) return;
+      tabs.forEach(function (tab, i) {
+        var active = i === idx;
+        tab.setAttribute("role", "tab");
+        tab.setAttribute("aria-selected", active ? "true" : "false");
+        tab.tabIndex = active ? 0 : -1;
+        tab.toggleAttribute("focusgroupstart", active);
+        var panel = panels[i];
+        if (panel) {
+          if (active) {
+            panel.removeAttribute("hidden");
+            panel.tabIndex = 0;
+          } else {
+            panel.setAttribute("hidden", "until-found");
+            panel.removeAttribute("tabindex");
+          }
+        }
+      });
+      if (shouldFocus) {
+        tabs[idx].focus();
+        try {
+          tabs[idx].scrollIntoView({ block: "nearest", inline: "nearest", container: "nearest" });
+        } catch (e) {
+          tabs[idx].scrollIntoView({ block: "nearest", inline: "nearest" });
+        }
+      }
+    }
+
+    tabs.forEach(function (tab, idx) {
+      tab.addEventListener("click", function () { selectIndex(idx, false); });
+      tab.addEventListener("keydown", function (e) {
+        var next = -1;
+        if (e.key === "ArrowRight") next = (idx + 1) % tabs.length;
+        else if (e.key === "ArrowLeft") next = (idx - 1 + tabs.length) % tabs.length;
+        else if (e.key === "Home") next = 0;
+        else if (e.key === "End") next = tabs.length - 1;
+        if (next >= 0) {
+          e.preventDefault();
+          selectIndex(next, true);
+        }
+      });
+      var panel = panels[idx];
+      if (panel) {
+        panel.addEventListener("beforematch", function () { selectIndex(idx, false); });
+      }
+    });
+
+    return { selectById: function (panelId) {
+      var idx = tabs.findIndex(function (t) { return t.getAttribute("data-panel") === panelId; });
+      if (idx >= 0) selectIndex(idx, false);
+    }};
+  }
+
+  var tabControllers = {};
+  document.querySelectorAll("[data-tabs]").forEach(function (el) {
+    tabControllers[el.getAttribute("data-tabs")] = initTabGroup(el);
+  });
+
+  // Auto-select visitor's platform tab in the Download Hub
+  if (tabControllers.downloads) {
+    var ua = navigator.userAgent || "";
+    var plat = (navigator.platform || "").toLowerCase();
+    if (/iphone|ipad|ipod/i.test(ua) || (plat === "macintel" && navigator.maxTouchPoints > 1)) {
+      tabControllers.downloads.selectById("dl-ios");
+    } else if (/linux/i.test(plat) || /linux/i.test(ua)) {
+      tabControllers.downloads.selectById("dl-linux");
+    } else {
+      tabControllers.downloads.selectById("dl-mac");
+    }
+  }
+
+  /* ==================== 4. One-Click Command Copy ==================== */
+  document.querySelectorAll("[data-copy]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var text = btn.getAttribute("data-copy");
+      if (!text || !navigator.clipboard) return;
+      navigator.clipboard.writeText(text).then(function () {
+        var lang = document.documentElement.lang || "en";
+        var dict = I18N[lang] || I18N.en;
+        btn.textContent = dict["dl.copied"] || "Copied";
+        setTimeout(function () {
+          btn.textContent = dict["dl.copy"] || "Copy";
+        }, 1600);
+      }).catch(function () {});
+    });
+  });
+
+  /* ==================== 5. Native <dialog> Lightbox (Top-Layer Animated + Fallbacks) ==================== */
+  var lightbox = document.getElementById("lightbox");
+  var lbImg = document.getElementById("lightboxImg");
+  var lbCap = document.getElementById("lightboxCaption");
+  var lbClose = document.getElementById("lightboxClose");
+
+  if (lightbox && lbImg && lbCap) {
+    var supportsDisplayTransition;
+    function canTransitionDisplay() {
+      if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+      if (!window.CSS || !window.CSS.supports || !window.CSS.supports("transition-behavior", "allow-discrete") || !document.body) {
+        return false;
+      }
+      var probe = document.createElement("div");
+      probe.style.cssText = "transition: display 1s allow-discrete !important; display: block;";
+      document.body.appendChild(probe);
+      getComputedStyle(probe).display;
+      probe.style.display = "none";
+      supportsDisplayTransition = getComputedStyle(probe).display === "block";
+      probe.remove();
+      return supportsDisplayTransition;
+    }
+
+    function supportsTopLayerExit() {
+      return !!(window.CSS && window.CSS.supports && window.CSS.supports("overlay", "auto") && canTransitionDisplay());
+    }
+
+    function closeLightbox() {
+      if (!lightbox.open) return;
+      if (!supportsTopLayerExit()) {
+        lightbox.setAttribute("data-closing", "");
+        var anims = lightbox.getAnimations ? lightbox.getAnimations({ subtree: true }) : [];
+        if (anims.length > 0) {
+          Promise.race([
+            Promise.allSettled(anims.map(function (a) { return a.finished; })),
+            new Promise(function (r) { setTimeout(r, 600); })
+          ]).then(function () {
+            if (!lightbox.hasAttribute("data-closing")) return;
+            lightbox.removeAttribute("data-closing");
+            if (lightbox.open) lightbox.close();
+          });
+          return;
+        }
+        lightbox.removeAttribute("data-closing");
+      }
+      lightbox.close();
+    }
+
+    // Route Esc / closedby cancel through closeLightbox so exit animates cleanly
+    lightbox.addEventListener("cancel", function (e) {
+      e.preventDefault();
+      closeLightbox();
+    });
+
+    // Mandatory fallback for browsers without <dialog closedby="any"> support (e.g. Safari)
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      lightbox.addEventListener("click", function (e) {
+        if (e.target !== lightbox) return;
+        var rect = lightbox.getBoundingClientRect();
+        var inside = rect.top <= e.clientY && e.clientY <= rect.top + rect.height &&
+                     rect.left <= e.clientX && e.clientX <= rect.left + rect.width;
+        if (!inside) closeLightbox();
+      });
+    }
+
+    if (lbClose) lbClose.addEventListener("click", closeLightbox);
+
+    document.querySelectorAll("button.media-trigger").forEach(function (trigger) {
+      trigger.addEventListener("click", function () {
+        var img = trigger.querySelector("img");
+        if (!img) return;
+        lbImg.src = img.currentSrc || img.src;
+        lbImg.alt = img.alt || "";
+        lbCap.textContent = trigger.getAttribute("data-caption") || img.alt || "SilexNib";
+        lightbox.removeAttribute("data-closing");
+        lightbox.showModal();
+      });
+    });
+  }
+})();

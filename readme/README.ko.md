@@ -17,11 +17,18 @@
 </p>
 
 <p align="center">
-  <a href="https://keithxc.github.io/silexnib/">웹사이트</a> ·
-  <a href="https://github.com/keithxc/silexnib/releases">다운로드</a> ·
+  <a href="https://keithxc.github.io/silexnib/"><strong>공식 웹사이트 및 다운로드</strong></a> ·
+  <a href="https://github.com/keithxc/silexnib/releases">Releases</a> ·
+  <a href="https://apps.apple.com/developer/id6810277149">App Store</a> ·
   <a href="../spec/FORMAT.md">오픈 필기 포맷 규격 (ILP1 / .snb)</a> ·
   <a href="https://keithxc.github.io/silexnib/privacy.html">개인정보 처리방침</a> ·
   <a href="https://keithxc.github.io/silexnib/support.html">지원 및 FAQ</a>
+</p>
+
+<p align="center">
+  <a href="https://keithxc.github.io/silexnib/">
+    <img src="../docs/assets/hero-ecosystem.png" width="100%" alt="SilexNib 데스크톱 · iPad Pro · iPhone 17 Pro 미리보기" />
+  </a>
 </p>
 
 ---

@@ -17,11 +17,18 @@
 </p>
 
 <p align="center">
-  <a href="https://keithxc.github.io/silexnib/">Webseite</a> ·
-  <a href="https://github.com/keithxc/silexnib/releases">Downloads</a> ·
+  <a href="https://keithxc.github.io/silexnib/"><strong>Webseite &amp; Download-Hub</strong></a> ·
+  <a href="https://github.com/keithxc/silexnib/releases">Releases</a> ·
+  <a href="https://apps.apple.com/developer/id6810277149">App Store</a> ·
   <a href="../spec/FORMAT.md">Offenes Handschrift-Format (ILP1 / .snb)</a> ·
   <a href="https://keithxc.github.io/silexnib/privacy.html">Datenschutz</a> ·
   <a href="https://keithxc.github.io/silexnib/support.html">Support</a>
+</p>
+
+<p align="center">
+  <a href="https://keithxc.github.io/silexnib/">
+    <img src="../docs/assets/hero-ecosystem.png" width="100%" alt="SilexNib auf Desktop, iPad Pro und iPhone 17 Pro" />
+  </a>
 </p>
 
 ---

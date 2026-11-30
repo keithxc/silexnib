@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <script>try{var t=localStorage.getItem("silexnib_theme");if(t==="light"||t==="dark")document.querySelector('meta[name="color-scheme"]').content=t;}catch(e){}</script>
   <title>Support &amp; FAQ — SilexNib</title>
   <meta name="description" content="Support, FAQ, cross-device sync setup, and issue tracker for SilexNib." />
   <link rel="icon" type="image/svg+xml" href="assets/silexnib.svg" />
@@ -12,15 +14,28 @@
   <header class="nav">
     <div class="wrap nav-inner">
       <a class="brand" href="index.html">
-        <img src="assets/silexnib.svg" alt="SilexNib" />
+        <img src="assets/silexnib.svg" width="28" height="28" alt="" />
         <span>SilexNib</span>
       </a>
-      <nav class="nav-links">
-        <a href="index.html">Overview</a>
-        <a href="https://github.com/keithxc/silexnib/blob/main/spec/FORMAT.md">Open Format</a>
-        <a href="https://github.com/keithxc/silexnib/releases">Releases</a>
-        <a href="privacy.html">Privacy</a>
-        <a class="active" href="support.html">Support</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html#features" data-i18n="nav.features">Features</a>
+        <a href="index.html#performance" data-i18n="nav.performance">Performance</a>
+        <a href="index.html#platforms" data-i18n="nav.sync">Sync</a>
+        <a href="index.html#open-format" data-i18n="nav.format">Open Format</a>
+        <a href="privacy.html" data-i18n="nav.privacy">Privacy</a>
+        <a class="active" href="support.html" data-i18n="nav.support">Support</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" id="themeToggle" class="icon-btn theme-toggle" title="Toggle color theme">
+          <span class="theme-opt-light">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+            <span class="sr-only">Switch to light theme</span>
+          </span>
+          <span class="theme-opt-dark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <span class="sr-only">Switch to dark theme</span>
+          </span>
+        </button>
         <select id="langPicker" class="lang-select" aria-label="Language">
           <option value="en">English</option>
           <option value="zh-TW">繁體中文（台灣）</option>
@@ -28,11 +43,12 @@
           <option value="ko">한국어</option>
           <option value="de">Deutsch</option>
         </select>
-      </nav>
+        <a class="nav-cta" href="index.html#download" data-i18n="nav.download">Download</a>
+      </div>
     </div>
   </header>
 
-  <main class="wrap">
+  <main class="wrap-narrow">
     <article class="doc" data-lang="en">
       <h1>Support &amp; FAQ</h1>
       <p class="meta">Need help with SilexNib on macOS, Linux, iPadOS, or iOS? Open a ticket on <a href="https://github.com/keithxc/silexnib/issues">GitHub Issues</a>.</p>
@@ -101,38 +117,17 @@
     </article>
   </main>
 
-  <footer class="wrap">
-    <span>&copy; 2026 SilexNib · Support</span>
-    <span>
-      <a href="index.html">Overview</a> ·
-      <a href="privacy.html">Privacy Policy</a> ·
-      <a href="https://github.com/keithxc/silexnib/issues">GitHub Issues</a>
-    </span>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>&copy; 2026 SilexNib · Support</span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="index.html">Overview</a>
+        <a href="privacy.html" data-i18n="nav.privacy">Privacy</a>
+        <a href="https://github.com/keithxc/silexnib/issues">GitHub Issues</a>
+      </nav>
+    </div>
   </footer>
 
-  <script>
-    (function () {
-      var supported = ["en", "zh-TW", "ja", "ko", "de"];
-      function pick(tag) {
-        if (!tag) return "en";
-        var low = tag.toLowerCase();
-        if (low.indexOf("zh-tw") === 0 || low.indexOf("zh-hant") === 0 || low.indexOf("zh-hk") === 0) return "zh-TW";
-        if (low.indexOf("ja") === 0) return "ja";
-        if (low.indexOf("ko") === 0) return "ko";
-        if (low.indexOf("de") === 0) return "de";
-        return "en";
-      }
-      var sel = document.getElementById("langPicker");
-      var saved = null;
-      try { saved = localStorage.getItem("silexnib_lang"); } catch (e) {}
-      var init = supported.indexOf(saved) >= 0 ? saved : pick(navigator.language);
-      document.documentElement.lang = init;
-      sel.value = init;
-      sel.addEventListener("change", function () {
-        document.documentElement.lang = sel.value;
-        try { localStorage.setItem("silexnib_lang", sel.value); } catch (e) {}
-      });
-    })();
-  </script>
+  <script src="app.js" defer></script>
 </body>
 </html>

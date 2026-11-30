@@ -3,8 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>SilexNib — Offline Local Markdown &amp; Handwriting Notebooks</title>
-  <meta name="description" content="Pure-native offline local Markdown, physical page-by-page handwriting notebooks, and zero-server mTLS 1.3 sync across macOS, Linux, iPadOS, and iOS. Completely free." />
+  <meta name="color-scheme" content="light dark" />
+  <script>try{var t=localStorage.getItem("silexnib_theme");if(t==="light"||t==="dark")document.querySelector('meta[name="color-scheme"]').content=t;}catch(e){}</script>
+  <title>SilexNib — Pure-Native Offline Markdown, Books &amp; Handwriting Notebooks</title>
+  <meta name="description" content="Pure-native offline Markdown, Daily Notes, EPUB 2/3 &amp; PDF Books, physical Apple Pencil notebooks, and zero-server mTLS 1.3 sync across macOS, Linux, iPadOS, and iOS. Free forever." />
+  <meta property="og:title" content="SilexNib — Notes, Books &amp; Handwriting, Pure Native" />
+  <meta property="og:description" content="5.1× lower RAM than Electron, 0.84 ms Quick Open, 0.31 ms EPUB 3, Metal Apple Pencil notebooks, and direct LAN/Tailscale mTLS 1.3 sync. Free forever." />
+  <meta property="og:image" content="https://keithxc.github.io/silexnib/assets/hero-ecosystem.png" />
+  <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="assets/silexnib.svg" />
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -12,15 +18,35 @@
   <header class="nav">
     <div class="wrap nav-inner">
       <a class="brand" href="index.html">
-        <img src="assets/silexnib.svg" alt="SilexNib" />
+        <img src="assets/silexnib.svg" width="28" height="28" alt="" />
         <span>SilexNib</span>
       </a>
-      <nav class="nav-links">
-        <a class="active" href="index.html">Overview</a>
-        <a href="https://github.com/keithxc/silexnib/blob/main/spec/FORMAT.md">Open Format</a>
-        <a href="https://github.com/keithxc/silexnib/releases">Releases</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="support.html">Support</a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features" data-i18n="nav.features">Features</a>
+        <a href="#performance" data-i18n="nav.performance">Performance</a>
+        <a href="#platforms" data-i18n="nav.sync">Sync</a>
+        <a href="#open-format" data-i18n="nav.format">Open Format</a>
+        <a href="privacy.html" data-i18n="nav.privacy">Privacy</a>
+        <a href="support.html" data-i18n="nav.support">Support</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" id="themeToggle" class="icon-btn theme-toggle" title="Toggle color theme">
+          <span class="theme-opt-light">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>
+            </svg>
+            <span class="sr-only">Switch to light theme</span>
+          </span>
+          <span class="theme-opt-dark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+            <span class="sr-only">Switch to dark theme</span>
+          </span>
+        </button>
+
         <select id="langPicker" class="lang-select" aria-label="Language">
           <option value="en">English</option>
           <option value="zh-TW">繁體中文（台灣）</option>
@@ -28,158 +54,624 @@
           <option value="ko">한국어</option>
           <option value="de">Deutsch</option>
         </select>
-      </nav>
+
+        <a class="nav-cta" href="#download" data-i18n="nav.download">Download</a>
+      </div>
     </div>
   </header>
 
-  <main class="wrap">
-    <section class="hero" data-lang="en">
-      <span class="badge">Pure Native · Offline-First · Free Forever</span>
-      <h1>Local Markdown &amp; Paper-Like Handwriting, Without the Cloud.</h1>
-      <p class="lead">SilexNib unites fast native Markdown, Daily Notes, plain-text/PDF reading, physical page-by-page Apple Pencil notebooks, and zero-server LAN/Tailscale mTLS 1.3 sync across macOS, Linux, iPad, and iPhone.</p>
-      <div class="cta-row">
-        <a class="btn primary" href="https://github.com/keithxc/silexnib/releases">Download Desktop (macOS / Linux)</a>
-        <a class="btn" href="https://github.com/keithxc/silexnib/blob/main/spec/FORMAT.md">Open ILP1 / .snb Format</a>
-        <a class="btn" href="privacy.html">Privacy Policy</a>
+  <main>
+    <!-- ==================== HERO ==================== -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-badge">
+          <span class="hero-badge-dot" aria-hidden="true"></span>
+          <span data-i18n="hero.badge">Pure Native C++20 &amp; Metal · Zero Electron · Free Forever</span>
+        </div>
+
+        <h1 data-i18n="hero.title">Notes, Books &amp; Handwriting — Pure Native, Zero Cloud.</h1>
+
+        <p class="lead" data-i18n="hero.lead">
+          SilexNib unites fast Live Preview Markdown, year-archived Daily Notes, a pure-native EPUB 2/3 &amp; PDF library, physical Apple Pencil notebooks, and zero-server mTLS 1.3 sync across macOS, Linux, iPad, and iPhone.
+        </p>
+
+        <div class="cta-row">
+          <a class="btn primary" href="#download">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span data-i18n="hero.ctaDownload">Download SilexNib</span>
+          </a>
+          <a class="btn" href="https://github.com/keithxc/silexnib/blob/main/spec/FORMAT.md" data-i18n="hero.ctaFormat">Open ILP1 / .snb Format</a>
+          <a class="btn" href="https://github.com/keithxc/silexnib" data-i18n="hero.ctaGithub">GitHub</a>
+        </div>
+
+        <div class="platform-pills" aria-label="Supported platforms">
+          <span>macOS (Apple Silicon)</span>
+          <span>·</span>
+          <span>Linux (Wayland / X11 · Nix)</span>
+          <span>·</span>
+          <span>iPadOS (Apple Pencil + Metal)</span>
+          <span>·</span>
+          <span>iOS (iPhone)</span>
+        </div>
+
+        <div class="hero-stage">
+          <button type="button" class="media-trigger" data-caption="SilexNib across macOS/Linux Desktop, iPad Pro (Metal Handwriting), and iPhone 17 Pro (Built-In Books Library)">
+            <img src="assets/hero-ecosystem.png"
+                 alt="SilexNib running natively on macOS Desktop, iPad Pro with Apple Pencil handwriting, and iPhone 17 Pro Cosmic Orange showing the offline Books library"
+                 width="1848" height="916"
+                 fetchpriority="high" />
+          </button>
+        </div>
+
+        <div class="metrics-strip">
+          <div class="metric-card">
+            <div class="metric-val accent">5.1×</div>
+            <div class="metric-label" data-i18n="m1.label">Lower RAM vs Electron</div>
+            <div class="metric-sub" data-i18n="m1.sub">203 MB GUI · 178 MB BG vs 1,039 MB</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val green">0.84 ms</div>
+            <div class="metric-label" data-i18n="m2.label">Quick Switcher</div>
+            <div class="metric-sub" data-i18n="m2.sub">Fuzzy match on 2,383-file vault (M4)</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val warm">&lt; 400 ms</div>
+            <div class="metric-label" data-i18n="m3.label">6-Device QuickPush</div>
+            <div class="metric-sub" data-i18n="m3.sub">Direct LAN / Tailscale mTLS 1.3 mesh</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">7.9 MB</div>
+            <div class="metric-label" data-i18n="m4.label">Native Footprint</div>
+            <div class="metric-sub" data-i18n="m4.sub">43× smaller than Electron (341 MB)</div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="hero" data-lang="zh-TW">
-      <span class="badge">純原生編譯 · 離線優先 · 永久免費</span>
-      <h1>離線本地 Markdown 與紙本手寫筆記，無需任何雲端。</h1>
-      <p class="lead">SilexNib 結合純原生 Markdown 即時預覽、每日日記、程式碼與 PDF 檢視、Apple Pencil 實體分頁手寫筆記本，以及零伺服器 LAN / Tailscale mTLS 1.3 跨裝置同步，涵蓋 macOS、Linux、iPad 與 iPhone。</p>
-      <div class="cta-row">
-        <a class="btn primary" href="https://github.com/keithxc/silexnib/releases">下載桌面版（macOS / Linux）</a>
-        <a class="btn" href="https://github.com/keithxc/silexnib/blob/main/spec/FORMAT.md">開放手寫格式規範（ILP1 / .snb）</a>
-        <a class="btn" href="privacy.html">隱私權政策</a>
+    <!-- ==================== INTERACTIVE FEATURE SHOWCASE ==================== -->
+    <section id="features" class="band band-deferred">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker" data-i18n="feat.kicker">Built for Real Workflows</span>
+          <h2 data-i18n="feat.title">Four Native Pillars, One Clean Local Vault.</h2>
+          <p data-i18n="feat.lead">Every Markdown note, attachment bundle, EPUB book, annotated PDF, and physical handwriting notebook stays an ordinary file you own forever.</p>
+        </div>
+
+        <div class="tabs-shell" data-tabs="features">
+          <div class="tablist-wrap">
+            <div class="tablist" role="tablist" focusgroup="tablist nomemory" aria-label="SilexNib core capabilities">
+              <button type="button" role="tab" id="tab-daily" data-panel="panel-daily" aria-selected="true" focusgroupstart data-i18n="tab.daily">Daily Notes &amp; Markdown</button>
+              <button type="button" role="tab" id="tab-books" data-panel="panel-books" aria-selected="false" tabindex="-1" data-i18n="tab.books">Books &amp; PDF Reader</button>
+              <button type="button" role="tab" id="tab-ink" data-panel="panel-ink" aria-selected="false" tabindex="-1" data-i18n="tab.ink">Apple Pencil &amp; .snb</button>
+              <button type="button" role="tab" id="tab-sync" data-panel="panel-sync" aria-selected="false" tabindex="-1" data-i18n="tab.sync">mTLS 1.3 Sync</button>
+            </div>
+          </div>
+
+          <div class="tabpanels">
+            <!-- Panel 1: Daily Notes & Markdown -->
+            <div role="tabpanel" id="panel-daily" aria-labelledby="tab-daily" tabindex="0">
+              <div class="panel-inner">
+                <div class="feature-layout">
+                  <div class="feature-copy">
+                    <h3 data-i18n="f1.title">Daily Notes with Borderless Companion Sketches</h3>
+                    <p data-i18n="f1.desc">Write in crisp pure-native Live Preview with GFM tables, callouts, wikilinks, and Tasks Rollup — and sketch freely right below your journal in a sibling .snb notebook.</p>
+                    <ul class="check-list">
+                      <li data-i18n="f1.b1">Hardcoded 00_journal/YYYY/YYYY-MM-DD.md with optional template expansion &amp; single-click calendar stepping</li>
+                      <li data-i18n="f1.b2">Portable ./&lt;note&gt;.assets/ bundles automatically follow renames &amp; moves with zero broken links</li>
+                      <li data-i18n="f1.b3">Sibling &lt;note&gt;.snb sketches render borderlessly below Markdown on macOS, Linux, iPad &amp; iPhone</li>
+                      <li data-i18n="f1.b4">Native syntax highlighting for 26+ programming languages &amp; instant 2.76 ms full-text search</li>
+                    </ul>
+                  </div>
+
+                  <div class="feature-gallery">
+                    <div class="gallery-row-2">
+                      <figure class="shot-card">
+                        <button type="button" class="media-trigger" data-caption="Desktop Daily Note — Pure-Native Live Preview with GFM tables, tasks &amp; wikilinks">
+                          <img src="assets/desktop-daily-note.png" alt="SilexNib Desktop Daily Note Live Preview" width="1600" height="994" loading="lazy" />
+                        </button>
+                        <figcaption>Desktop Live Preview (Qt 6 native)</figcaption>
+                      </figure>
+                      <figure class="shot-card">
+                        <button type="button" class="media-trigger" data-caption="Borderless sibling 2026-11-30.snb companion sketch rendered right below the Daily Note">
+                          <img src="assets/desktop-daily-sketch.png" alt="Companion .snb sketch below Daily Note on Desktop" width="1600" height="994" loading="lazy" />
+                        </button>
+                        <figcaption>Borderless companion .snb sketch</figcaption>
+                      </figure>
+                    </div>
+                    <div class="gallery-devices">
+                      <figure class="shot-card device-stage">
+                        <button type="button" class="media-trigger" data-caption="iPad Pro — Daily Note Live Preview with companion Apple Pencil sketch below">
+                          <img src="assets/preview-markdown-ipad.png" alt="iPad Pro Daily Note and companion sketch" width="897" height="1260" loading="lazy" />
+                        </button>
+                        <figcaption>iPad Pro · Live Preview + .snb</figcaption>
+                      </figure>
+                      <figure class="shot-card device-stage">
+                        <button type="button" class="media-trigger" data-caption="iPhone 17 Pro — Fast one-handed Daily Notes and Markdown editing">
+                          <img src="assets/iphone-daily-note.png" alt="iPhone 17 Pro Cosmic Orange Daily Note" width="572" height="1180" loading="lazy" />
+                        </button>
+                        <figcaption>iPhone 17 Pro · One-handed edit</figcaption>
+                      </figure>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 2: Books & PDF -->
+            <div role="tabpanel" id="panel-books" aria-labelledby="tab-books" hidden="until-found">
+              <div class="panel-inner">
+                <div class="feature-layout">
+                  <div class="feature-copy">
+                    <h3 data-i18n="f2.title">Instant Offline Bookshelf &amp; ISO 32000-1 PDF Editor</h3>
+                    <p data-i18n="f2.desc">A zero-WebView EPUB 2/3 engine in C++20 + TextKit 2 / Qt opens books in 0.31 ms alongside first-class native PDF annotations saved directly inside the standard PDF.</p>
+                    <ul class="check-list">
+                      <li data-i18n="f2.b1">Browse by All, Reading, Folders, Authors, Format, or Language with 2-tier cover caching (41.7 ms for 592 books)</li>
+                      <li data-i18n="f2.b2">5 warm &amp; Soft Dark paper themes, Latin + CJK font stacks, collapsible multi-level TOC &amp; #fragment bookmarks</li>
+                      <li data-i18n="f2.b3">One-click Quote-to-Note inserts formatted citations straight into today's Daily Note</li>
+                      <li data-i18n="f2.b4">PDF highlights, sticky notes, FreeText, Apple Pencil vector /Ink &amp; page organizer — zero sidecars</li>
+                    </ul>
+                  </div>
+
+                  <div class="feature-gallery">
+                    <div class="gallery-row-2">
+                      <figure class="shot-card">
+                        <button type="button" class="media-trigger" data-caption="Desktop Books Library — 6 dimensions, 2-tier cover cache &amp; Bauhaus fallback covers">
+                          <img src="assets/desktop-books-library.png" alt="SilexNib Desktop Books Library" width="1600" height="994" loading="lazy" fetchpriority="low" />
+                        </button>
+                        <figcaption>Desktop 6-dimension Bookshelf</figcaption>
+                      </figure>
+                      <figure class="shot-card">
+                        <button type="button" class="media-trigger" data-caption="Desktop Pure-Native EPUB 3 Reader — 0.31 ms open, 5 paper themes &amp; Quote-to-Note">
+                          <img src="assets/desktop-epub-reader.png" alt="SilexNib Desktop EPUB 3 Reader" width="1600" height="994" loading="lazy" fetchpriority="low" />
+                        </button>
+                        <figcaption>Pure-native EPUB 3 Reader</figcaption>
+                      </figure>
+                    </div>
+                    <div class="gallery-devices">
+                      <figure class="shot-card device-stage">
+                        <button type="button" class="media-trigger" data-caption="iPad Pro — Native ISO 32000-1 PDF Editor with highlights, sticky notes &amp; Apple Pencil /Ink">
+                          <img src="assets/ipad-pdf-editor.png" alt="iPad Pro Native PDF Editor" width="897" height="1260" loading="lazy" fetchpriority="low" />
+                        </button>
+                        <figcaption>iPad Pro · Native ISO 32000-1 PDF</figcaption>
+                      </figure>
+                      <figure class="shot-card device-stage">
+                        <button type="button" class="media-trigger" data-caption="iPhone 17 Pro — Pure-native TextKit 2 EPUB 3 reader with warm paper typography">
+                          <img src="assets/iphone-epub-reader.png" alt="iPhone 17 Pro Cosmic Orange EPUB 3 Reader" width="572" height="1180" loading="lazy" fetchpriority="low" />
+                        </button>
+                        <figcaption>iPhone 17 Pro · TextKit 2 EPUB 3</figcaption>
+                      </figure>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 3: Handwriting -->
+            <div role="tabpanel" id="panel-ink" aria-labelledby="tab-ink" hidden="until-found">
+              <div class="panel-inner">
+                <div class="feature-layout">
+                  <div class="feature-copy">
+                    <h3 data-i18n="f3.title">Physical Page-by-Page Notebooks, Never an Infinite Void</h3>
+                    <p data-i18n="f3.desc">Fixed A5, B5, A4, and iPad 3:4 paper presets driven by a triple-buffered Metal ink engine (~0% idle CPU) on iPad and full mouse/keyboard parity on Desktop.</p>
+                    <ul class="check-list">
+                      <li data-i18n="f3.b1">Fountain pen, gel pen, brush, highlighter, lasso move, text blocks &amp; discrete per-page ILP1 storage</li>
+                      <li data-i18n="f3.b2">iPhone opens handwritten notebooks safely in view-only mode (zoom, flip, export) — zero pocket edits</li>
+                      <li data-i18n="f3.b3">One-click export to multi-page vector PDF (.pdf) and Xournal++ (.xopp)</li>
+                      <li data-i18n="f3.b4">Open CC0 1.0 Public Domain binary format (ilp1.h, snb.h, Python CLI) for lifelong portability</li>
+                    </ul>
+                  </div>
+
+                  <div class="feature-gallery">
+                    <figure class="shot-card">
+                      <button type="button" class="media-trigger" data-caption="Desktop Handwriting Notebook — full viewing, mouse/keyboard editing &amp; vector PDF/.xopp export">
+                        <img src="assets/desktop-notebook.png" alt="SilexNib Desktop Handwriting Notebook" width="1600" height="994" loading="lazy" fetchpriority="low" />
+                      </button>
+                      <figcaption>macOS &amp; Linux Desktop `.snb` Notebook Editor</figcaption>
+                    </figure>
+                    <div class="gallery-devices">
+                      <figure class="shot-card device-stage">
+                        <button type="button" class="media-trigger" data-caption="iPad Pro — Flagship Apple Pencil Metal ink engine on fixed A5 grid paper">
+                          <img src="assets/preview-notebook-ipad.png" alt="iPad Pro Physical Page-by-Page Handwriting Notebook" width="897" height="1260" loading="lazy" fetchpriority="low" />
+                        </button>
+                        <figcaption>iPad Pro · Metal Apple Pencil Ink</figcaption>
+                      </figure>
+                      <figure class="shot-card device-stage">
+                        <button type="button" class="media-trigger" data-caption="iPhone 17 Pro — Safe view-only notebook inspection with pinch zoom &amp; export">
+                          <img src="assets/iphone-notebook.png" alt="iPhone 17 Pro Cosmic Orange Notebook Viewer" width="572" height="1180" loading="lazy" fetchpriority="low" />
+                        </button>
+                        <figcaption>iPhone 17 Pro · Safe view-only mode</figcaption>
+                      </figure>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 4: Zero-Server mTLS 1.3 Sync -->
+            <div role="tabpanel" id="panel-sync" aria-labelledby="tab-sync" hidden="until-found">
+              <div class="panel-inner">
+                <div class="feature-layout">
+                  <div class="feature-copy">
+                    <h3 data-i18n="f4.title">Direct LAN &amp; Tailscale Sync — Zero Servers, Zero Accounts</h3>
+                    <p data-i18n="f4.desc">Pair macOS, Linux, iPad, and iPhone by scanning a one-time QR code with SHA-256 certificate pinning. Changes propagate across your private mesh in under 400 ms.</p>
+                    <ul class="check-list">
+                      <li data-i18n="f4.b1">Mutual TLS 1.3 (TLS_AES_256_GCM_SHA384) directly between your own devices — never touches a cloud relay</li>
+                      <li data-i18n="f4.b2">Monotonic CRDT merging for .ilp pages and notebook.json prevents overwrites on concurrent Apple Pencil edits</li>
+                      <li data-i18n="f4.b3">100% pure vaults with zero .silex/ hidden directories — safe for Git, rsync, or Syncthing</li>
+                      <li data-i18n="f4.b4">Black-hole circuit breaker automatically halts sync if an unmounted volume drops &gt;80% of files</li>
+                    </ul>
+                  </div>
+
+                  <div class="feature-gallery">
+                    <figure class="shot-card">
+                      <button type="button" class="media-trigger" data-caption="Desktop Zero-Server mTLS 1.3 Sync Circle — QR pairing &amp; peer management">
+                        <img src="assets/desktop-sync-circle.png" alt="SilexNib Desktop mTLS 1.3 Sync Circle" width="1400" height="1161" loading="lazy" fetchpriority="low" />
+                      </button>
+                      <figcaption>Desktop Sync Circle (LAN / Tailscale QR)</figcaption>
+                    </figure>
+                    <div class="gallery-devices">
+                      <figure class="shot-card device-stage">
+                        <button type="button" class="media-trigger" data-caption="iPad Pro — Live mTLS 1.3 peer mesh with Mac, Linux &amp; iPhone">
+                          <img src="assets/ipad-sync-settings.png" alt="iPad Pro Sync Settings" width="897" height="1260" loading="lazy" fetchpriority="low" />
+                        </button>
+                        <figcaption>iPad Pro · Live 3-peer circle</figcaption>
+                      </figure>
+                      <figure class="shot-card device-stage">
+                        <button type="button" class="media-trigger" data-caption="iPhone 17 Pro — System Camera silex:// QR deep-link pairing">
+                          <img src="assets/iphone-sync-settings.png" alt="iPhone 17 Pro Cosmic Orange Sync Settings" width="572" height="1180" loading="lazy" fetchpriority="low" />
+                        </button>
+                        <figcaption>iPhone 17 Pro · Instant QR sync</figcaption>
+                      </figure>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="hero" data-lang="ja">
-      <span class="badge">ピュアネイティブ · オフライン優先 · 完全無料</span>
-      <h1>ローカル Markdown と紙の質感の手書きノートを、クラウドなしで。</h1>
-      <p class="lead">SilexNib は C++20・Qt 6・UIKit / Metal による高速ネイティブ知識ベースです。Markdown ライブプレビュー、デイリーノート、PDF、ページ単位の手書きノート、サーバー不要の mTLS 1.3 同期を macOS・Linux・iPad・iPhone で提供します。</p>
-      <div class="cta-row">
-        <a class="btn primary" href="https://github.com/keithxc/silexnib/releases">デスクトップ版ダウンロード</a>
-        <a class="btn" href="https://github.com/keithxc/silexnib/blob/main/spec/FORMAT.md">オープン手書き仕様 (ILP1 / .snb)</a>
-        <a class="btn" href="privacy.html">プライバシーポリシー</a>
+    <!-- ==================== REAL-WORLD PERFORMANCE BENCHMARK ==================== -->
+    <section id="performance" class="band band-deferred">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker" data-i18n="perf.kicker">Measured, Not Claimed</span>
+          <h2 data-i18n="perf.title">5.1× Less Memory. Sub-Millisecond Navigation.</h2>
+          <p data-i18n="perf.lead">Benchmarked side-by-side on the exact same 2,383-file / 1.88 GB local vault (1,134 Markdown notes, 480 EPUBs, 112 PDFs, 394 images, 3 .snb notebooks).</p>
+        </div>
+
+        <figure class="diagram-frame reveal">
+          <button type="button" class="media-trigger" data-caption="SilexNib 1.0 vs Obsidian 1.13.7 (Electron 43) — Real 2,383-File / 1.88 GB Vault Benchmark">
+            <img src="assets/benchmark-obsidian-vs-silex.svg" alt="Real-world benchmark chart comparing SilexNib pure-native memory, process count, install size, and latency against Obsidian Electron" width="1120" height="652" loading="lazy" />
+          </button>
+          <figcaption>Click diagram to inspect full resolution · Measured via <code>/proc/PID/smaps_rollup</code> across all child processes on NixOS Wayland (Ryzen 7 7840U) &amp; Apple M4 (macOS).</figcaption>
+        </figure>
+
+        <div tabindex="0" role="region" aria-labelledby="bench-caption" class="table-wrapper reveal">
+          <table class="bench-table" style="--col-2:'SilexNib GUI';--col-3:'SilexNib BG';--col-4:'Obsidian 1.13.7';--col-5:'Advantage';">
+            <caption id="bench-caption" data-i18n="perf.caption">Real 2,383-file / 1.88 GB Vault · AMD Ryzen 7 7840U (NixOS KDE Wayland) &amp; Apple M4 (macOS)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Metric</th>
+                <th scope="col">SilexNib 1.0 (GUI)</th>
+                <th scope="col">SilexNib (BG Sync)</th>
+                <th scope="col">Obsidian 1.13.7 (Electron 43)</th>
+                <th scope="col">Advantage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">OS Processes</th>
+                <td><strong>1</strong></td>
+                <td><strong>1</strong></td>
+                <td>7</td>
+                <td><span class="delta-pill">7× fewer</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Total RSS Memory</th>
+                <td><strong>202.9 MB</strong></td>
+                <td><strong>178.1 MB</strong></td>
+                <td>1,039.4 MB</td>
+                <td><span class="delta-pill">5.1× lower</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Proportional RAM (PSS)</th>
+                <td><strong>164.5 MB</strong></td>
+                <td><strong>91.2 MB</strong></td>
+                <td>625.2 MB</td>
+                <td><span class="delta-pill">3.8×–6.9× lower</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Private Dirty RAM</th>
+                <td><strong>146.8 MB</strong></td>
+                <td><strong>66.7 MB</strong></td>
+                <td>442.2 MB</td>
+                <td><span class="delta-pill">3.0×–6.6× lower</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Threads / Open FDs</th>
+                <td><strong>17 / 40</strong></td>
+                <td><strong>15 / 33</strong></td>
+                <td>116 / 302</td>
+                <td><span class="delta-pill">6.8×–7.6× fewer</span></td>
+              </tr>
+              <tr>
+                <th scope="row">App + Runtime Footprint</th>
+                <td><span><strong>7.9 MB</strong> (5.9 MB bin)</span></td>
+                <td>—</td>
+                <td>341 MB (26 MB + 315 MB)</td>
+                <td><span class="delta-pill">43× smaller</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Quick Switcher (Cmd/Ctrl+P)</th>
+                <td><span><strong>0.84 ms</strong> (M4)</span></td>
+                <td><span><strong>1.49 ms</strong> (Ryzen 7)</span></td>
+                <td>—</td>
+                <td><span class="delta-pill">Sub-millisecond</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Global Full-Text Search (1,134 .md)</th>
+                <td><span><strong>2.76 ms</strong> (M4)</span></td>
+                <td><span><strong>8.62 ms</strong> (Ryzen 7)</span></td>
+                <td>—</td>
+                <td><span class="delta-pill">Instant</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Open EPUB 3 Book / Chapter</th>
+                <td><span><strong>0.31 ms</strong> / <strong>0.07 ms</strong></span></td>
+                <td><span><strong>0.48 ms</strong> / <strong>0.10 ms</strong></span></td>
+                <td>—</td>
+                <td><span class="delta-pill">Zero WebView</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
-    <section class="hero" data-lang="ko">
-      <span class="badge">순수 네이티브 · 오프라인 우선 · 평생 무료</span>
-      <h1>클라우드 없이 즐기는 로컬 Markdown과 종이 질감 필기 노트.</h1>
-      <p class="lead">SilexNib는 macOS, Linux, iPad, iPhone을 위한 순수 네이티브 지식 저장소입니다. 라이브 프리뷰 Markdown, 데일리 노트, PDF, 페이지 단위 Apple Pencil 필기 노트, 서버 없는 LAN/Tailscale mTLS 1.3 동기화를 무료로 제공합니다.</p>
-      <div class="cta-row">
-        <a class="btn primary" href="https://github.com/keithxc/silexnib/releases">데스크톱 다운로드</a>
-        <a class="btn" href="https://github.com/keithxc/silexnib/blob/main/spec/FORMAT.md">오픈 필기 규격 (ILP1 / .snb)</a>
-        <a class="btn" href="privacy.html">개인정보 처리방침</a>
+    <!-- ==================== 4-PLATFORM ARCHITECTURE & SYNC ==================== -->
+    <section id="platforms" class="band band-deferred">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker" data-i18n="plat.kicker">One Shared C++20 Core</span>
+          <h2 data-i18n="plat.title">Native on Every Screen You Own</h2>
+          <p data-i18n="plat.lead">Zero cross-platform web wrappers. Every platform renders with its native UI toolkit while sharing one verified C++20 engine.</p>
+        </div>
+
+        <figure class="diagram-frame reveal">
+          <button type="button" class="media-trigger" data-caption="4-Platform Pure-Native Architecture &amp; Zero-Server mTLS 1.3 Peer-to-Peer Sync Mesh">
+            <img src="assets/architecture-sync-mesh.svg" alt="Architecture diagram showing macOS, Linux, iPadOS, and iOS sharing pure C++20 libsilex_core and syncing directly over mTLS 1.3" width="1120" height="580" loading="lazy" />
+          </button>
+          <figcaption>Click diagram to inspect full resolution · Direct LAN / Tailscale mTLS 1.3 mesh with QR SHA-256 certificate pinning &amp; CRDT handwriting convergence.</figcaption>
+        </figure>
+
+        <div class="cards-4 reveal">
+          <div class="info-card">
+            <span class="tag">macOS</span>
+            <h3>Apple Silicon Native</h3>
+            <p>C++20 + Qt 6 + AppKit + PDFKit. Embedded Liquid Glass titlebar chrome, native IME, mouse/KB <code>.snb</code> editing, and menu-bar background sync.</p>
+          </div>
+          <div class="info-card">
+            <span class="tag">Linux</span>
+            <h3>Wayland &amp; X11 Parity</h3>
+            <p>C++20 + Qt 6 + Apache-2.0 PDFium. Frameless chrome, Fcitx5 CJK IME, 67 MB systemd sync daemon, and DEB/RPM/Arch/AppImage/Flatpak/Nix.</p>
+          </div>
+          <div class="info-card">
+            <span class="tag warm">iPadOS</span>
+            <h3>Flagship Apple Pencil</h3>
+            <p>C++20 + Swift + UIKit + triple-buffered Metal (~0% idle CPU) + TextKit 2 + PDFKit. Full handwriting, Live Preview, EPUB 3, PDF ink, and QR sync.</p>
+          </div>
+          <div class="info-card">
+            <span class="tag warm">iOS</span>
+            <h3>One-Handed iPhone</h3>
+            <p>Compact Markdown &amp; Daily Notes authoring, full offline EPUB/PDF library, QR sync, and strict view-only <code>.snb</code> inspection with PDF/<code>.xopp</code> export.</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="hero" data-lang="de">
-      <span class="badge">100 % Nativ · Offline-First · Dauerhaft Gratis</span>
-      <h1>Lokales Markdown &amp; Handschrift-Notizbücher — ganz ohne Cloud.</h1>
-      <p class="lead">SilexNib vereint natives Live-Preview-Markdown, Tagesnotizen, Code-/PDF-Ansicht, seitenbasierte Apple-Pencil-Notizbücher und serverlose mTLS-1.3-Synchronisierung (LAN / Tailscale) für macOS, Linux, iPad und iPhone.</p>
-      <div class="cta-row">
-        <a class="btn primary" href="https://github.com/keithxc/silexnib/releases">Desktop-Downloads</a>
-        <a class="btn" href="https://github.com/keithxc/silexnib/blob/main/spec/FORMAT.md">Offenes Format (ILP1 / .snb)</a>
-        <a class="btn" href="privacy.html">Datenschutz</a>
+    <!-- ==================== OPEN HANDWRITING FORMAT (CC0 1.0) ==================== -->
+    <section id="open-format" class="band band-deferred">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker" data-i18n="spec.kicker">Open Standard · CC0 1.0 Public Domain</span>
+          <h2 data-i18n="spec.title">Your Handwriting Is Never Locked In.</h2>
+          <p data-i18n="spec.lead">While SilexNib's compiled binaries are freeware, the ILP1 page format and *.snb/ notebook container are dedicated to the Public Domain with single-header C99 SDKs and a zero-dependency Python CLI.</p>
+        </div>
+
+        <div class="cards-3 reveal">
+          <div class="info-card">
+            <span class="tag">ILP1 v1.1 Binary</span>
+            <h3>Single-Header C99 Codec</h3>
+            <p>Open little-endian binary strokes with 128-bit IDs, HLC timestamps, and CRDT tombstones. Drop <code>spec/ilp1.h</code> into any C/C++/Rust/Swift project.</p>
+          </div>
+          <div class="info-card">
+            <span class="tag">*.snb/ Container</span>
+            <h3>Page-by-Page Manifest</h3>
+            <p>Human-readable <code>notebook.json</code> + discrete <code>pages/&lt;id&gt;.ilp</code> files verified by <code>notebook.schema.json</code> and single-header <code>spec/snb.h</code>.</p>
+          </div>
+          <div class="info-card">
+            <span class="tag warm">Zero Lock-In</span>
+            <h3>PDF, Xournal++ &amp; SVG Export</h3>
+            <p>Built-in multi-page vector PDF and <code>.xopp</code> export inside the app, plus zero-dependency <code>spec/ilp1_tool.py</code> CLI for batch inspection &amp; conversion.</p>
+          </div>
+        </div>
+
+        <div class="spec-links reveal">
+          <a class="btn" href="https://github.com/keithxc/silexnib/blob/main/spec/FORMAT.md">Read FORMAT.md</a>
+          <a class="btn" href="https://github.com/keithxc/silexnib/blob/main/spec/ilp1.h">ilp1.h (C99)</a>
+          <a class="btn" href="https://github.com/keithxc/silexnib/blob/main/spec/snb.h">snb.h (C99)</a>
+          <a class="btn" href="https://github.com/keithxc/silexnib/blob/main/spec/ilp1_tool.py">ilp1_tool.py</a>
+          <a class="btn" href="https://github.com/keithxc/silexnib/blob/main/spec/notebook.schema.json">JSON Schema</a>
+        </div>
       </div>
     </section>
 
-    <section class="shots">
-      <figure>
-        <img src="assets/benchmark-obsidian-vs-silex.svg" alt="SilexNib vs Obsidian Real-World Benchmark" />
-        <figcaption>Measured on a real 2,383-file / 1.88 GB vault: 5.1× lower RSS, 1 process vs 7, 0.84 ms Quick Open</figcaption>
-      </figure>
-      <figure>
-        <img src="assets/architecture-sync-mesh.svg" alt="4-Platform Zero-Server mTLS 1.3 Sync Mesh" />
-        <figcaption>macOS · Linux · iPadOS · iOS — 1 shared C++20 core &amp; direct LAN / Tailscale mTLS 1.3 sync</figcaption>
-      </figure>
-    </section>
+    <!-- ==================== DOWNLOAD HUB ==================== -->
+    <section id="download" class="band band-deferred">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker" data-i18n="dl.kicker">100% Free Forever · Zero Accounts</span>
+          <h2 data-i18n="dl.title">Download SilexNib</h2>
+          <p data-i18n="dl.lead">Pick your platform below. Desktop releases ship signed binaries for Apple Silicon macOS, 6 native Linux package formats, and a zero-compile Nix Flake.</p>
+        </div>
 
-    <section class="shots">
-      <figure>
-        <img src="assets/desktop-daily-note.png" alt="SilexNib Desktop Daily Note Live Preview" />
-        <figcaption>Daily Notes (00_journal/YYYY/YYYY-MM-DD.md) with pure-native Live Preview &amp; companion sketches</figcaption>
-      </figure>
-      <figure>
-        <img src="assets/desktop-books-library.png" alt="SilexNib Built-in Books Library" />
-        <figcaption>Built-in Books Library &amp; pure-native EPUB 2/3 + PDF reader (0.31 ms open, Quote-to-Note)</figcaption>
-      </figure>
-    </section>
+        <div class="tabs-shell" data-tabs="downloads">
+          <div class="tablist-wrap">
+            <div class="tablist" role="tablist" focusgroup="tablist nomemory" aria-label="Download platforms">
+              <button type="button" role="tab" id="tab-dl-mac" data-panel="dl-mac" aria-selected="true" focusgroupstart data-i18n="dl.tabMac">macOS</button>
+              <button type="button" role="tab" id="tab-dl-linux" data-panel="dl-linux" aria-selected="false" tabindex="-1" data-i18n="dl.tabLinux">Linux</button>
+              <button type="button" role="tab" id="tab-dl-nix" data-panel="dl-nix" aria-selected="false" tabindex="-1" data-i18n="dl.tabNix">Nix / NixOS</button>
+              <button type="button" role="tab" id="tab-dl-ios" data-panel="dl-ios" aria-selected="false" tabindex="-1" data-i18n="dl.tabIos">iPad &amp; iPhone</button>
+            </div>
+          </div>
 
-    <section class="shots">
-      <figure>
-        <img src="assets/preview-markdown-ipad.png" alt="SilexNib iPad Daily Note and Companion Sketch" />
-        <figcaption>iPad Live Preview Markdown + borderless companion .snb sketch</figcaption>
-      </figure>
-      <figure>
-        <img src="assets/preview-notebook-ipad.png" alt="SilexNib Physical Handwriting Notebook" />
-        <figcaption>Physical Page-by-Page Metal Handwriting (*.snb/ + open CC0 ILP1 format)</figcaption>
-      </figure>
-    </section>
+          <div class="tabpanels">
+            <!-- macOS -->
+            <div role="tabpanel" id="dl-mac" aria-labelledby="tab-dl-mac" tabindex="0">
+              <div class="panel-inner">
+                <div class="dl-grid">
+                  <div class="dl-card">
+                    <h4>Apple Silicon Installer <span class="dl-meta">.dmg</span></h4>
+                    <p>Drag-and-drop <code>Silex.app</code> for macOS arm64 (M1–M5). Native AppKit chrome, PDFKit annotations, and menu-bar background sync.</p>
+                    <a class="btn primary" href="https://github.com/keithxc/silexnib/releases">Download macOS .dmg</a>
+                  </div>
+                  <div class="dl-card">
+                    <h4>Portable App Archive <span class="dl-meta">.zip</span></h4>
+                    <p>Standalone compressed <code>Silex.app</code> bundle with SHA-256 verification for automated deployment or nix-darwin.</p>
+                    <a class="btn" href="https://github.com/keithxc/silexnib/releases">Download macOS .zip</a>
+                  </div>
+                  <div class="dl-card">
+                    <h4>nix-darwin Flake <span class="dl-meta">Prebuilt</span></h4>
+                    <p>Run directly or declare per-vault sync circles in your <code>flake.nix</code> without compiling Qt or C++ from source.</p>
+                    <div class="cmd-box">
+                      <code>nix run github:keithxc/silexnib</code>
+                      <button type="button" class="copy-btn" data-copy="nix run github:keithxc/silexnib" data-i18n="dl.copy">Copy</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
 
-    <section class="shots">
-      <figure>
-        <img src="assets/ipad-epub-reader.png" alt="SilexNib iPad Pure-Native EPUB 3 Reader" />
-        <figcaption>Pure-native TextKit 2 EPUB 3 reader with warm paper themes, TOC &amp; bookmarks</figcaption>
-      </figure>
-      <figure>
-        <img src="assets/desktop-sync-circle.png" alt="SilexNib Zero-Server mTLS 1.3 Sync Circle" />
-        <figcaption>Zero-Server mTLS 1.3 Sync Circle with QR SHA-256 certificate pinning (&lt; 400 ms QuickPush)</figcaption>
-      </figure>
-    </section>
+            <!-- Linux -->
+            <div role="tabpanel" id="dl-linux" aria-labelledby="tab-dl-linux" hidden="until-found">
+              <div class="panel-inner">
+                <div class="dl-grid">
+                  <div class="dl-card">
+                    <h4>Debian / Ubuntu / Pop!_OS <span class="dl-meta">.deb</span></h4>
+                    <p>Native x86_64 package (<code>glibc &gt;= 2.39</code>) with desktop entry, MIME icons, and systemd user sync service.</p>
+                    <div class="cmd-box">
+                      <code>sudo apt install ./silex_*_amd64.deb</code>
+                      <button type="button" class="copy-btn" data-copy="sudo apt install ./silex_*_amd64.deb" data-i18n="dl.copy">Copy</button>
+                    </div>
+                  </div>
+                  <div class="dl-card">
+                    <h4>Fedora / openSUSE / Bazzite <span class="dl-meta">.rpm</span></h4>
+                    <p>Native Wayland Qt 6 + PDFium RPM package for RPM-based desktops.</p>
+                    <div class="cmd-box">
+                      <code>sudo dnf install ./silex-*.x86_64.rpm</code>
+                      <button type="button" class="copy-btn" data-copy="sudo dnf install ./silex-*.x86_64.rpm" data-i18n="dl.copy">Copy</button>
+                    </div>
+                  </div>
+                  <div class="dl-card">
+                    <h4>Arch / CachyOS / Manjaro <span class="dl-meta">.pkg.tar.zst</span></h4>
+                    <p>Prebuilt pacman archive ready for Wayland compositors (Hyprland, KDE Plasma, GNOME).</p>
+                    <div class="cmd-box">
+                      <code>sudo pacman -U ./silex-*-x86_64.pkg.tar.zst</code>
+                      <button type="button" class="copy-btn" data-copy="sudo pacman -U ./silex-*-x86_64.pkg.tar.zst" data-i18n="dl.copy">Copy</button>
+                    </div>
+                  </div>
+                  <div class="dl-card">
+                    <h4>Universal AppImage &amp; Flatpak <span class="dl-meta">Portable</span></h4>
+                    <p>Single-file executable AppImage, sandboxed Flatpak bundle, or portable <code>.tar.gz</code> archive from GitHub Releases.</p>
+                    <a class="btn primary" href="https://github.com/keithxc/silexnib/releases" data-i18n="dl.releasesBtn">Browse All GitHub Releases</a>
+                  </div>
+                </div>
+              </div>
+            </div>
 
-    <section class="grid">
-      <div class="card">
-        <h3>Zero Electron &amp; Zero Cloud</h3>
-        <p>Compiled C++20 core shared across macOS, Linux, iPadOS, and iOS. Your notes live strictly as plain local files on your own devices.</p>
-      </div>
-      <div class="card">
-        <h3>Built-in mTLS 1.3 Sync</h3>
-        <p>Direct peer-to-peer sync over LAN or Tailscale with QR fingerprint pinning, isolated per-vault state, and a mass-deletion black-hole circuit breaker.</p>
-      </div>
-      <div class="card">
-        <h3>Open Handwriting Protocol</h3>
-        <p><code>ILP1</code> and <code>*.snb/</code> are dedicated under CC0 1.0 Public Domain with vector PDF and Xournal++ (<code>.xopp</code>) export. Other apps are welcome to interoperate.</p>
+            <!-- Nix -->
+            <div role="tabpanel" id="dl-nix" aria-labelledby="tab-dl-nix" hidden="until-found">
+              <div class="panel-inner">
+                <div class="dl-grid">
+                  <div class="dl-card">
+                    <h4>Instant Prebuilt Binary Run <span class="dl-meta">Flake</span></h4>
+                    <p>Fetches verified release binaries directly with zero local C++/Qt compilation on both <code>x86_64-linux</code> and <code>aarch64-darwin</code>.</p>
+                    <div class="cmd-box">
+                      <code>nix run github:keithxc/silexnib</code>
+                      <button type="button" class="copy-btn" data-copy="nix run github:keithxc/silexnib" data-i18n="dl.copy">Copy</button>
+                    </div>
+                  </div>
+                  <div class="dl-card">
+                    <h4>Declarative NixOS / Home Manager <span class="dl-meta">Modules</span></h4>
+                    <p>Exposes <code>nixosModules.silex</code>, <code>darwinModules.silex</code>, and <code>homeManagerModules.silex</code> with declarative multi-vault sync peers (<code>services.silex.vaults</code>).</p>
+                    <div class="cmd-box">
+                      <code>inputs.silex.url = "github:keithxc/silexnib";</code>
+                      <button type="button" class="copy-btn" data-copy='inputs.silex.url = "github:keithxc/silexnib";' data-i18n="dl.copy">Copy</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- iPad & iPhone -->
+            <div role="tabpanel" id="dl-ios" aria-labelledby="tab-dl-ios" hidden="until-found">
+              <div class="panel-inner">
+                <div class="dl-grid">
+                  <div class="dl-card">
+                    <h4>iPad &amp; iPhone Universal App <span class="dl-meta warm">App Store</span></h4>
+                    <p>One universal pure-native binary: flagship Metal Apple Pencil notebooks on iPad + one-handed Markdown, Books, PDF, and QR mTLS 1.3 sync on iPhone.</p>
+                    <a class="btn primary" href="https://apps.apple.com/developer/id6810277149">View on Apple App Store</a>
+                  </div>
+                  <div class="dl-card">
+                    <h4>Pair with Your Desktop in 10 Seconds <span class="dl-meta">QR Sync</span></h4>
+                    <p>Open Desktop SilexNib → click <strong>Sync</strong> → scan the one-time QR code using the iOS System Camera or in-app scanner to pull your vault over LAN or Tailscale.</p>
+                    <a class="btn" href="support.html">Read Sync Setup Guide</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dl-footnote">
+            <span>UI Languages: English · 繁體中文（台灣） · 日本語 · 한국어 · Deutsch</span>
+            <span>
+              <a href="https://github.com/keithxc/silexnib/blob/main/LICENSE">License</a> ·
+              <a href="https://github.com/keithxc/silexnib/blob/main/THIRD_PARTY_LICENSES.md">Third-Party Notices (Qt 6 LGPL-3.0 / PDFium)</a>
+            </span>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="wrap">
-    <span>&copy; 2026 SilexNib · Free, Offline, Private.</span>
-    <span>
-      <a href="privacy.html">Privacy Policy</a> ·
-      <a href="support.html">Support</a> ·
-      <a href="https://github.com/keithxc/silexnib">GitHub</a>
-    </span>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span data-i18n="footer.copy">&copy; 2026 SilexNib · Pure Native, Offline-First, Free Forever.</span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="privacy.html" data-i18n="nav.privacy">Privacy</a>
+        <a href="support.html" data-i18n="nav.support">Support</a>
+        <a href="https://github.com/keithxc/silexnib/blob/main/spec/FORMAT.md" data-i18n="nav.format">Open Format</a>
+        <a href="https://github.com/keithxc/silexnib/releases">Releases</a>
+        <a href="https://github.com/keithxc/silexnib">GitHub</a>
+      </nav>
+    </div>
   </footer>
 
-  <script>
-    (function () {
-      var supported = ["en", "zh-TW", "ja", "ko", "de"];
-      function pick(tag) {
-        if (!tag) return "en";
-        var low = tag.toLowerCase();
-        if (low.indexOf("zh-tw") === 0 || low.indexOf("zh-hant") === 0 || low.indexOf("zh-hk") === 0) return "zh-TW";
-        if (low.indexOf("ja") === 0) return "ja";
-        if (low.indexOf("ko") === 0) return "ko";
-        if (low.indexOf("de") === 0) return "de";
-        return "en";
-      }
-      var sel = document.getElementById("langPicker");
-      var saved = null;
-      try { saved = localStorage.getItem("silexnib_lang"); } catch (e) {}
-      var init = supported.indexOf(saved) >= 0 ? saved : pick(navigator.language);
-      document.documentElement.lang = init;
-      sel.value = init;
-      sel.addEventListener("change", function () {
-        document.documentElement.lang = sel.value;
-        try { localStorage.setItem("silexnib_lang", sel.value); } catch (e) {}
-      });
-    })();
-  </script>
+  <!-- Native Modal Lightbox (<dialog closedby="any"> + pure-CSS scroll containment + top-layer animation) -->
+  <dialog id="lightbox" class="lightbox" closedby="any" aria-labelledby="lightboxCaption">
+    <div class="lightbox-header">
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+      <button type="button" id="lightboxClose" class="lightbox-close" aria-label="Close preview">&times;</button>
+    </div>
+    <div class="lightbox-body">
+      <img id="lightboxImg" src="" alt="" />
+    </div>
+  </dialog>
+
+  <script src="app.js" defer></script>
 </body>
 </html>

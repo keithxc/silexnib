@@ -17,11 +17,18 @@
 </p>
 
 <p align="center">
-  <a href="https://keithxc.github.io/silexnib/">官方網站</a> ·
-  <a href="https://github.com/keithxc/silexnib/releases">下載版本</a> ·
+  <a href="https://keithxc.github.io/silexnib/"><strong>官方網站與下載中心</strong></a> ·
+  <a href="https://github.com/keithxc/silexnib/releases">桌面下載</a> ·
+  <a href="https://apps.apple.com/developer/id6810277149">Apple App Store</a> ·
   <a href="../spec/FORMAT.md">開放手寫格式規範（ILP1 / .snb）</a> ·
   <a href="https://keithxc.github.io/silexnib/privacy.html">隱私權政策</a> ·
   <a href="https://keithxc.github.io/silexnib/support.html">支援與常見問題</a>
+</p>
+
+<p align="center">
+  <a href="https://keithxc.github.io/silexnib/">
+    <img src="../docs/assets/hero-ecosystem.png" width="100%" alt="SilexNib 涵蓋 macOS/Linux 桌面端、iPad Pro 實體手寫與 iPhone 17 Pro 經典橙書架" />
+  </a>
 </p>
 
 ---
@@ -56,9 +63,11 @@
 </p>
 
 <p align="center">
-  <img src="../docs/assets/desktop-sync-circle.png" width="54%" alt="桌面端 mTLS 1.3 同步設定" />
+  <img src="../docs/assets/desktop-sync-circle.png" width="46%" alt="桌面端 mTLS 1.3 同步設定" />
   &nbsp;
-  <img src="../docs/assets/ipad-sync-settings.png" width="38%" alt="iPad 端同步設定" />
+  <img src="../docs/assets/ipad-sync-settings.png" width="29%" alt="iPad Pro 同步設定" />
+  &nbsp;
+  <img src="../docs/assets/iphone-sync-settings.png" width="19%" alt="iPhone 17 Pro 同步設定" />
 </p>
 
 ---
@@ -76,9 +85,13 @@
   <img src="../docs/assets/desktop-epub-reader.png" width="48%" alt="純原生 EPUB 3 閱讀器" />
 </p>
 <p align="center">
-  <img src="../docs/assets/preview-notebook-ipad.png" width="40%" alt="iPad 實體分頁手寫筆記本" />
+  <img src="../docs/assets/ipad-pdf-editor.png" width="28%" alt="iPad Pro 原生 PDF 標註編輯" />
   &nbsp;
-  <img src="../docs/assets/desktop-notebook.png" width="56%" alt="桌面端手寫筆記本檢視與編輯" />
+  <img src="../docs/assets/preview-notebook-ipad.png" width="28%" alt="iPad Pro 實體分頁手寫筆記本" />
+  &nbsp;
+  <img src="../docs/assets/iphone-daily-note.png" width="18%" alt="iPhone 17 Pro 每日日記" />
+  &nbsp;
+  <img src="../docs/assets/iphone-epub-reader.png" width="18%" alt="iPhone 17 Pro EPUB 3 閱讀器" />
 </p>
 
 ---

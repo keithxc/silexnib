@@ -17,11 +17,18 @@
 </p>
 
 <p align="center">
-  <a href="https://keithxc.github.io/silexnib/">Website</a> ·
+  <a href="https://keithxc.github.io/silexnib/"><strong>Product Website &amp; Download Hub</strong></a> ·
   <a href="https://github.com/keithxc/silexnib/releases">Desktop Releases</a> ·
-  <a href="spec/FORMAT.md">Open Handwriting Format (ILP1 / .snb)</a> ·
-  <a href="https://keithxc.github.io/silexnib/privacy.html">Privacy Policy</a> ·
+  <a href="https://apps.apple.com/developer/id6810277149">Apple App Store</a> ·
+  <a href="spec/FORMAT.md">Open Format (ILP1 / .snb)</a> ·
+  <a href="https://keithxc.github.io/silexnib/privacy.html">Privacy</a> ·
   <a href="https://keithxc.github.io/silexnib/support.html">Support</a>
+</p>
+
+<p align="center">
+  <a href="https://keithxc.github.io/silexnib/">
+    <img src="docs/assets/hero-ecosystem.png" width="100%" alt="SilexNib across macOS/Linux Desktop, iPad Pro (Metal Handwriting), and iPhone 17 Pro Cosmic Orange (Offline Books Library)" />
+  </a>
 </p>
 
 ---
@@ -74,9 +81,11 @@ Measured on the **exact same 2,383-file / 1.88 GB local vault** (`1,134` Markdow
 - **Black-Hole Circuit Breaker**: Automatically halts sync if an unmounted volume or empty folder causes `> 80%` of files to vanish.
 
 <p align="center">
-  <img src="docs/assets/desktop-sync-circle.png" width="54%" alt="SilexNib Desktop mTLS 1.3 Sync Circle" />
+  <img src="docs/assets/desktop-sync-circle.png" width="46%" alt="SilexNib Desktop mTLS 1.3 Sync Circle" />
   &nbsp;
-  <img src="docs/assets/ipad-sync-settings.png" width="38%" alt="SilexNib iPad Sync Settings" />
+  <img src="docs/assets/ipad-sync-settings.png" width="29%" alt="SilexNib iPad Pro Sync Settings" />
+  &nbsp;
+  <img src="docs/assets/iphone-sync-settings.png" width="19%" alt="SilexNib iPhone 17 Pro Cosmic Orange Sync Settings" />
 </p>
 
 | Platform | Engine | Capabilities |
@@ -100,9 +109,9 @@ Measured on the **exact same 2,383-file / 1.88 GB local vault** (`1,134` Markdow
   <img src="docs/assets/desktop-daily-sketch.png" width="48%" alt="SilexNib Companion Sketch Below Daily Note" />
 </p>
 <p align="center">
-  <img src="docs/assets/preview-markdown-ipad.png" width="52%" alt="SilexNib iPad Daily Note and Companion Sketch" />
-  &nbsp;
-  <img src="docs/assets/iphone-daily-note.png" width="31%" alt="SilexNib iPhone Daily Note" />
+  <img src="docs/assets/preview-markdown-ipad.png" width="44%" alt="SilexNib iPad Pro Daily Note and Companion Sketch" />
+  &nbsp;&nbsp;
+  <img src="docs/assets/iphone-daily-note.png" width="28%" alt="SilexNib iPhone 17 Pro Cosmic Orange Daily Note" />
 </p>
 
 ---
@@ -120,11 +129,13 @@ Measured on the **exact same 2,383-file / 1.88 GB local vault** (`1,134` Markdow
   <img src="docs/assets/desktop-epub-reader.png" width="48%" alt="SilexNib Desktop Pure-Native EPUB 3 Reader" />
 </p>
 <p align="center">
-  <img src="docs/assets/ipad-books-library.png" width="38%" alt="SilexNib iPad Books Library" />
+  <img src="docs/assets/ipad-books-library.png" width="25%" alt="SilexNib iPad Pro Books Library" />
   &nbsp;
-  <img src="docs/assets/ipad-epub-reader.png" width="38%" alt="SilexNib iPad EPUB 3 Reader" />
+  <img src="docs/assets/ipad-epub-reader.png" width="25%" alt="SilexNib iPad Pro EPUB 3 Reader" />
   &nbsp;
-  <img src="docs/assets/iphone-books-library.png" width="20%" alt="SilexNib iPhone Books Library" />
+  <img src="docs/assets/ipad-pdf-editor.png" width="25%" alt="SilexNib iPad Pro Native PDF Editor" />
+  &nbsp;
+  <img src="docs/assets/iphone-epub-reader.png" width="17%" alt="SilexNib iPhone 17 Pro Cosmic Orange EPUB 3 Reader" />
 </p>
 
 ---
@@ -136,9 +147,11 @@ Measured on the **exact same 2,383-file / 1.88 GB local vault** (`1,134` Markdow
 - **Open Interoperability**: One-click export to **multi-page vector PDF (`.pdf`)** and **Xournal++ (`.xopp`)**.
 
 <p align="center">
-  <img src="docs/assets/preview-notebook-ipad.png" width="40%" alt="SilexNib iPad Physical Handwriting Notebook" />
+  <img src="docs/assets/desktop-notebook.png" width="48%" alt="SilexNib Desktop Handwriting Notebook" />
   &nbsp;
-  <img src="docs/assets/desktop-notebook.png" width="56%" alt="SilexNib Desktop Handwriting Notebook" />
+  <img src="docs/assets/preview-notebook-ipad.png" width="29%" alt="SilexNib iPad Pro Physical Handwriting Notebook" />
+  &nbsp;
+  <img src="docs/assets/iphone-notebook.png" width="18%" alt="SilexNib iPhone 17 Pro View-Only Notebook" />
 </p>
 
 ### Open Handwriting Specification (CC0 1.0 Public Domain)
@@ -156,7 +169,8 @@ We warmly encourage other Markdown editors, handwriting apps, sync tools, and co
 
 ## Downloads & Nix Binary Installation
 
-- **iPad & iPhone**: Available on the **Apple App Store** (**SilexNib**)
+- **Product Website & Interactive Download Hub**: **[keithxc.github.io/silexnib](https://keithxc.github.io/silexnib/#download)**
+- **iPad & iPhone**: Available on the **[Apple App Store](https://apps.apple.com/developer/id6810277149)** (**SilexNib**)
 - **macOS (Apple Silicon)**: Download signed `.dmg` or `.zip` from **[GitHub Releases](https://github.com/keithxc/silexnib/releases)**
 - **Linux (x86_64, `glibc >= 2.39`)**: Download native packages from **[GitHub Releases](https://github.com/keithxc/silexnib/releases)**:
   - **Debian / Ubuntu / Mint / Pop!_OS**: `silex_<ver>_amd64.deb` (`sudo apt install ./silex_<ver>_amd64.deb`)
