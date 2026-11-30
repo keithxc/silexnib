@@ -58,8 +58,9 @@ Measured on the **exact same 2,383-file / 1.88 GB local vault** (`1,134` Markdow
 | **Proportional RAM (PSS)** | **164.5 MB** | **91.2 MB** | 625.2 MB | **3.8×–6.9× lower** |
 | **Private Dirty RAM** | **146.8 MB** | **66.7 MB** | 442.2 MB | **3.0×–6.6× lower** |
 | **OS Threads / Open FDs** | **17 / 40** | **15 / 33** | 116 / 302 | **6.8×–7.6× fewer** |
-| **Desktop App + Runtime Footprint** | **7.9 MB** (`5.9 MB` bin) | **4.6 MB** (macOS bin) | 341 MB (`26 MB` + `315 MB` Electron) | **43× smaller** |
-| **Install Package Size** | **3.8 MB** (iPad + iPhone App Store) | **44 MB** `.zip` / **58 MB** `.dmg` (self-contained macOS) | — | **Ultra-lightweight** |
+| **App Core Binaries (Excl. Shared Runtime)** | **7.5 MB** Linux (`5.6 MB` + `1.8 MB`) | **5.8 MB** macOS (`4.3 MB` + `1.5 MB`) | 26 MB (`app.asar`) | **3.5×–4.5× smaller** |
+| **Self-Contained Package (Bundled Libs)** | **31–44 MB** Linux (`110 MB` unpacked, incl. Qt 6 + PDFium + ICU) | **45 MB** `.zip` / **58 MB** `.dmg` (incl. Qt 6 + ICU) | 341 MB unpacked (Electron) | **3.1× smaller** |
+| **iPad & iPhone App Store Download** | **3.8 MB** (Universal iOS, uses OS UIKit/Metal/PDFKit) | — | — | **Zero bundled runtime** |
 | **Quick Switcher (`Cmd/Ctrl+P`)** | **0.84 ms** (M4) / **1.49 ms** (Ryzen 7) | — | — | Sub-millisecond |
 | **Global Full-Text Search (1,134 `.md`)** | **2.76 ms** (M4) / **8.62 ms** (Ryzen 7) | — | — | Instant |
 | **Open EPUB 3 Book / Chapter Decode** | **0.31 ms** / **0.07 ms** (M4) | — | — | Pure native C++20 |
@@ -171,15 +172,15 @@ We warmly encourage other Markdown editors, handwriting apps, sync tools, and co
 ## Downloads & Nix Binary Installation
 
 - **Product Website & Interactive Download Hub**: **[keithxc.github.io/silexnib](https://keithxc.github.io/silexnib/#download)**
-- **iPad & iPhone (Universal `3.8 MB`)**: Available on the **[Apple App Store](https://apps.apple.com/developer/id6810277149)** (**SilexNib**) — only **`3.8 MB`** for full Markdown, Books EPUB 3, PDF editor, Metal Apple Pencil handwriting & mTLS 1.3 sync
-- **macOS (Apple Silicon)**: Download signed self-contained `.dmg` (`58 MB`) or `.zip` (`44 MB`) from **[GitHub Releases](https://github.com/keithxc/silexnib/releases)** (`4.6 MB` app binary via Nix)
-- **Linux (x86_64, `glibc >= 2.39`)**: Download native packages from **[GitHub Releases](https://github.com/keithxc/silexnib/releases)**:
-  - **Debian / Ubuntu / Mint / Pop!_OS**: `silex_<ver>_amd64.deb` (`sudo apt install ./silex_<ver>_amd64.deb`)
-  - **Fedora / openSUSE / RHEL / Bazzite**: `silex-<ver>.x86_64.rpm` (`sudo dnf install ./silex-<ver>.x86_64.rpm`)
-  - **Arch / CachyOS / Manjaro**: `silex-<ver>-x86_64.pkg.tar.zst` (`sudo pacman -U ./silex-<ver>-x86_64.pkg.tar.zst`)
-  - **Universal AppImage**: `Silex-<ver>-x86_64.AppImage` (`chmod +x` and run)
-  - **Flatpak**: `Silex-<ver>-x86_64.flatpak` (`flatpak install --user ./Silex-<ver>-x86_64.flatpak`)
-  - **Portable tarball**: `silex-<ver>-linux-x86_64.tar.gz`
+- **iPad & iPhone (Universal `3.8 MB`)**: Available on the **[Apple App Store](https://apps.apple.com/developer/id6810277149)** (**SilexNib**) — actual **`3.8 MB`** download (`3.6 MB` `.app` bundle, zero bundled runtime thanks to native iOS/iPadOS frameworks)
+- **macOS (Apple Silicon)**: Download signed & notarized self-contained `.dmg` (`58 MB`) or `.zip` (`45 MB`) from **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)** — app core is **`5.8 MB`** (`4.3 MB` `silex` + `1.5 MB` `silex-syncd`); the rest bundles Qt 6 & ICU for zero-dependency macOS compatibility
+- **Linux (x86_64, `glibc >= 2.39`)**: Download self-contained cross-distro packages from **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)** — app core is **`7.5 MB`** (`5.6 MB` `silex` + `1.8 MB` `silex-syncd`); each `31–44 MB` package bundles Qt 6, PDFium, and ICU so Ubuntu, Fedora, Arch, and Bazzite run out of the box:
+  - **Debian / Ubuntu / Mint / Pop!_OS**: `silex_<ver>_amd64.deb` (`44 MB`, `sudo apt install ./silex_<ver>_amd64.deb`)
+  - **Fedora / openSUSE / RHEL / Bazzite**: `silex-<ver>.x86_64.rpm` (`44 MB`, `sudo dnf install ./silex-<ver>.x86_64.rpm`)
+  - **Arch / CachyOS / Manjaro**: `silex-<ver>-x86_64.pkg.tar.zst` (`43 MB`, `sudo pacman -U ./silex-<ver>-x86_64.pkg.tar.zst`)
+  - **Universal AppImage**: `Silex-<ver>-x86_64.AppImage` (`40 MB`, `chmod +x` and run)
+  - **Flatpak**: `Silex-<ver>-x86_64.flatpak` (`31 MB`, `flatpak install --user ./Silex-<ver>-x86_64.flatpak`)
+  - **Portable tarball**: `silex-<ver>-linux-x86_64.tar.gz` (`43 MB`)
 - **NixOS / nix-darwin / Home Manager (Prebuilt Binary Flake)**:
   ```bash
   # Run directly without compiling from source

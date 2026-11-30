@@ -131,21 +131,22 @@
     <text x="418" y="43" class="val-obs">116 / 302</text>
   </g>
   <g transform="translate(40, 533)">
-    <text x="0" y="0" class="row-label">App + Runtime Size</text>
-    <text x="208" y="0" class="row-sub">Obsidian 26M + Electron 315M</text>
+    <text x="0" y="0" class="row-label">Unpacked App + Runtime</text>
+    <text x="208" y="0" class="row-sub">App 7.5M + Qt6/PDFium/ICU · iOS 3.8M</text>
     <rect x="444" y="-14" width="84" height="20" rx="10" fill="#E8F3EC"/>
-    <text x="486" y="0" text-anchor="middle" class="badge-green">43× smaller</text>
+    <text x="486" y="0" text-anchor="middle" class="badge-green">3.1× smaller</text>
 
-    <!-- Silex bar -->
+    <!-- Silex bar: 110 MB full self-contained (32% of 341 MB) with darker 7.5 MB app core -->
     <text x="0" y="23" class="bar-tag-silex">SilexNib</text>
     <rect x="68" y="11" width="340" height="14" rx="4" fill="#EFECE6"/>
-    <rect x="68" y="11" width="14" height="14" rx="4" fill="#2B5B84"/>
-    <text x="418" y="23" class="val-silex">7.9 MB</text>
+    <rect x="68" y="11" width="110" height="14" rx="4" fill="#8BB2D1"/>
+    <rect x="68" y="11" width="10" height="14" rx="4" fill="#2B5B84"/>
+    <text x="418" y="23" class="val-silex">110 MB (7.5M app)</text>
 
     <!-- Obsidian bar -->
     <text x="0" y="43" class="bar-tag-obs">Obsidian</text>
     <rect x="68" y="31" width="340" height="14" rx="4" fill="#D4CFC5"/>
-    <text x="418" y="43" class="val-obs">341 MB</text>
+    <text x="418" y="43" class="val-obs">341 MB (26M app)</text>
   </g>
   
   <g transform="translate(612, 168)">

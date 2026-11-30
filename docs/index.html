@@ -131,8 +131,8 @@
           </div>
           <div class="metric-card">
             <div class="metric-val">3.8 MB</div>
-            <div class="metric-label" data-i18n="m4.label">iPad &amp; iPhone App Size</div>
-            <div class="metric-sub" data-i18n="m4.sub">Universal iOS · 4.6 MB macOS · 7.9 MB Linux bin</div>
+            <div class="metric-label" data-i18n="m4.label">iPad &amp; iPhone App</div>
+            <div class="metric-sub" data-i18n="m4.sub">App Store total · Desktop core 5.8–7.5 MB (+Qt 6 libs in standalone pkgs)</div>
           </div>
         </div>
       </div>
@@ -411,18 +411,25 @@
                 <td><span class="delta-pill">6.8×–7.6× fewer</span></td>
               </tr>
               <tr>
-                <th scope="row">Desktop App + Runtime Footprint</th>
-                <td><span><strong>7.9 MB</strong> (5.9 MB bin)</span></td>
-                <td><span><strong>4.6 MB</strong> macOS bin</span></td>
-                <td>341 MB (26 MB + 315 MB)</td>
-                <td><span class="delta-pill">43× smaller</span></td>
+                <th scope="row">App Binary Core (Excl. Shared Runtime)</th>
+                <td><span><strong>7.5 MB</strong> Linux (5.6M + 1.8M)</span></td>
+                <td><span><strong>5.8 MB</strong> macOS (4.3M + 1.5M)</span></td>
+                <td>26 MB (app.asar)</td>
+                <td><span class="delta-pill">3.5×–4.5× smaller</span></td>
               </tr>
               <tr>
-                <th scope="row">Install Package Size</th>
-                <td><span><strong>3.8 MB</strong> (iPad + iPhone)</span></td>
-                <td><span><strong>44 MB</strong> .zip / <strong>58 MB</strong> .dmg</span></td>
+                <th scope="row">Self-Contained Package (Bundled Libs)</th>
+                <td><span><strong>31–44 MB</strong> Linux (110M unpacked)</span></td>
+                <td><span><strong>45 MB</strong> .zip / <strong>58 MB</strong> .dmg</span></td>
+                <td>341 MB unpacked (Electron)</td>
+                <td><span class="delta-pill">3.1× smaller</span></td>
+              </tr>
+              <tr>
+                <th scope="row">iPad &amp; iPhone App Store Download</th>
+                <td><span><strong>3.8 MB</strong> (Universal iOS)</span></td>
+                <td><span>3.6 MB <code>.app</code> (OS frameworks)</span></td>
                 <td>—</td>
-                <td><span class="delta-pill">Ultra-lightweight</span></td>
+                <td><span class="delta-pill">Zero bundled runtime</span></td>
               </tr>
               <tr>
                 <th scope="row">Quick Switcher (Cmd/Ctrl+P)</th>
@@ -473,24 +480,24 @@
 
         <div class="cards-4 reveal">
           <div class="info-card">
-            <span class="tag">macOS · 4.6 MB bin</span>
+            <span class="tag">macOS · 5.8 MB core</span>
             <h3>Apple Silicon Native</h3>
-            <p>C++20 + Qt 6 + AppKit + PDFKit. Embedded Liquid Glass titlebar chrome, native IME, mouse/KB <code>.snb</code> editing, and menu-bar sync (44 MB <code>.zip</code> / 58 MB <code>.dmg</code> self-contained).</p>
+            <p>C++20 + Qt 6 + AppKit + PDFKit. App core is <code>5.8 MB</code>; standalone installers (<code>45 MB .zip</code> / <code>58 MB .dmg</code>) bundle Qt 6 &amp; ICU for zero-dependency macOS compatibility.</p>
           </div>
           <div class="info-card">
-            <span class="tag">Linux · 7.9 MB bin</span>
+            <span class="tag">Linux · 7.5 MB core</span>
             <h3>Wayland &amp; X11 Parity</h3>
-            <p>C++20 + Qt 6 + Apache-2.0 PDFium. Frameless chrome, Fcitx5 CJK IME, 67 MB systemd sync daemon, and DEB/RPM/Arch/AppImage/Flatpak/Nix.</p>
+            <p>C++20 + Qt 6 + Apache-2.0 PDFium. App core is <code>7.5 MB</code>; cross-distro installers (<code>31–44 MB</code>) bundle Qt 6, PDFium &amp; ICU so every distro runs out of the box.</p>
           </div>
           <div class="info-card">
             <span class="tag warm">iPadOS · 3.8 MB</span>
             <h3>Flagship Apple Pencil</h3>
-            <p>Only <strong>3.8 MB</strong> universal App Store binary: C++20 + Swift + UIKit + triple-buffered Metal (~0% idle CPU) + TextKit 2 + PDFKit. Full handwriting, EPUB 3, PDF ink &amp; QR sync.</p>
+            <p>Actual <strong>3.8 MB</strong> App Store download (uses built-in UIKit, Metal, TextKit 2 &amp; PDFKit — zero bundled runtime). Full handwriting, EPUB 3, PDF ink &amp; QR sync.</p>
           </div>
           <div class="info-card">
             <span class="tag warm">iOS · 3.8 MB</span>
             <h3>One-Handed iPhone</h3>
-            <p>Same <strong>3.8 MB</strong> universal binary: compact Markdown &amp; Daily Notes authoring, full offline EPUB/PDF library, QR sync, and strict view-only <code>.snb</code> inspection with PDF/<code>.xopp</code> export.</p>
+            <p>Same <strong>3.8 MB</strong> universal App Store binary: compact Markdown &amp; Daily Notes authoring, full offline EPUB/PDF library, QR sync, and safe view-only <code>.snb</code> export.</p>
           </div>
         </div>
       </div>
@@ -559,17 +566,17 @@
                 <div class="dl-grid">
                   <div class="dl-card">
                     <h4>Apple Silicon Installer <span class="dl-meta">.dmg · 58 MB</span></h4>
-                    <p>Self-contained drag-and-drop <code>Silex.app</code> (bundles Qt 6) for macOS arm64 (M1–M5). Native AppKit chrome, PDFKit annotations, and menu-bar background sync.</p>
-                    <a class="btn primary" href="https://github.com/keithxc/silexnib/releases">Download macOS .dmg</a>
+                    <p>Notarized self-contained <code>Silex.app</code> (app core <code>5.8 MB</code> + bundled Qt 6 &amp; ICU for zero-dependency macOS arm64 compatibility).</p>
+                    <a class="btn primary" href="https://github.com/keithxc/silexnib/releases/latest">Download macOS .dmg</a>
                   </div>
                   <div class="dl-card">
-                    <h4>Portable App Archive <span class="dl-meta">.zip · 44 MB</span></h4>
-                    <p>Self-contained compressed <code>Silex.app</code> bundle with SHA-256 verification for automated deployment or direct install.</p>
-                    <a class="btn" href="https://github.com/keithxc/silexnib/releases">Download macOS .zip</a>
+                    <h4>Portable App Archive <span class="dl-meta">.zip · 45 MB</span></h4>
+                    <p>Notarized self-contained <code>Silex.app</code> archive (app core <code>5.8 MB</code> + bundled Qt 6 &amp; ICU) with SHA-256 verification.</p>
+                    <a class="btn" href="https://github.com/keithxc/silexnib/releases/latest">Download macOS .zip</a>
                   </div>
                   <div class="dl-card">
-                    <h4>nix-darwin Flake <span class="dl-meta">4.6 MB App</span></h4>
-                    <p>Uses shared Nix Qt 6 (only <code>4.6 MB</code> app binary). Run directly or declare per-vault sync circles in your <code>flake.nix</code> with zero compilation.</p>
+                    <h4>nix-darwin Flake <span class="dl-meta">5.8 MB Core</span></h4>
+                    <p>Fetches the prebuilt binary release cleanly or declaratively manages multi-vault sync circles in your <code>flake.nix</code> with zero compilation.</p>
                     <div class="cmd-box">
                       <code>nix run github:keithxc/silexnib</code>
                       <button type="button" class="copy-btn" data-copy="nix run github:keithxc/silexnib" data-i18n="dl.copy">Copy</button>
@@ -584,33 +591,33 @@
               <div class="panel-inner">
                 <div class="dl-grid">
                   <div class="dl-card">
-                    <h4>Debian / Ubuntu / Pop!_OS <span class="dl-meta">.deb</span></h4>
-                    <p>Native x86_64 package (<code>glibc &gt;= 2.39</code>) with desktop entry, MIME icons, and systemd user sync service.</p>
+                    <h4>Debian / Ubuntu / Pop!_OS <span class="dl-meta">.deb · 44 MB</span></h4>
+                    <p>Self-contained x86_64 package (<code>glibc &gt;= 2.39</code>): app core <code>7.5 MB</code> + bundled Qt 6, PDFium &amp; ICU so every distro runs cleanly.</p>
                     <div class="cmd-box">
                       <code>sudo apt install ./silex_*_amd64.deb</code>
                       <button type="button" class="copy-btn" data-copy="sudo apt install ./silex_*_amd64.deb" data-i18n="dl.copy">Copy</button>
                     </div>
                   </div>
                   <div class="dl-card">
-                    <h4>Fedora / openSUSE / Bazzite <span class="dl-meta">.rpm</span></h4>
-                    <p>Native Wayland Qt 6 + PDFium RPM package for RPM-based desktops.</p>
+                    <h4>Fedora / openSUSE / Bazzite <span class="dl-meta">.rpm · 44 MB</span></h4>
+                    <p>Self-contained Wayland Qt 6 + PDFium RPM package (app core <code>7.5 MB</code> + bundled cross-distro runtime libs).</p>
                     <div class="cmd-box">
                       <code>sudo dnf install ./silex-*.x86_64.rpm</code>
                       <button type="button" class="copy-btn" data-copy="sudo dnf install ./silex-*.x86_64.rpm" data-i18n="dl.copy">Copy</button>
                     </div>
                   </div>
                   <div class="dl-card">
-                    <h4>Arch / CachyOS / Manjaro <span class="dl-meta">.pkg.tar.zst</span></h4>
-                    <p>Prebuilt pacman archive ready for Wayland compositors (Hyprland, KDE Plasma, GNOME).</p>
+                    <h4>Arch / CachyOS / Manjaro <span class="dl-meta">.pkg.tar.zst · 43 MB</span></h4>
+                    <p>Self-contained pacman archive (app core <code>7.5 MB</code> + bundled Qt 6 / PDFium) ready for Hyprland, KDE Plasma, and GNOME.</p>
                     <div class="cmd-box">
                       <code>sudo pacman -U ./silex-*-x86_64.pkg.tar.zst</code>
                       <button type="button" class="copy-btn" data-copy="sudo pacman -U ./silex-*-x86_64.pkg.tar.zst" data-i18n="dl.copy">Copy</button>
                     </div>
                   </div>
                   <div class="dl-card">
-                    <h4>Universal AppImage &amp; Flatpak <span class="dl-meta">Portable</span></h4>
-                    <p>Single-file executable AppImage, sandboxed Flatpak bundle, or portable <code>.tar.gz</code> archive from GitHub Releases.</p>
-                    <a class="btn primary" href="https://github.com/keithxc/silexnib/releases" data-i18n="dl.releasesBtn">Browse All GitHub Releases</a>
+                    <h4>AppImage (40 MB) &amp; Flatpak (31 MB) <span class="dl-meta">Portable</span></h4>
+                    <p>Single-file AppImage (<code>40 MB</code>), Flatpak bundle (<code>31 MB</code>), or portable <code>.tar.gz</code> (<code>43 MB</code>) from GitHub Releases.</p>
+                    <a class="btn primary" href="https://github.com/keithxc/silexnib/releases/latest" data-i18n="dl.releasesBtn">Browse All GitHub Releases</a>
                   </div>
                 </div>
               </div>
