@@ -62,6 +62,10 @@
       "nav.download": "Download",
       "nav.privacy": "Privacy",
       "nav.support": "Support",
+      "nav.menu": "Menu",
+      "nav.closeMenu": "Close menu",
+      "nav.home": "Overview",
+      "media.zoom": "Zoom",
       "hero.badge": "Pure Native C++20 & Metal · Zero Electron · Free Forever",
       "hero.title": "Notes, Books & Handwriting — Pure Native, Zero Cloud.",
       "hero.lead": "SilexNib unites fast Live Preview Markdown, year-archived Daily Notes, a pure-native EPUB 2/3 & PDF library, physical Apple Pencil notebooks, and zero-server mTLS 1.3 sync across macOS, Linux, iPad, and iPhone.",
@@ -137,6 +141,10 @@
       "nav.download": "立即下載",
       "nav.privacy": "隱私權",
       "nav.support": "支援與 FAQ",
+      "nav.menu": "選單",
+      "nav.closeMenu": "關閉選單",
+      "nav.home": "首頁總覽",
+      "media.zoom": "放大檢視",
       "hero.badge": "純原生 C++20 與 Metal · 零 Electron · 永久免費",
       "hero.title": "本地筆記、書籍閱讀與實體手寫 — 純原生，無雲端。",
       "hero.lead": "SilexNib 整合高速即時預覽 Markdown、按年歸檔每日日記、純原生 EPUB 2/3 與 PDF 書架、Apple Pencil 實體分頁手寫筆記本，以及涵蓋 macOS、Linux、iPad 與 iPhone 的零伺服器 mTLS 1.3 跨裝置同步。",
@@ -212,6 +220,10 @@
       "nav.download": "ダウンロード",
       "nav.privacy": "プライバシー",
       "nav.support": "サポート",
+      "nav.menu": "メニュー",
+      "nav.closeMenu": "メニューを閉じる",
+      "nav.home": "概要",
+      "media.zoom": "拡大",
       "hero.badge": "ピュアネイティブ C++20 & Metal · Zero Electron · 完全無料",
       "hero.title": "ノート・電子書籍・手書きを、クラウドなしの純ネイティブで。",
       "hero.lead": "SilexNib は高速ライブプレビュー Markdown、年別デイリーノート、ネイティブ EPUB 2/3 & PDF リーダー、Apple Pencil ページ手書きノート、サーバー不要の mTLS 1.3 同期を macOS・Linux・iPad・iPhone で統合します。",
@@ -287,6 +299,10 @@
       "nav.download": "다운로드",
       "nav.privacy": "개인정보",
       "nav.support": "지원",
+      "nav.menu": "메뉴",
+      "nav.closeMenu": "메뉴 닫기",
+      "nav.home": "개요",
+      "media.zoom": "확대",
       "hero.badge": "순수 네이티브 C++20 & Metal · Zero Electron · 평생 무료",
       "hero.title": "노트, 전자책, 필기를 클라우드 없는 순수 네이티브로.",
       "hero.lead": "SilexNib는 빠른 라이브 프리뷰 Markdown, 연도별 데일리 노트, 네이티브 EPUB 2/3 & PDF 서재, 페이지 단위 Apple Pencil 필기 노트, 서버 없는 mTLS 1.3 동기화를 macOS·Linux·iPad·iPhone에 통합했습니다.",
@@ -362,6 +378,10 @@
       "nav.download": "Download",
       "nav.privacy": "Datenschutz",
       "nav.support": "Support",
+      "nav.menu": "Menü",
+      "nav.closeMenu": "Menü schließen",
+      "nav.home": "Übersicht",
+      "media.zoom": "Zoom",
       "hero.badge": "100 % Nativ C++20 & Metal · Ohne Electron · Dauerhaft Gratis",
       "hero.title": "Notizen, Bücher & Handschrift — Nativ, ohne Cloud.",
       "hero.lead": "SilexNib vereint blitzschnelles Live-Preview-Markdown, jahresarchivierte Tagesnotizen, eine native EPUB-2/3- & PDF-Bibliothek, seitenbasierte Apple-Pencil-Notizbücher und serverlose mTLS-1.3-Synchronisierung für macOS, Linux, iPad und iPhone.",
@@ -450,6 +470,11 @@
       var key = nodes[i].getAttribute("data-i18n");
       if (dict[key]) nodes[i].textContent = dict[key];
     }
+    var ariaNodes = document.querySelectorAll("[data-i18n-aria]");
+    for (var j = 0; j < ariaNodes.length; j++) {
+      var ariaKey = ariaNodes[j].getAttribute("data-i18n-aria");
+      if (dict[ariaKey]) ariaNodes[j].setAttribute("aria-label", dict[ariaKey]);
+    }
     var picker = document.getElementById("langPicker");
     if (picker && picker.value !== lang) picker.value = lang;
   }
@@ -466,15 +491,54 @@
     });
   }
 
-  /* ==================== 3. Accessible Tabs (with beforematch & keyboard fallback) ==================== */
+  /* ==================== 3. Accessible Tabs (with beforematch, scroll-into-view & fade fallback) ==================== */
+  function initTablistFadeFallback(tablist) {
+    var supportsScrollTimeline = !!(window.CSS && window.CSS.supports && window.CSS.supports("animation-timeline", "scroll()"));
+    if (supportsScrollTimeline || !("IntersectionObserver" in window)) return;
+    var first = tablist.firstElementChild;
+    var last = tablist.lastElementChild;
+    if (!first || !last) return;
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.target === first) {
+          tablist.classList.toggle("more-start", entry.intersectionRatio < 1);
+        }
+        if (entry.target === last) {
+          tablist.classList.toggle("more-end", entry.intersectionRatio < 1);
+        }
+      });
+    }, { root: tablist, threshold: 1, rootMargin: "1px" });
+    obs.observe(first);
+    obs.observe(last);
+  }
+
   function initTabGroup(root) {
     var tablist = root.querySelector('[role="tablist"], [focusgroup*="tablist"]');
     if (!tablist) return;
     if (!tablist.hasAttribute("role")) tablist.setAttribute("role", "tablist");
+    initTablistFadeFallback(tablist);
     var tabs = Array.prototype.slice.call(tablist.querySelectorAll("button[data-panel]"));
     var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute("data-panel")); });
 
-    function selectIndex(idx, shouldFocus) {
+    function revealTabInList(tab, allowScrollIntoView) {
+      if (allowScrollIntoView) {
+        try {
+          tab.scrollIntoView({ block: "nearest", inline: "nearest", container: "nearest" });
+          return;
+        } catch (e) {}
+      }
+      // Safe horizontal-only scroll inside the tablist so initial auto-selection never scrolls the page vertically
+      var listRect = tablist.getBoundingClientRect();
+      var tabRect = tab.getBoundingClientRect();
+      var pad = 28;
+      if (tabRect.left < listRect.left + pad) {
+        tablist.scrollLeft -= (listRect.left + pad - tabRect.left);
+      } else if (tabRect.right > listRect.right - pad) {
+        tablist.scrollLeft += (tabRect.right - listRect.right + pad);
+      }
+    }
+
+    function selectIndex(idx, shouldFocus, shouldScroll) {
       if (idx < 0 || idx >= tabs.length) return;
       tabs.forEach(function (tab, i) {
         var active = i === idx;
@@ -495,16 +559,12 @@
       });
       if (shouldFocus) {
         tabs[idx].focus();
-        try {
-          tabs[idx].scrollIntoView({ block: "nearest", inline: "nearest", container: "nearest" });
-        } catch (e) {
-          tabs[idx].scrollIntoView({ block: "nearest", inline: "nearest" });
-        }
       }
+      revealTabInList(tabs[idx], !!shouldScroll);
     }
 
     tabs.forEach(function (tab, idx) {
-      tab.addEventListener("click", function () { selectIndex(idx, false); });
+      tab.addEventListener("click", function () { selectIndex(idx, false, true); });
       tab.addEventListener("keydown", function (e) {
         var next = -1;
         if (e.key === "ArrowRight") next = (idx + 1) % tabs.length;
@@ -513,18 +573,18 @@
         else if (e.key === "End") next = tabs.length - 1;
         if (next >= 0) {
           e.preventDefault();
-          selectIndex(next, true);
+          selectIndex(next, true, true);
         }
       });
       var panel = panels[idx];
       if (panel) {
-        panel.addEventListener("beforematch", function () { selectIndex(idx, false); });
+        panel.addEventListener("beforematch", function () { selectIndex(idx, false, true); });
       }
     });
 
     return { selectById: function (panelId) {
       var idx = tabs.findIndex(function (t) { return t.getAttribute("data-panel") === panelId; });
-      if (idx >= 0) selectIndex(idx, false);
+      if (idx >= 0) selectIndex(idx, false, false);
     }};
   }
 
@@ -640,5 +700,143 @@
         lightbox.showModal();
       });
     });
+  }
+
+  /* ==================== 6. Mobile Navigation Drawer (<dialog> + Scroll Snap) ==================== */
+  var navDrawer = document.getElementById("navDrawer");
+  var menuToggle = document.getElementById("menuToggle");
+  var navDrawerClose = document.getElementById("navDrawerClose");
+
+  if (navDrawer && menuToggle) {
+    var drawerScroller = navDrawer.querySelector(".nav-drawer-scroller");
+    var drawerSheet = navDrawer.querySelector(".nav-drawer-sheet");
+    var supportsDrawerScrollTimeline = !!(window.CSS && window.CSS.supports && window.CSS.supports("animation-timeline", "scroll()"));
+    var supportsScrollInitialTarget = !!(window.CSS && window.CSS.supports && window.CSS.supports("scroll-initial-target", "nearest"));
+    var hasSeenVisible = false;
+    var closeFallbackTimer = null;
+
+    function finishCloseDrawer() {
+      if (closeFallbackTimer) {
+        clearTimeout(closeFallbackTimer);
+        closeFallbackTimer = null;
+      }
+      hasSeenVisible = false;
+      if (navDrawer.open) navDrawer.close();
+      menuToggle.setAttribute("aria-expanded", "false");
+      if (!supportsDrawerScrollTimeline) {
+        navDrawer.style.setProperty("--drawer-backdrop", "0");
+      }
+    }
+
+    function openDrawer() {
+      if (!drawerScroller || !drawerSheet || navDrawer.open) return;
+      if (closeFallbackTimer) {
+        clearTimeout(closeFallbackTimer);
+        closeFallbackTimer = null;
+      }
+      hasSeenVisible = false;
+      navDrawer.showModal();
+      menuToggle.setAttribute("aria-expanded", "true");
+
+      if (!supportsScrollInitialTarget || drawerScroller.scrollLeft > 1) {
+        drawerScroller.scrollTo({ left: 0, behavior: "instant" });
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            if (!navDrawer.open) return;
+            drawerScroller.scrollTo({ left: drawerSheet.offsetWidth, behavior: "auto" });
+          });
+        });
+      } else {
+        drawerScroller.scrollTo({ left: drawerSheet.offsetWidth, behavior: "auto" });
+      }
+    }
+
+    function closeDrawer(immediate) {
+      if (!navDrawer.open) return;
+      if (immediate || !drawerScroller || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        if (drawerScroller) drawerScroller.scrollTo({ left: 0, behavior: "instant" });
+        finishCloseDrawer();
+        return;
+      }
+      drawerScroller.scrollTo({ left: 0, behavior: "auto" });
+      if (closeFallbackTimer) clearTimeout(closeFallbackTimer);
+      closeFallbackTimer = setTimeout(finishCloseDrawer, 420);
+    }
+
+    if (drawerScroller && drawerSheet && "IntersectionObserver" in window) {
+      var visibleThreshold = 1 / Math.max(window.innerWidth || 390, 320);
+      var drawerObserver = new IntersectionObserver(function (entries) {
+        var entry = entries[entries.length - 1];
+        if (!entry || !navDrawer.open) return;
+        if (entry.intersectionRatio >= visibleThreshold) {
+          hasSeenVisible = true;
+        }
+        if (entry.intersectionRatio >= 0.98) {
+          menuToggle.setAttribute("aria-expanded", "true");
+        } else if (hasSeenVisible && entry.intersectionRatio < visibleThreshold) {
+          finishCloseDrawer();
+        }
+      }, { root: navDrawer, threshold: [visibleThreshold, 0.98] });
+      drawerObserver.observe(drawerSheet);
+    }
+
+    if (drawerScroller && drawerSheet && !supportsDrawerScrollTimeline) {
+      drawerScroller.addEventListener("scroll", function () {
+        var w = drawerSheet.offsetWidth || 1;
+        var ratio = Math.max(0, Math.min(1, drawerScroller.scrollLeft / w));
+        navDrawer.style.setProperty("--drawer-backdrop", String(ratio));
+      }, { passive: true });
+    }
+
+    menuToggle.addEventListener("click", openDrawer);
+    if (navDrawerClose) {
+      navDrawerClose.addEventListener("click", function () { closeDrawer(false); });
+    }
+
+    navDrawer.addEventListener("click", function (e) {
+      if (drawerSheet && !drawerSheet.contains(e.target)) {
+        closeDrawer(false);
+      }
+    });
+
+    navDrawer.addEventListener("cancel", function (e) {
+      if (e.cancelable) {
+        e.preventDefault();
+        closeDrawer(false);
+      } else {
+        finishCloseDrawer();
+      }
+    });
+
+    navDrawer.addEventListener("close", function () {
+      menuToggle.setAttribute("aria-expanded", "false");
+      hasSeenVisible = false;
+    });
+
+    if (drawerSheet) {
+      drawerSheet.querySelectorAll("a[href]").forEach(function (link) {
+        link.addEventListener("click", function (e) {
+          var href = link.getAttribute("href") || "";
+          if (href.charAt(0) === "#") {
+            e.preventDefault();
+            var target = href.length > 1 ? document.querySelector(href) : null;
+            closeDrawer(true);
+            if (target) {
+              var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+              target.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+              try { history.replaceState(null, "", href); } catch (err) {}
+            }
+          } else {
+            closeDrawer(true);
+          }
+        });
+      });
+    }
+
+    var desktopMQ = window.matchMedia("(min-width: 861px)");
+    var onDesktopChange = function (e) {
+      if (e.matches && navDrawer.open) closeDrawer(true);
+    };
+    if (desktopMQ.addEventListener) desktopMQ.addEventListener("change", onDesktopChange);
   }
 })();

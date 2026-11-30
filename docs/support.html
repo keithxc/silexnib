@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
   <script>try{var t=localStorage.getItem("silexnib_theme");if(t==="light"||t==="dark")document.querySelector('meta[name="color-scheme"]').content=t;}catch(e){}</script>
   <title>Support &amp; FAQ — SilexNib</title>
@@ -23,7 +23,7 @@
         <a href="index.html#platforms" data-i18n="nav.sync">Sync</a>
         <a href="index.html#open-format" data-i18n="nav.format">Open Format</a>
         <a href="privacy.html" data-i18n="nav.privacy">Privacy</a>
-        <a class="active" href="support.html" data-i18n="nav.support">Support</a>
+        <a class="active" aria-current="page" href="support.html" data-i18n="nav.support">Support</a>
       </nav>
       <div class="nav-actions">
         <button type="button" id="themeToggle" class="icon-btn theme-toggle" title="Toggle color theme">
@@ -44,6 +44,13 @@
           <option value="de">Deutsch</option>
         </select>
         <a class="nav-cta" href="index.html#download" data-i18n="nav.download">Download</a>
+        <button type="button" id="menuToggle" class="icon-btn menu-toggle" aria-label="Menu" data-i18n-aria="nav.menu" aria-expanded="false" aria-controls="navDrawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
       </div>
     </div>
   </header>
@@ -121,12 +128,46 @@
     <div class="wrap footer-inner">
       <span>&copy; 2026 SilexNib · Support</span>
       <nav class="footer-links" aria-label="Footer">
-        <a href="index.html">Overview</a>
+        <a href="index.html" data-i18n="nav.home">Overview</a>
         <a href="privacy.html" data-i18n="nav.privacy">Privacy</a>
         <a href="https://github.com/keithxc/silexnib/issues">GitHub Issues</a>
       </nav>
     </div>
   </footer>
+
+  <dialog id="navDrawer" class="nav-drawer" aria-label="Menu" data-i18n-aria="nav.menu">
+    <div class="nav-drawer-scroller">
+      <nav class="nav-drawer-sheet" aria-label="Mobile navigation">
+        <div class="nav-drawer-head">
+          <a class="brand" href="index.html">
+            <img src="assets/silexnib.svg" width="26" height="26" alt="" />
+            <span>SilexNib</span>
+          </a>
+          <button type="button" id="navDrawerClose" class="icon-btn nav-drawer-close" aria-label="Close menu" data-i18n-aria="nav.closeMenu" autofocus>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+
+        <ul class="nav-drawer-links">
+          <li><a href="index.html" data-i18n="nav.home">Overview</a></li>
+          <li><a href="index.html#features" data-i18n="nav.features">Features</a></li>
+          <li><a href="index.html#performance" data-i18n="nav.performance">Performance</a></li>
+          <li><a href="index.html#platforms" data-i18n="nav.sync">Sync</a></li>
+          <li><a href="index.html#open-format" data-i18n="nav.format">Open Format</a></li>
+          <li class="nav-drawer-divider" aria-hidden="true"></li>
+          <li><a href="privacy.html" data-i18n="nav.privacy">Privacy</a></li>
+          <li><a aria-current="page" href="support.html" data-i18n="nav.support">Support</a></li>
+        </ul>
+
+        <div class="nav-drawer-foot">
+          <a class="btn primary nav-drawer-cta" href="index.html#download" data-i18n="hero.ctaDownload">Download SilexNib</a>
+          <a class="btn nav-drawer-secondary" href="https://github.com/keithxc/silexnib" data-i18n="hero.ctaGithub">GitHub</a>
+        </div>
+      </nav>
+    </div>
+  </dialog>
 
   <script src="app.js" defer></script>
 </body>
