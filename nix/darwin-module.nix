@@ -76,8 +76,6 @@ in
         KeepAlive = { SuccessfulExit = false; };
         LimitLoadToSessionType = "Aqua";
         ProcessType = "Background";
-        StandardOutPath = "/tmp/silex-bg.out.log";
-        StandardErrorPath = "/tmp/silex-bg.err.log";
       };
     };
   };

@@ -30,12 +30,10 @@ let
   };
 
   managedAttrs =
-    {
-      backgroundRun = cfg.backgroundRun;
-      startAtLogin = cfg.startAtLogin;
-      listenPort = cfg.listenPort;
-      lanDiscovery = cfg.lanDiscovery;
-    }
+    lib.optionalAttrs (cfg.backgroundRun != null) { backgroundRun = cfg.backgroundRun; }
+    // lib.optionalAttrs (cfg.startAtLogin != null) { startAtLogin = cfg.startAtLogin; }
+    // lib.optionalAttrs (cfg.listenPort != null) { listenPort = cfg.listenPort; }
+    // lib.optionalAttrs (cfg.lanDiscovery != null) { lanDiscovery = cfg.lanDiscovery; }
     // lib.optionalAttrs (cfg.defaultVaultsRoot != null) { defaultVaultsRoot = cfg.defaultVaultsRoot; }
     // lib.optionalAttrs (cfg.deviceName != null) { deviceName = cfg.deviceName; }
     // lib.optionalAttrs (cfg.identityCertFile != null) { identityCertFile = cfg.identityCertFile; }
@@ -43,6 +41,9 @@ let
     // lib.optionalAttrs (cfg.vaults != [ ]) { vaults = map renderVault cfg.vaults; };
 
   serviceExec = pkgs.writeShellScript "silex-background-service" ''
+    if [ -z "''${WAYLAND_DISPLAY:-}" ] && [ -z "''${DISPLAY:-}" ] && [ -z "''${QT_QPA_PLATFORM:-}" ]; then
+      exit 0
+    fi
     if [ -n "''${WAYLAND_DISPLAY:-}" ] && [ -z "''${QT_QPA_PLATFORM:-}" ]; then
       export QT_QPA_PLATFORM=wayland
     fi
@@ -54,10 +55,10 @@ in
     enable = lib.mkEnableOption "Silex pure-native Markdown, notebook, and mTLS sync app";
     installPackage = lib.mkOption { type = lib.types.bool; default = true; };
     package = lib.mkOption { type = lib.types.package; default = self.packages.${system}.default; };
-    backgroundRun = lib.mkOption { type = lib.types.enum [ "auto" true false ]; default = "auto"; };
-    startAtLogin = lib.mkOption { type = lib.types.bool; default = true; };
-    listenPort = lib.mkOption { type = lib.types.port; default = 48995; };
-    lanDiscovery = lib.mkOption { type = lib.types.bool; default = true; };
+    backgroundRun = lib.mkOption { type = lib.types.nullOr (lib.types.enum [ "auto" true false ]); default = null; };
+    startAtLogin = lib.mkOption { type = lib.types.nullOr lib.types.bool; default = null; };
+    listenPort = lib.mkOption { type = lib.types.nullOr lib.types.port; default = null; };
+    lanDiscovery = lib.mkOption { type = lib.types.nullOr lib.types.bool; default = null; };
     defaultVaultsRoot = lib.mkOption { type = lib.types.nullOr lib.types.str; default = null; };
     deviceName = lib.mkOption { type = lib.types.nullOr lib.types.str; default = null; };
     identityCertFile = lib.mkOption { type = lib.types.nullOr lib.types.str; default = null; };
@@ -71,14 +72,17 @@ in
 
   config = lib.mkIf cfg.enable {
     home.packages = lib.mkIf cfg.installPackage [ cfg.package ];
-    xdg.configFile."silex/managed.json".text = builtins.toJSON managedAttrs;
+    xdg.configFile."silex/managed.json" = lib.mkIf (managedAttrs != { }) {
+      text = builtins.toJSON managedAttrs;
+    };
 
-    systemd.user.services.silex = lib.mkIf (pkgs.stdenv.isLinux && cfg.startAtLogin && cfg.backgroundRun != false) {
+    systemd.user.services.silex = lib.mkIf (pkgs.stdenv.isLinux && (cfg.startAtLogin != false) && (cfg.backgroundRun != false)) {
       Unit = {
         Description = "Silex background vault sync";
         After = [ "graphical-session.target" ];
         PartOf = [ "graphical-session.target" ];
-        StartLimitIntervalSec = 0;
+        StartLimitIntervalSec = 60;
+        StartLimitBurst = 5;
       };
       Service = {
         Type = "simple";
