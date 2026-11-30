@@ -34,6 +34,27 @@
 - **完全無料**：サブスクリプションなし、広告なし、アカウント不要、テレメトリなし。
 - **オープンなファイル形式**：標準 UTF-8 Markdown（`.md`）、ポータブル添付フォルダ（`./<ノート名>.assets/`）、プレーンテキスト/コード、PDF、そして**完全公開の手書き仕様（`ILP1` / `*.snb/`）**。
 
+
+---
+
+## 実測パフォーマンス・4 プラットフォーム同期・画面プレビュー
+
+<p align="center">
+  <img src="../docs/assets/benchmark-obsidian-vs-silex.svg" width="100%" alt="SilexNib vs Obsidian Benchmark" />
+</p>
+<p align="center">
+  <img src="../docs/assets/architecture-sync-mesh.svg" width="100%" alt="4-Platform Zero-Server mTLS 1.3 Sync" />
+</p>
+<p align="center">
+  <img src="../docs/assets/desktop-daily-note.png" width="48%" alt="Daily Notes" />&nbsp;
+  <img src="../docs/assets/desktop-books-library.png" width="48%" alt="Books Library" />
+</p>
+<p align="center">
+  <img src="../docs/assets/ipad-epub-reader.png" width="38%" alt="EPUB 3 Reader" />&nbsp;
+  <img src="../docs/assets/preview-notebook-ipad.png" width="38%" alt="Handwriting Notebook" />&nbsp;
+  <img src="../docs/assets/iphone-daily-note.png" width="20%" alt="iPhone Daily Note" />
+</p>
+
 ## 主な機能
 
 - **ライブプレビュー Markdown & デイリーノート**：GFM テーブル、Callout、26 以上の言語シンタックスハイライト、`[[wikilinks]]` とリネーム時のリンク自動更新。

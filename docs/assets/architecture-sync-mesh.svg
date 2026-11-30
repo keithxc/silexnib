@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 580" width="1120" height="580">
+  <defs>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+      .kicker { font-size: 11px; font-weight: 700; letter-spacing: 1.4px; fill: #C94A38; }
+      .h1 { font-size: 24px; font-weight: 700; fill: #1A1917; }
+      .subtitle { font-size: 13px; fill: #635E56; }
+      .card-title { font-size: 15px; font-weight: 700; fill: #1A1917; }
+      .card-tag { font-size: 11px; font-weight: 600; fill: #2B5B84; }
+      .card-body { font-size: 11.5px; fill: #57524A; }
+      .hub-title { font-size: 15px; font-weight: 700; fill: #FFFFFF; }
+      .hub-sub { font-size: 11.5px; fill: #E6DFD3; }
+      .pill-txt { font-size: 11px; font-weight: 650; fill: #1E1D1A; }
+      .core-title { font-size: 15px; font-weight: 700; fill: #1A1917; }
+      .core-sub { font-size: 11.5px; fill: #5F5A52; }
+      .mod-title { font-size: 12px; font-weight: 700; fill: #1A3F60; }
+      .mod-sub { font-size: 10.5px; fill: #69645B; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2B5B84"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#C94A38"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="580" rx="16" fill="#F5F2EC"/>
+  <rect x="12" y="12" width="1096" height="556" rx="12" fill="#FFFFFF" stroke="#E2DDD3" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="40" y="46" class="kicker">MULTI-PLATFORM PURE NATIVE · ZERO-SERVER P2P MESH</text>
+  <text x="40" y="74" class="h1">4 Native Platforms · 1 Shared C++20 Core · Direct mTLS 1.3 Sync</text>
+  <text x="40" y="96" class="subtitle">No accounts, no cloud relay servers, no hidden .silex/ vault clutter — your folder stays 100% plain local files.</text>
+  <line x1="40" y1="112" x2="1080" y2="112" stroke="#ECE8E0" stroke-width="1"/>
+
+  <!-- Mesh connecting lines (behind cards) -->
+  <line x1="274" y1="200" x2="430" y2="232" stroke="#2B5B84" stroke-width="2" stroke-dasharray="5 4" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <line x1="846" y1="200" x2="690" y2="232" stroke="#2B5B84" stroke-width="2" stroke-dasharray="5 4" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <line x1="274" y1="336" x2="430" y2="288" stroke="#C94A38" stroke-width="2" stroke-dasharray="5 4" marker-start="url(#arr-rust)" marker-end="url(#arr-rust)"/>
+  <line x1="846" y1="336" x2="690" y2="288" stroke="#C94A38" stroke-width="2" stroke-dasharray="5 4" marker-start="url(#arr-rust)" marker-end="url(#arr-rust)"/>
+
+  <!-- Top-left: macOS -->
+  <g transform="translate(40, 132)">
+    <rect x="0" y="0" width="234" height="114" rx="10" fill="#FAF8F3" stroke="#D5CFC4" stroke-width="1.2"/>
+    <rect x="0" y="0" width="6" height="114" rx="3" fill="#2B5B84"/>
+    <text x="18" y="26" class="card-title">macOS (Apple Silicon)</text>
+    <text x="18" y="44" class="card-tag">Qt 6 Widgets · AppKit · PDFKit</text>
+    <text x="18" y="66" class="card-body">• Live Preview Markdown + Daily Notes</text>
+    <text x="18" y="83" class="card-body">• Books EPUB 3 + Native PDF Editor</text>
+    <text x="18" y="100" class="card-body">• Mouse/KB .snb editing + Tray sync</text>
+  </g>
+
+  <!-- Top-right: Linux -->
+  <g transform="translate(846, 132)">
+    <rect x="0" y="0" width="234" height="114" rx="10" fill="#FAF8F3" stroke="#D5CFC4" stroke-width="1.2"/>
+    <rect x="0" y="0" width="6" height="114" rx="3" fill="#2F6F4E"/>
+    <text x="18" y="26" class="card-title">Linux (Wayland / X11)</text>
+    <text x="18" y="44" class="card-tag" style="fill:#2F6F4E">Qt 6 Widgets · PDFium · Fcitx5</text>
+    <text x="18" y="66" class="card-body">• NixOS, DEB, RPM, Arch, AppImage</text>
+    <text x="18" y="83" class="card-body">• 67 MB background systemd sync</text>
+    <text x="18" y="100" class="card-body">• Full desktop parity · 0 Electron</text>
+  </g>
+
+  <!-- Bottom-left: iPadOS -->
+  <g transform="translate(40, 272)">
+    <rect x="0" y="0" width="234" height="114" rx="10" fill="#FAF8F3" stroke="#D5CFC4" stroke-width="1.2"/>
+    <rect x="0" y="0" width="6" height="114" rx="3" fill="#C94A38"/>
+    <text x="18" y="26" class="card-title">iPadOS (iPad)</text>
+    <text x="18" y="44" class="card-tag" style="fill:#C94A38">Swift · UIKit · Metal · TextKit 2</text>
+    <text x="18" y="66" class="card-body">• Flagship Apple Pencil .snb notebooks</text>
+    <text x="18" y="83" class="card-body">• 0% idle CPU Metal ink + PDF Ink</text>
+    <text x="18" y="100" class="card-body">• Books EPUB 3 + Daily Companion .snb</text>
+  </g>
+
+  <!-- Bottom-right: iOS -->
+  <g transform="translate(846, 272)">
+    <rect x="0" y="0" width="234" height="114" rx="10" fill="#FAF8F3" stroke="#D5CFC4" stroke-width="1.2"/>
+    <rect x="0" y="0" width="6" height="114" rx="3" fill="#8A6B32"/>
+    <text x="18" y="26" class="card-title">iOS (iPhone)</text>
+    <text x="18" y="44" class="card-tag" style="fill:#8A6B32">One-Handed Adaptive UIKit</text>
+    <text x="18" y="66" class="card-body">• Markdown, Daily Notes, Books &amp; PDF</text>
+    <text x="18" y="83" class="card-body">• Safe view-only .snb viewer &amp; export</text>
+    <text x="18" y="100" class="card-body">• System Camera silex:// QR deep-link</text>
+  </g>
+
+  <!-- Center Hub: Zero-Server mTLS 1.3 Sync Circle -->
+  <g transform="translate(362, 162)">
+    <rect x="0" y="0" width="396" height="196" rx="14" fill="#1F3447"/>
+    <rect x="8" y="8" width="380" height="180" rx="10" fill="none" stroke="#4D7496" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="198" y="36" text-anchor="middle" class="hub-title">Zero-Server mTLS 1.3 Sync Circle</text>
+    <text x="198" y="56" text-anchor="middle" class="hub-sub">Direct LAN &amp; Tailscale Mesh · TLS_AES_256_GCM_SHA384</text>
+
+    <!-- 4 feature pills inside hub -->
+    <rect x="22" y="72" width="168" height="44" rx="8" fill="#FAF8F3"/>
+    <text x="106" y="91" text-anchor="middle" class="pill-txt">QR Fingerprint Pinning</text>
+    <text x="106" y="107" text-anchor="middle" class="mod-sub">64-hex SHA-256 leaf cert</text>
+
+    <rect x="206" y="72" width="168" height="44" rx="8" fill="#FAF8F3"/>
+    <text x="290" y="91" text-anchor="middle" class="pill-txt">&lt; 400 ms QuickPush</text>
+    <text x="290" y="107" text-anchor="middle" class="mod-sub">Warm channels · 0-RTT push</text>
+
+    <rect x="22" y="128" width="168" height="44" rx="8" fill="#FAF8F3"/>
+    <text x="106" y="147" text-anchor="middle" class="pill-txt">Lossless CRDT Ink Merge</text>
+    <text x="106" y="163" text-anchor="middle" class="mod-sub">128-bit IDs + HLC tombstones</text>
+
+    <rect x="206" y="128" width="168" height="44" rx="8" fill="#FAF8F3"/>
+    <text x="290" y="147" text-anchor="middle" class="pill-txt">Black-Hole Guard</text>
+    <text x="290" y="163" text-anchor="middle" class="mod-sub">Blocks &gt;80% mass vanish</text>
+  </g>
+
+  <!-- Bottom Shared Core Bar -->
+  <g transform="translate(40, 412)">
+    <rect x="0" y="0" width="1040" height="136" rx="12" fill="#FAF8F3" stroke="#D5CFC4" stroke-width="1.2"/>
+    <text x="22" y="28" class="core-title">Shared Pure C++20 Engine (libsilex_core) — Zero Qt · Zero WebView · Zero JS Runtime</text>
+    <text x="22" y="48" class="core-sub">Identical parsing, indexing, search, EPUB rendering, sync state machine, and handwriting codec compiled natively into all 4 platforms.</text>
+
+    <!-- 5 Core modules -->
+    <g transform="translate(22, 64)">
+      <rect x="0" y="0" width="188" height="54" rx="8" fill="#FFFFFF" stroke="#E2DDD3"/>
+      <text x="12" y="22" class="mod-title">VaultIndex &amp; Search</text>
+      <text x="12" y="40" class="mod-sub">0.8 ms Quick Open · Tasks</text>
+
+      <rect x="202" y="0" width="188" height="54" rx="8" fill="#FFFFFF" stroke="#E2DDD3"/>
+      <text x="214" y="22" class="mod-title">Daily Notes &amp; Assets</text>
+      <text x="214" y="40" class="mod-sub">00_journal/ · ./note.assets/</text>
+
+      <rect x="404" y="0" width="188" height="54" rx="8" fill="#FFFFFF" stroke="#E2DDD3"/>
+      <text x="416" y="22" class="mod-title">Pure-Native EPUB 2/3</text>
+      <text x="416" y="40" class="mod-sub">0.3 ms open · Quote-to-Note</text>
+
+      <rect x="606" y="0" width="188" height="54" rx="8" fill="#FFFFFF" stroke="#E2DDD3"/>
+      <text x="618" y="22" class="mod-title">Open ILP1 / *.snb/</text>
+      <text x="618" y="40" class="mod-sub">CC0 spec · PDF / .xopp export</text>
+
+      <rect x="808" y="0" width="188" height="54" rx="8" fill="#FFFFFF" stroke="#E2DDD3"/>
+      <text x="820" y="22" class="mod-title">3-Way Sync Engine</text>
+      <text x="820" y="40" class="mod-sub">Per-vault OS state · 0600</text>
+    </g>
+  </g>
+</svg>

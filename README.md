@@ -5,7 +5,7 @@
 <h1 align="center">SilexNib</h1>
 
 <p align="center">
-  <strong>Offline Local Markdown, Physical Handwriting Notebooks & Zero-Server Cross-Device Sync — Completely Free.</strong>
+  <strong>Pure-Native Offline Markdown, Daily Notes, EPUB/PDF Books, Physical Handwriting Notebooks &amp; Zero-Server mTLS 1.3 Sync — Completely Free.</strong>
 </p>
 
 <p align="center">
@@ -18,7 +18,7 @@
 
 <p align="center">
   <a href="https://keithxc.github.io/silexnib/">Website</a> ·
-  <a href="https://github.com/keithxc/silexnib/releases">Releases</a> ·
+  <a href="https://github.com/keithxc/silexnib/releases">Desktop Releases</a> ·
   <a href="spec/FORMAT.md">Open Handwriting Format (ILP1 / .snb)</a> ·
   <a href="https://keithxc.github.io/silexnib/privacy.html">Privacy Policy</a> ·
   <a href="https://keithxc.github.io/silexnib/support.html">Support</a>
@@ -28,57 +28,122 @@
 
 ## Overview
 
-**SilexNib** is a **100% pure-native**, offline-first personal knowledge base and physical page-by-page handwriting notebook across **macOS, Linux, iPadOS, and iOS**.
+**SilexNib** is a **100% pure-native**, offline-first personal knowledge base, e-book reader, PDF annotator, and physical page-by-page handwriting notebook across **macOS, Linux, iPadOS, and iOS**.
 
-- **Zero Electron / Zero WebView / Zero JavaScript Runtime**: Built with native C++20, Qt 6 Widgets (macOS & Linux), and UIKit + Metal + PDFKit + Network.framework (iPad & iPhone).
+- **Zero Electron · Zero WebView · Zero JavaScript Runtime**: Built with a shared pure **C++20 core**, **Qt 6 Widgets** on macOS & Linux, and **Swift + UIKit + Metal + TextKit 2 + PDFKit** on iPad & iPhone.
 - **100% Free Forever**: No subscriptions, no ads, no accounts, no telemetry, and no cloud lock-in.
-- **Your Files Stay Yours**: Standard UTF-8 Markdown (`.md`), portable per-note asset bundles (`./<note>.assets/`), plain-text/code files, native PDFs, and **openly documented handwriting formats (`ILP1` & `*.snb/`)**.
+- **Your Files Stay Yours**: Standard UTF-8 Markdown (`.md`), portable per-note asset bundles (`./<note>.assets/`), standard EPUB 2/3 & ISO 32000-1 PDF files, plain-text/code files, and **openly documented CC0 handwriting formats (`ILP1` & `*.snb/`)**.
+
+---
+
+## Real-World Performance & Resource Efficiency
+
+Measured on the **exact same 2,383-file / 1.88 GB local vault** (`1,134` Markdown notes, `480` EPUB books, `112` PDFs, `394` images, code files, and `3` handwritten `.snb` notebooks) on **AMD Ryzen 7 7840U (NixOS KDE Wayland)** and **Apple M4 (macOS)**:
 
 <p align="center">
-  <img src="docs/assets/preview-markdown-ipad.png" width="46%" alt="SilexNib Live Preview Markdown" />
+  <img src="docs/assets/benchmark-obsidian-vs-silex.svg" width="100%" alt="SilexNib vs Obsidian Real-World Benchmark" />
+</p>
+
+| Metric (Real 2,383-File / 1.88 GB Vault) | **SilexNib 1.0 (GUI)** | **SilexNib (BG Sync)** | **Obsidian 1.13.7 (Electron 43)** | Difference |
+| --- | :---: | :---: | :---: | :---: |
+| **OS Processes** | **1** | **1** | 7 | **7× fewer** |
+| **Total RSS Memory** | **202.9 MB** | **178.1 MB** | 1,039.4 MB | **5.1× lower** |
+| **Proportional RAM (PSS)** | **164.5 MB** | **91.2 MB** | 625.2 MB | **3.8×–6.9× lower** |
+| **Private Dirty RAM** | **146.8 MB** | **66.7 MB** | 442.2 MB | **3.0×–6.6× lower** |
+| **OS Threads / Open FDs** | **17 / 40** | **15 / 33** | 116 / 302 | **6.8×–7.6× fewer** |
+| **App + Runtime Footprint** | **7.9 MB** (`5.9 MB` bin) | — | 341 MB (`26 MB` + `315 MB` Electron) | **43× smaller** |
+| **Quick Switcher (`Cmd/Ctrl+P`)** | **0.84 ms** (M4) / **1.49 ms** (Ryzen 7) | — | — | Sub-millisecond |
+| **Global Full-Text Search (1,134 `.md`)** | **2.76 ms** (M4) / **8.62 ms** (Ryzen 7) | — | — | Instant |
+| **Open EPUB 3 Book / Chapter Decode** | **0.31 ms** / **0.07 ms** (M4) | — | — | Pure native C++20 |
+| **Books Library Open (592 EPUB + PDF)** | **41.7 ms** (M4) | — | — | 2-tier cover cache |
+
+---
+
+## Multi-Platform Support & Zero-Server mTLS 1.3 Sync
+
+<p align="center">
+  <img src="docs/assets/architecture-sync-mesh.svg" width="100%" alt="SilexNib 4-Platform Zero-Server mTLS 1.3 Sync Architecture" />
+</p>
+
+### Built-In Peer-to-Peer Sync Circle (LAN / Tailscale)
+- **Zero Cloud Servers · Zero Accounts**: Devices synchronize directly over your local Wi-Fi/LAN or private Tailscale network using **Mutual TLS 1.3 (`TLS_AES_256_GCM_SHA384`)**.
+- **Pinned SHA-256 QR Pairing**: Scan a one-time QR code (in-app or straight from the iOS System Camera via `silex://`) with explicit SHA-256 certificate fingerprint verification before binding.
+- **Sub-Second QuickPush**: Warm persistent channels propagate edits and handwriting sketches across a 6-device mesh in **`< 400 ms`**.
+- **Lossless Handwriting CRDT**: Concurrent strokes inside `*.snb/pages/*.ilp` and `notebook.json` merge monotonically using 128-bit IDs + HLC timestamps + tombstones — zero blind overwrites.
+- **100% Clean Vaults**: Every vault folder stays pure user files with **zero `.silex/` hidden config** — all sync identities, peer circles, and `0600` manifests live strictly in OS application state directories.
+- **Black-Hole Circuit Breaker**: Automatically halts sync if an unmounted volume or empty folder causes `> 80%` of files to vanish.
+
+<p align="center">
+  <img src="docs/assets/desktop-sync-circle.png" width="54%" alt="SilexNib Desktop mTLS 1.3 Sync Circle" />
   &nbsp;
-  <img src="docs/assets/preview-notebook-ipad.png" width="46%" alt="SilexNib Physical Handwriting Notebook" />
+  <img src="docs/assets/ipad-sync-settings.png" width="38%" alt="SilexNib iPad Sync Settings" />
+</p>
+
+| Platform | Engine | Capabilities |
+| --- | --- | --- |
+| **macOS (Apple Silicon)** | Pure C++20 + Qt 6 + AppKit + PDFKit | Live Preview Markdown, Daily Notes + companion `.snb`, Books EPUB 2/3 & native PDF editor, mouse/KB `.snb` editing, tray background mTLS 1.3 sync |
+| **Linux (Wayland / X11)** | Pure C++20 + Qt 6 + PDFium | Full desktop parity, frameless native chrome, Fcitx5 CJK IME, `67 MB` systemd background sync daemon, DEB/RPM/Arch/AppImage/Flatpak/Nix |
+| **iPadOS (iPad)** | Pure C++20 + Swift + UIKit + Metal + TextKit 2 + PDFKit | Flagship Apple Pencil page-by-page handwriting (`~0%` idle CPU), Live Preview Markdown, Daily Notes + companion `.snb`, Books EPUB 3, PDF Pencil annotations, QR mTLS 1.3 sync |
+| **iOS (iPhone)** | Pure C++20 + Swift + UIKit + Metal + TextKit 2 + PDFKit | Compact one-handed Markdown, Daily Notes, Books EPUB 3, PDF & search, QR mTLS 1.3 sync; `.snb`/`.ilp` notebooks open safely in **view-only + PDF/`.xopp` export** mode |
+
+---
+
+## Daily Notes & Companion Handwriting Sketches
+
+- **Year-Archived Daily Notes**: Drop-in `00_journal/YYYY/YYYY-MM-DD.md` layout with optional `00_journal/template.md` expansion (`{{date:YYYY-MM-DD}}`, `{{date:dddd}}`), Draft-on-Open lazy creation, and single-click `‹ YYYY-MM-DD ›` calendar stepping.
+- **Pure-Native Live Preview**: Native GFM tables, callouts, clickable tasks + Tasks Rollup sidebar, syntax highlighting for 26+ languages, `[[wikilinks]]` with automatic link updates on rename/move, and portable per-note assets (`./<note>.assets/`).
+- **Borderless Companion Sketches**: Any sibling `<note>.snb` automatically renders borderlessly right below its Markdown note across all 4 platforms — sketch ideas with Apple Pencil on iPad and read them seamlessly under your Daily Note on macOS, Linux, and iPhone.
+
+<p align="center">
+  <img src="docs/assets/desktop-daily-note.png" width="48%" alt="SilexNib Desktop Daily Note Live Preview" />
+  &nbsp;
+  <img src="docs/assets/desktop-daily-sketch.png" width="48%" alt="SilexNib Companion Sketch Below Daily Note" />
+</p>
+<p align="center">
+  <img src="docs/assets/preview-markdown-ipad.png" width="52%" alt="SilexNib iPad Daily Note and Companion Sketch" />
+  &nbsp;
+  <img src="docs/assets/iphone-daily-note.png" width="31%" alt="SilexNib iPhone Daily Note" />
 </p>
 
 ---
 
-## Supported Platforms
+## Built-In Books Library & Pure-Native EPUB 2/3 + PDF Reader
 
-| Platform | Engine | Capabilities |
-| --- | --- | --- |
-| **macOS (Apple Silicon)** | Pure C++20 + Qt 6 + AppKit + PDFKit | Full Markdown Live Preview, Daily Notes, code/plain-text, PDF, mouse/keyboard `.snb`/`.ilp` editing, built-in mTLS 1.3 LAN/Tailscale sync, vault migration |
-| **Linux (Wayland / X11)** | Pure C++20 + Qt 6 + PDFium | Full desktop parity with frameless native chrome, Fcitx5 CJK IME, mouse/keyboard `.snb`/`.ilp` editing, built-in mTLS 1.3 sync |
-| **iPadOS (iPad)** | Pure C++20 + Swift + UIKit + Metal + PDFKit | Flagship Apple Pencil page-by-page handwriting (`0%` idle CPU), Live Preview Markdown, Daily Notes, PDF, global search, QR-paired LAN/Tailscale sync into App Private Storage |
-| **iOS (iPhone)** | Pure C++20 + Swift + UIKit + Metal + PDFKit | Full Markdown/Daily Notes/plain-text editing, PDF & full-text search, QR-paired LAN/Tailscale sync; handwriting notebooks (`.snb`/`.ilp`) are **view-only + export** (zoom, pan, flip pages, export PDF/`.xopp`) |
+- **Zero-WebView EPUB 2/3 Engine**: Built completely in C++20 (`EpubBook`) + Qt / TextKit 2 — opens books in **`0.31 ms`** and decodes chapters in **`0.07 ms`**.
+- **6-Dimension Personal Library**: Browse your vault's EPUB & PDF books by **All / Reading / Folders / Authors / Format / Language**, with Cover Grid & Compact List layouts, vault-scoped folder picker, 2-tier disk/memory cover cache, and Bauhaus fallback covers.
+- **Editorial Reading & Quote-to-Note**: 5 paper themes (including Warm Paper & Soft Dark), Latin + CJK font stacks, margins/spacing/indent controls, collapsible multi-level TOC, rich `#fragment` bookmarks, async full-book search, and one-click **Quote-to-Note** straight into your Daily Note.
+- **First-Class Native PDF Editor**: Standard ISO 32000-1 highlights, underlines, sticky notes, FreeText callouts, Apple Pencil vector `/Ink`, and page organizer saved atomically inside the PDF with zero hidden sidecars.
 
----
-
-## Key Features
-
-### 1. Local Markdown, Daily Notes & Plain Text
-- Pure-native **Live Preview** editing (headings, callouts, GFM tables, syntax-highlighted code blocks, wikilinks `[[path|alias]]`, checklists, and automatic link rewriting on rename).
-- Drop-in Daily Notes (`00_journal/YYYY/YYYY-MM-DD.md` + optional `00_journal/template.md` expansion).
-- Portable per-note assets (`./<note_stem>.assets/`) that automatically move/rename alongside the note.
-- Fast global filename + full-text search and native syntax highlighting for 26+ programming & config languages.
-
-### 2. Physical Page-by-Page Handwriting Notebooks (`*.snb/` + `ILP1`)
-- Modeled on real paper planners (`A5`, `B5`, `A4`, `iPad 3:4`; `Grid`, `Ruled`, `Dotted`, `Blank`) — no disorienting infinite canvas.
-- Event-driven Metal rendering on iPad (~0% idle CPU) with calibrated brushes, lasso move, text boxes, and page overview.
-- One-click export to **multi-page vector PDF (`.pdf`)** and **Xournal++ (`.xopp`)**.
-
-### 3. Built-in Zero-Server Cross-Device Sync (mTLS 1.3 over LAN / Tailscale)
-- **No cloud accounts or relay servers**: Direct peer-to-peer TLS 1.3 with ECDSA P-256 leaf certificate SHA-256 fingerprint pinning.
-- **Minimalist QR Pairing**: Scan a one-time 5-minute QR code from Desktop SilexNib to bind iPad/iPhone; desktop-to-desktop mutual approval over LAN or Tailscale.
-- **Safe Local Storage by Default**:
-  - **iPad / iPhone**: Automatically creates an isolated empty vault in App Private Storage (`On My iPad/iPhone → Silex → <VaultName>`) and pulls cleanly from zero.
-  - **macOS / Linux**: Defaults to `~/silexnib/<VaultName>` (customizable) and includes in-app **Move Vault Location…** migration without re-pairing, plus a background auto-sync switch (auto-enabled once paired, toggleable manually or declaratively via Nix).
-- **Anti-Black-Hole Safety**: Demo Vault is hard-excluded from sync, manifests/baselines are isolated per vault, deletions move safely to `99_trash/`, `.ilp` & `.snb` merge losslessly via HLC + tombstones, and a mass-deletion circuit breaker halts sync if `>80%` of `>=10` files suddenly vanish.
+<p align="center">
+  <img src="docs/assets/desktop-books-library.png" width="48%" alt="SilexNib Desktop Books Library" />
+  &nbsp;
+  <img src="docs/assets/desktop-epub-reader.png" width="48%" alt="SilexNib Desktop Pure-Native EPUB 3 Reader" />
+</p>
+<p align="center">
+  <img src="docs/assets/ipad-books-library.png" width="38%" alt="SilexNib iPad Books Library" />
+  &nbsp;
+  <img src="docs/assets/ipad-epub-reader.png" width="38%" alt="SilexNib iPad EPUB 3 Reader" />
+  &nbsp;
+  <img src="docs/assets/iphone-books-library.png" width="20%" alt="SilexNib iPhone Books Library" />
+</p>
 
 ---
 
-## Open Handwriting Protocol — Ecosystem Interoperability Welcome!
+## Physical Page-by-Page Handwriting Notebooks (`*.snb/` + `ILP1`)
 
-While SilexNib's application binaries are distributed free of charge with proprietary source code, **the handwriting file formats (`ILP1` `*.ilp` and `*.snb/`) are completely open and dedicated to the Public Domain ([CC0 1.0](LICENSE-SPEC))**.
+- **Real Paper, Not an Infinite Void**: Fixed paper presets (`A5`, `B5`, `A4`, `iPad 3:4`) with `Grid`, `Ruled`, `Dotted`, and `Blank` templates and discrete pages (`pages/<pageId>.ilp`).
+- **Flagship Apple Pencil + Desktop Parity**: Non-blocking triple-buffered Metal ink on iPad (`~0%` idle CPU) with pressure-sensitive fountain pen, gel pen, brush, highlighter, lasso move, text blocks, and full mouse/keyboard editing on macOS & Linux.
+- **Open Interoperability**: One-click export to **multi-page vector PDF (`.pdf`)** and **Xournal++ (`.xopp`)**.
+
+<p align="center">
+  <img src="docs/assets/preview-notebook-ipad.png" width="40%" alt="SilexNib iPad Physical Handwriting Notebook" />
+  &nbsp;
+  <img src="docs/assets/desktop-notebook.png" width="56%" alt="SilexNib Desktop Handwriting Notebook" />
+</p>
+
+### Open Handwriting Specification (CC0 1.0 Public Domain)
+
+While SilexNib's application binaries are distributed free of charge with proprietary source code, **the handwriting file formats (`ILP1` `*.ilp` and `*.snb/`) are completely open and dedicated to the Public Domain ([CC0 1.0](LICENSE-SPEC))**:
 
 - Full binary & JSON specification (v1.1): **[`spec/FORMAT.md`](spec/FORMAT.md)** + JSON Schema **[`spec/notebook.schema.json`](spec/notebook.schema.json)**
 - Single-header pure C99 `ILP1` page codec & CRDT merger (`stb` style, zero dependencies): **[`spec/ilp1.h`](spec/ilp1.h)** (tests: [`spec/ilp1_test.c`](spec/ilp1_test.c))
@@ -91,7 +156,7 @@ We warmly encourage other Markdown editors, handwriting apps, sync tools, and co
 
 ## Downloads & Nix Binary Installation
 
-- **iPad & iPhone**: Available via Apple App Store / TestFlight (**SilexNib**)
+- **iPad & iPhone**: Available on the **Apple App Store** (**SilexNib**)
 - **macOS (Apple Silicon)**: Download signed `.dmg` or `.zip` from **[GitHub Releases](https://github.com/keithxc/silexnib/releases)**
 - **Linux (x86_64, `glibc >= 2.39`)**: Download native packages from **[GitHub Releases](https://github.com/keithxc/silexnib/releases)**:
   - **Debian / Ubuntu / Mint / Pop!_OS**: `silex_<ver>_amd64.deb` (`sudo apt install ./silex_<ver>_amd64.deb`)
@@ -107,5 +172,5 @@ We warmly encourage other Markdown editors, handwriting apps, sync tools, and co
   ```
   Or add `inputs.silex.url = "github:keithxc/silexnib";` to your system flake and enable `services.silex.enable = true;` (`nixosModules.silex` / `darwinModules.silex`) or `programs.silex.enable = true;` (`homeManagerModules.silex`).
 - **License & Notices**: Free proprietary binaries ([LICENSE](LICENSE)); third-party open-source attributions including dynamically linked Qt 6 (LGPL-3.0) and PDFium (Apache-2.0/BSD-3-Clause) in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
-- **UI Languages**: Strictly 5 languages — English (`en`), Taiwan Traditional Chinese (`zh-TW`), Japanese (`ja`), Korean (`ko`), and German (`de`)
+- **UI Languages**: Strictly 5 languages — English (`en`), Taiwan Traditional Chinese (`zh-TW`), Japanese (`ja`), Korean (`ko`), and German (`de`).
 - **Privacy & Support**: [Privacy Policy](https://keithxc.github.io/silexnib/privacy.html) · [Support & FAQ](https://keithxc.github.io/silexnib/support.html) · [Report an Issue](https://github.com/keithxc/silexnib/issues)

@@ -34,6 +34,27 @@
 - **평생 무료**: 구독 없음, 광고 없음, 계정 없음, 텔레메트리 없음.
 - **데이터 소유권 보장**: 표준 UTF-8 Markdown(`.md`), 노트별 포터블 첨부 폴더(`./<노트>.assets/`), 일반 텍스트/코드, PDF, 그리고 **완전 공개된 필기 포맷(`ILP1` & `*.snb/`)**.
 
+
+---
+
+## 실측 성능 · 4플랫폼 mTLS 1.3 동기화 · 주요 화면
+
+<p align="center">
+  <img src="../docs/assets/benchmark-obsidian-vs-silex.svg" width="100%" alt="SilexNib vs Obsidian Benchmark" />
+</p>
+<p align="center">
+  <img src="../docs/assets/architecture-sync-mesh.svg" width="100%" alt="4-Platform Zero-Server mTLS 1.3 Sync" />
+</p>
+<p align="center">
+  <img src="../docs/assets/desktop-daily-note.png" width="48%" alt="Daily Notes" />&nbsp;
+  <img src="../docs/assets/desktop-books-library.png" width="48%" alt="Books Library" />
+</p>
+<p align="center">
+  <img src="../docs/assets/ipad-epub-reader.png" width="38%" alt="EPUB 3 Reader" />&nbsp;
+  <img src="../docs/assets/preview-notebook-ipad.png" width="38%" alt="Handwriting Notebook" />&nbsp;
+  <img src="../docs/assets/iphone-daily-note.png" width="20%" alt="iPhone Daily Note" />
+</p>
+
 ## 주요 기능
 
 - **라이브 프리뷰 Markdown & 데일리 노트**: GFM 표, Callout, 26개 이상 언어 구문 강조, `[[위키링크]]` 및 이름 변경 시 자동 링크 갱신.

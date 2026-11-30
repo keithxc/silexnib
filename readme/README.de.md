@@ -34,6 +34,27 @@
 - **Dauerhaft kostenlos**: Keine Abos, keine Werbung, kein Konto, keine Telemetrie.
 - **Volle Datenhoheit**: Reines UTF-8-Markdown (`.md`), portable Anhangsordner (`./<Notiz>.assets/`), Klartext/Code, PDFs und **offen dokumentierte Handschrift-Formate (`ILP1` & `*.snb/`)**.
 
+
+---
+
+## Praxis-Benchmark · Multi-Plattform mTLS-1.3-Sync · Einblicke
+
+<p align="center">
+  <img src="../docs/assets/benchmark-obsidian-vs-silex.svg" width="100%" alt="SilexNib vs Obsidian Benchmark" />
+</p>
+<p align="center">
+  <img src="../docs/assets/architecture-sync-mesh.svg" width="100%" alt="4-Platform Zero-Server mTLS 1.3 Sync" />
+</p>
+<p align="center">
+  <img src="../docs/assets/desktop-daily-note.png" width="48%" alt="Daily Notes" />&nbsp;
+  <img src="../docs/assets/desktop-books-library.png" width="48%" alt="Books Library" />
+</p>
+<p align="center">
+  <img src="../docs/assets/ipad-epub-reader.png" width="38%" alt="EPUB 3 Reader" />&nbsp;
+  <img src="../docs/assets/preview-notebook-ipad.png" width="38%" alt="Handwriting Notebook" />&nbsp;
+  <img src="../docs/assets/iphone-daily-note.png" width="20%" alt="iPhone Daily Note" />
+</p>
+
 ## Highlights
 
 - **Native Live-Vorschau & Tagesnotizen**: GFM-Tabellen, Callouts, Syntax-Highlighting für 26+ Sprachen, `[[Wikilinks]]` mit automatischer Link-Aktualisierung beim Umbenennen.

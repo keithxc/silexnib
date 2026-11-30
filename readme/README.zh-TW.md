@@ -32,20 +32,70 @@
 
 - **零 Electron、零 WebView、零 JavaScript 執行期**：以純 C++20、Qt 6 Widgets（macOS / Linux）與 UIKit + Metal + PDFKit + Network.framework（iPad / iPhone）打造。
 - **永久免費**：無訂閱、無廣告、無帳號登入、無遙測追蹤、無雲端鎖定。
-- **資料永遠屬於你**：標準 UTF-8 Markdown（`.md`）、可攜式單篇附件資料夾（`./<筆記名>.assets/`）、純文字/程式碼、原生 PDF，以及**完全公開的手寫格式（`ILP1` 與 `*.snb/`）**。
+- **資料永遠屬於你**：標準 UTF-8 Markdown（`.md`）、可攜式單篇附件資料夾（`./<筆記名>.assets/`）、標準 EPUB 2/3 與 ISO 32000-1 PDF、純文字/程式碼，以及**完全公開的手寫格式（`ILP1` 與 `*.snb/`）**。
+
+---
+
+## 實測效能與資源佔用（SilexNib vs Obsidian）
+
+於同一台 **AMD Ryzen 7 7840U（NixOS KDE Wayland）** 與 **Apple M4（macOS）** 載入同一份 **2,383 個檔案 / 1.88 GB 真實知識庫**（1,134 篇 Markdown、480 本 EPUB、112 份 PDF、394 張圖片、3 本 `.snb` 手寫本）實測：
+
+<p align="center">
+  <img src="../docs/assets/benchmark-obsidian-vs-silex.svg" width="100%" alt="SilexNib vs Obsidian 實測效能對比" />
+</p>
+
+- **記憶體與程序**：桌面 GUI 僅 **1 個程序、RSS 202.9 MB、PSS 164.5 MB**（背景同步模式 PSS 僅 **91.2 MB** / Private Dirty **66.7 MB**），對比 Obsidian 1.13.7（Electron 43）的 **7 個程序、RSS 1,039.4 MB、PSS 625.2 MB**，記憶體低 **3.8–6.9 倍**，安裝體積小 **43 倍**（`7.9 MB` vs `341 MB`）。
+- **操作延遲**：快速切換 `0.84 ms`、全庫全文搜尋 `2.76 ms`、開啟 EPUB 3 電子書 `0.31 ms`、載入 592 本書架 `41.7 ms`、6 裝置端對端即時同步 `< 400 ms`。
+
+---
+
+## 跨平台支援與零伺服器 mTLS 1.3 同步
+
+<p align="center">
+  <img src="../docs/assets/architecture-sync-mesh.svg" width="100%" alt="四平台零伺服器 mTLS 1.3 同步架構" />
+</p>
+
+<p align="center">
+  <img src="../docs/assets/desktop-sync-circle.png" width="54%" alt="桌面端 mTLS 1.3 同步設定" />
+  &nbsp;
+  <img src="../docs/assets/ipad-sync-settings.png" width="38%" alt="iPad 端同步設定" />
+</p>
+
+---
+
+## 每日日記、書籍閱讀與實體分頁手寫
+
+<p align="center">
+  <img src="../docs/assets/desktop-daily-note.png" width="48%" alt="桌面端每日日記即時預覽" />
+  &nbsp;
+  <img src="../docs/assets/desktop-daily-sketch.png" width="48%" alt="日記下方無邊框伴生手繪" />
+</p>
+<p align="center">
+  <img src="../docs/assets/desktop-books-library.png" width="48%" alt="內建書架封面格線" />
+  &nbsp;
+  <img src="../docs/assets/desktop-epub-reader.png" width="48%" alt="純原生 EPUB 3 閱讀器" />
+</p>
+<p align="center">
+  <img src="../docs/assets/preview-notebook-ipad.png" width="40%" alt="iPad 實體分頁手寫筆記本" />
+  &nbsp;
+  <img src="../docs/assets/desktop-notebook.png" width="56%" alt="桌面端手寫筆記本檢視與編輯" />
+</p>
 
 ---
 
 ## 核心特色
 
-1. **流暢本地 Markdown、每日日記與純文字編輯**
+1. **流暢本地 Markdown、每日日記與伴生手繪**
    - 純原生即時預覽（Live Preview），支援標題、Callout、GFM 表格、26+ 程式語言原生語法高亮、雙向連結 `[[path|alias]]` 與重新命名自動更新連結。
-   - 支援每日日記（`00_journal/YYYY/YYYY-MM-DD.md`）與範本展開，以及可攜式 `./<筆記名>.assets/` 圖片附件。
-2. **真實實體分頁手寫筆記本（`*.snb/` + `ILP1`）**
+   - 支援按年歸檔每日日記（`00_journal/YYYY/YYYY-MM-DD.md`）、範本展開、`‹ YYYY-MM-DD ›` 日期步進器，以及筆記下方無邊框呈現的同名伴生手繪（`*.snb`）。
+2. **內建書架與純原生 EPUB 2/3 + PDF 閱讀批註**
+   - 依全部、閱讀中、資料夾、作者、格式、語言六大維度整理庫中 EPUB 與 PDF，提供 5 款紙張主題、中西文字體排版、多層目錄、書籤與一鍵引用至日記。
+   - 原生 ISO 32000-1 PDF 編輯（螢光標記、便利貼、文字框、Apple Pencil 向量筆跡與頁面管理），零隱藏附檔。
+3. **真實實體分頁手寫筆記本（`*.snb/` + `ILP1`）**
    - 模擬真實紙本手帳（`A5`、`B5`、`A4`、`iPad 3:4`；方格、橫線、點陣、空白），拒絕令人迷失的無限畫布。
    - iPad 端事件驅動 Metal 繪圖（靜止 CPU 接近 0%），支援 Apple Pencil 筆刷、套索移動、文字方塊；iPhone 端提供手寫筆記唯讀檢視與匯出。
    - 一鍵匯出**多頁向量 PDF（`.pdf`）**與 **Xournal++（`.xopp`）**。
-3. **內建零伺服器跨裝置同步（LAN / Tailscale mTLS 1.3）**
+4. **內建零伺服器跨裝置同步（LAN / Tailscale mTLS 1.3）**
    - 裝置間點對點直連加密（ECDSA P-256 證書 SHA-256 指紋釘紮），無任何中繼或雲端伺服器。
    - 行動裝置掃描桌面端一次性 QR 碼即可完成配對，自動在 App 私有目錄建立同名知識庫從 0 拉取；電腦端預設存放於 `~/silexnib/<知識庫名>`，支援軟體內無縫遷移庫位置與背景自動同步開關（配對後自動開啟，可手動關閉或由 Nix 宣告式管理）。
    - 內建按庫隔離狀態、示範庫禁同步、`99_trash/` 安全軟刪除、`.ilp`/`.snb` 無損筆跡合併，以及大量刪除防黑洞熔斷保護。
