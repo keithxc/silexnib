@@ -35,9 +35,9 @@
 
 ## Overview
 
-**SilexNib** is a **100% pure-native**, offline-first personal knowledge base, e-book reader, PDF annotator, and physical page-by-page handwriting notebook across **macOS, Linux, iPadOS, and iOS**.
+**SilexNib** is a **100% pure-native**, offline-first personal knowledge base, e-book reader, PDF annotator, and physical page-by-page handwriting notebook across **macOS, Linux, Windows, iPadOS, and iOS**.
 
-- **Zero Electron · Zero WebView · Zero JavaScript Runtime**: Built with a shared pure **C++20 core**, **Qt 6 Widgets** on macOS & Linux, and **Swift + UIKit + Metal + TextKit 2 + PDFKit** on iPad & iPhone.
+- **Zero Electron · Zero WebView · Zero JavaScript Runtime**: Built with a shared pure **C++20 core**, **Qt 6 Widgets** on macOS, Linux & Windows, and **Swift + UIKit + Metal + TextKit 2 + PDFKit** on iPad & iPhone.
 - **100% Free Forever**: No subscriptions, no ads, no accounts, no telemetry, and no cloud lock-in.
 - **Your Files Stay Yours**: Standard UTF-8 Markdown (`.md`), portable per-note asset bundles (`./<note>.assets/`), standard EPUB 2/3 & ISO 32000-1 PDF files, plain-text/code files, and **openly documented CC0 handwriting formats (`ILP1` & `*.snb/`)**.
 
@@ -92,10 +92,26 @@ Measured on the **exact same 2,383-file / 1.88 GB local vault** (`1,134` Markdow
 
 | Platform | Engine | Capabilities |
 | --- | --- | --- |
-| **macOS (Apple Silicon)** | Pure C++20 + Qt 6 + AppKit + PDFKit | Live Preview Markdown, Daily Notes + companion `.snb`, Books EPUB 2/3 & native PDF editor, mouse/KB `.snb` editing, tray background mTLS 1.3 sync |
-| **Linux (Wayland / X11)** | Pure C++20 + Qt 6 + PDFium | Full desktop parity, frameless native chrome, Fcitx5 CJK IME, `67 MB` systemd background sync daemon, DEB/RPM/Arch/AppImage/Flatpak/Nix |
+| **macOS (Apple Silicon)** | Pure C++20 + Qt 6 + AppKit + PDFKit | Live Preview Markdown, Daily Notes + companion `.snb`, Books EPUB 2/3 & native PDF editor, mouse/KB `.snb` editing, `silex -cli` SSH viewer, tray background mTLS 1.3 sync |
+| **Linux (Wayland / X11)** | Pure C++20 + Qt 6 + PDFium | Full desktop parity, frameless native chrome, Fcitx5 CJK IME, `67 MB` systemd background sync daemon, `silex -cli` SSH viewer, DEB/RPM/Arch/AppImage/Flatpak/Nix |
+| **Windows 10/11 (x86_64)** | Pure C++20 + Qt 6 + PDFium + ConPTY | Full desktop parity, ConPTY `silex -cli` read-only viewer (`silex.com`), one-click Windows Defender Firewall allow, `silex://` QR handler, zero-UAC NSIS Setup (`21 MB`) & Portable ZIP (`28 MB`) |
 | **iPadOS (iPad)** | Pure C++20 + Swift + UIKit + Metal + TextKit 2 + PDFKit | Flagship Apple Pencil page-by-page handwriting (`~0%` idle CPU), Live Preview Markdown, Daily Notes + companion `.snb`, Books EPUB 3, PDF Pencil annotations, QR mTLS 1.3 sync |
 | **iOS (iPhone)** | Pure C++20 + Swift + UIKit + Metal + TextKit 2 + PDFKit | Compact one-handed Markdown, Daily Notes, Books EPUB 3, PDF & search, QR mTLS 1.3 sync; `.snb`/`.ilp` notebooks open safely in **view-only + PDF/`.xopp` export** mode |
+
+---
+
+## First-Run Onboarding, Illustrated Guide & LAN Click-to-Pair
+
+<p align="center">
+  <img src="docs/assets/desktop-onboarding.png" width="48%" alt="SilexNib First-Run Welcome Onboarding" />
+  &nbsp;
+  <img src="docs/assets/desktop-user-guide.png" width="48%" alt="SilexNib Built-In Illustrated User Guide" />
+</p>
+<p align="center">
+  <img src="docs/assets/desktop-unified-settings.png" width="48%" alt="SilexNib Unified Sidebar Settings" />
+  &nbsp;
+  <img src="docs/assets/desktop-sync-lan.png" width="48%" alt="SilexNib Receive QR and Nearby LAN Click-to-Pair" />
+</p>
 
 ---
 
@@ -175,6 +191,7 @@ We warmly encourage other Markdown editors, handwriting apps, sync tools, and co
 - **Product Website & Interactive Download Hub**: **[keithxc.github.io/silexnib](https://keithxc.github.io/silexnib/#download)**
 - **iPad & iPhone (Universal `3.8 MB`)**: Available on the **[Apple App Store](https://apps.apple.com/developer/id6810277149)** (**SilexNib**) — actual **`3.8 MB`** download (`3.6 MB` `.app` bundle, zero bundled runtime thanks to native iOS/iPadOS frameworks)
 - **macOS (Apple Silicon)**: Download signed & notarized self-contained `.dmg` (`61 MB`) or `.zip` (`45 MB`) from **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)** — app core is **`5.8 MB`** (`4.3 MB` `silex` + `1.5 MB` `silex-syncd`); the rest bundles Qt 6 & ICU for zero-dependency macOS compatibility
+- **Windows 10/11 (x86_64)**: Download per-user NSIS Setup **`Silex-<ver>-windows-x86_64-setup.exe`** (`21 MB`, zero UAC, adds User `PATH` & `silex://` handler) or self-contained **`Silex-<ver>-windows-x86_64-portable.zip`** (`28 MB`) from **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)** — includes `silex.exe` GUI, `silex.com` / `silex-cli.exe` ConPTY terminal viewer, `silex-syncd.exe`, PDFium, and one-click Windows Defender Firewall allow
 - **Linux (x86_64)**: Download self-contained cross-distro packages from **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)** — app core is **`7.5 MB`** (`5.6 MB` `silex` + `1.8 MB` `silex-syncd`); native packages (`31–45 MB`, `glibc >= 2.39`) bundle Qt 6, PDFium, and ICU, while the Universal AppImage (`98 MB`) additionally bundles private glibc & Mesa via `sharun` for older & newer distros alike (verified on Ubuntu 18.04 / 22.04+):
   - **Universal AppImage (any x86_64 distro)**: `Silex-<ver>-x86_64.AppImage` (`98 MB`, self-contained private glibc via `sharun`, `chmod +x` and run)
   - **Debian / Ubuntu / Mint / Pop!_OS**: `silex_<ver>_amd64.deb` (`45 MB`, `sudo apt install ./silex_<ver>_amd64.deb`)

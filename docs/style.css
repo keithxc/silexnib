@@ -778,6 +778,7 @@ dialog.nav-drawer::backdrop {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
+  flex-wrap: balance;
   gap: 8px 18px;
   font-size: 13px;
   color: var(--muted);
@@ -1408,6 +1409,12 @@ table.bench-table tbody tr:last-child td { border-bottom: 0; }
 }
 
 /* ==================== Platform Matrix & Open Format ==================== */
+.cards-5 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: 16px;
+}
+
 .cards-4 {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

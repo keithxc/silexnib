@@ -153,9 +153,10 @@ Heading folding works in both the built-in Manual (where `##` sections start col
 
 ---
 
-## 6. Read-Only Safety & Troubleshooting
+## 6. Read-Only Safety, Windows Notes & Troubleshooting
 
 - **Strict read-only guarantees:** `silex -cli` never writes vault files, never updates `QSettings`, never writes `vaults.json`, and never binds TCP port `48995`. To sync from the command line, run `silex-syncd --sync-once`.
-- **Tofu boxes (`□`) in Sextant mode:** Only occurs if `--graphics sextant` was forced on a font/terminal without Unicode 13.0 Legacy Computing glyphs (e.g., macOS `Terminal.app` with `Menlo`). Use `--graphics quad` or `--graphics auto`.
+- **Windows (`silex.com` + `silex-cli.exe`):** In Windows Terminal, PowerShell, `cmd.exe`, and Windows OpenSSH Server, typing `silex -cli` resolves directly to `silex.com` (Console subsystem sharing `silex_app.dll`, so double-clicking `silex.exe` never flashes a console window while `silex -cli` inherits full ConPTY/VT input, UTF-8 output, mouse drag-copy via OSC 52 + native Win32 clipboard, and stdout piping). Inside Git Bash / MSYS2, run `silex-cli` from a Windows Terminal or ConPTY host (or use `--dump` for pipes).
+- **Tofu boxes (`□`) in Sextant mode:** Only occurs if `--graphics sextant` was forced on a font/terminal without Unicode 13.0 Legacy Computing glyphs (e.g., macOS `Terminal.app` with `Menlo`, or legacy `conhost.exe`). Use `--graphics quad` or `--graphics auto`.
 - **Kitty graphics not triggering inside `tmux`:** `tmux` masks the outer terminal by default so Silex falls back safely to pure UTF-8 (`Quad` + `Braille`). Run directly over `ssh` in Ghostty/Kitty/WezTerm, or test with `--graphics quad` / `--graphics sextant`.
 - **Slow SSH link:** Switch to `--graphics quad` or `--graphics braille` for ~5–20 KB pure-UTF-8 frames with Neovim-grade responsiveness.

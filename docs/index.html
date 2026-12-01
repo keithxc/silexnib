@@ -6,9 +6,9 @@
   <meta name="color-scheme" content="light dark" />
   <script>try{var t=localStorage.getItem("silexnib_theme");if(t==="light"||t==="dark")document.querySelector('meta[name="color-scheme"]').content=t;}catch(e){}</script>
   <title>SilexNib — Pure-Native Offline Markdown, Books &amp; Handwriting Notebooks</title>
-  <meta name="description" content="Pure-native offline Markdown, Daily Notes, EPUB 2/3 &amp; PDF Books, physical Apple Pencil notebooks, and zero-server mTLS 1.3 sync across macOS, Linux, iPadOS, and iOS. Free forever." />
+  <meta name="description" content="Pure-native offline Markdown, Daily Notes, EPUB 2/3 &amp; PDF Books, physical Apple Pencil notebooks, headless SSH CLI, and zero-server mTLS 1.3 sync across macOS, Linux, Windows, iPadOS, and iOS. Free forever." />
   <meta property="og:title" content="SilexNib — Notes, Books &amp; Handwriting, Pure Native" />
-  <meta property="og:description" content="5.1× lower RAM than Electron, 0.84 ms Quick Open, 0.31 ms EPUB 3, Metal Apple Pencil notebooks, and direct LAN/Tailscale mTLS 1.3 sync. Free forever." />
+  <meta property="og:description" content="5.1× lower RAM than Electron, 0.84 ms Quick Open, 0.31 ms EPUB 3, Metal Apple Pencil notebooks, Windows/Linux/macOS desktop + SSH CLI, and direct LAN/Tailscale mTLS 1.3 sync. Free forever." />
   <meta property="og:image" content="https://keithxc.github.io/silexnib/assets/hero-ecosystem.png" />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="assets/silexnib.svg" />
@@ -81,7 +81,7 @@
         <h1 data-i18n="hero.title">Notes, Books &amp; Handwriting — Pure Native, Zero Cloud.</h1>
 
         <p class="lead" data-i18n="hero.lead">
-          SilexNib unites fast Live Preview Markdown, year-archived Daily Notes, a pure-native EPUB 2/3 &amp; PDF library, physical Apple Pencil notebooks, and zero-server mTLS 1.3 sync across macOS, Linux, iPad, and iPhone.
+          SilexNib unites fast Live Preview Markdown, year-archived Daily Notes, a pure-native EPUB 2/3 &amp; PDF library, physical Apple Pencil notebooks, headless SSH CLI, and zero-server mTLS 1.3 sync across macOS, Linux, Windows, iPad, and iPhone.
         </p>
 
         <div class="cta-row">
@@ -100,11 +100,13 @@
           <span class="sep" aria-hidden="true">·</span>
           <span>Linux (Wayland / X11 · Nix)</span>
           <span class="sep" aria-hidden="true">·</span>
+          <span>Windows 10/11 (x86_64)</span>
+          <span class="sep" aria-hidden="true">·</span>
           <span>iPadOS (Apple Pencil + Metal)</span>
           <span class="sep" aria-hidden="true">·</span>
           <span>iOS (iPhone)</span>
           <span class="sep" aria-hidden="true">·</span>
-          <span>Terminal CLI (SSH)</span>
+          <span>Terminal CLI (SSH / ConPTY)</span>
         </div>
 
         <div class="hero-stage">
@@ -316,12 +318,20 @@
                   </div>
 
                   <div class="feature-gallery">
-                    <figure class="shot-card">
-                      <button type="button" class="media-trigger" data-caption="Desktop Zero-Server mTLS 1.3 Sync Circle — QR pairing &amp; peer management">
-                        <img src="assets/desktop-sync-circle.png" alt="SilexNib Desktop mTLS 1.3 Sync Circle" width="1400" height="1161" loading="lazy" fetchpriority="low" />
-                      </button>
-                      <figcaption>Desktop Sync Circle (LAN / Tailscale QR)</figcaption>
-                    </figure>
+                    <div class="gallery-row-2">
+                      <figure class="shot-card">
+                        <button type="button" class="media-trigger" data-caption="Desktop Zero-Server mTLS 1.3 Sync Circle — QR pairing &amp; peer management">
+                          <img src="assets/desktop-sync-circle.png" alt="SilexNib Desktop mTLS 1.3 Sync Circle" width="1400" height="1161" loading="lazy" fetchpriority="low" />
+                        </button>
+                        <figcaption>Desktop Sync Circle (Share QR &amp; Peers)</figcaption>
+                      </figure>
+                      <figure class="shot-card">
+                        <button type="button" class="media-trigger" data-caption="Sync from Another Device — Receive QR + Nearby LAN Discovery click-to-fill &amp; double-click-to-pair">
+                          <img src="assets/desktop-sync-lan.png" alt="SilexNib Receive QR and Nearby LAN Device Discovery with click-to-pair hint" width="1560" height="1120" loading="lazy" fetchpriority="low" />
+                        </button>
+                        <figcaption>Receive QR &amp; Nearby LAN Click-to-Pair</figcaption>
+                      </figure>
+                    </div>
                     <div class="gallery-devices">
                       <figure class="shot-card device-stage">
                         <button type="button" class="media-trigger" data-caption="iPad Pro — Live mTLS 1.3 peer mesh with Mac, Linux &amp; iPhone">
@@ -340,6 +350,66 @@
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FIRST-RUN ONBOARDING, ILLUSTRATED GUIDE & WINDOWS 11 ==================== -->
+    <section id="quickstart" class="band band-deferred">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker" data-i18n="qs.kicker">New in v1.0.3 · Zero-Friction Setup &amp; Windows</span>
+          <h2 data-i18n="qs.title">Guided First-Run, Illustrated Demo &amp; Native Windows 10/11.</h2>
+          <p data-i18n="qs.lead">Start cleanly from any local folder, explore the built-in illustrated User Guide, manage every vault &amp; sync setting in one unified sidebar, and pair macOS, Linux, Windows, iPad &amp; iPhone with one click on LAN.</p>
+        </div>
+
+        <div class="feature-gallery cli-gallery reveal">
+          <div class="gallery-row-2">
+            <figure class="shot-card">
+              <button type="button" class="media-trigger" data-caption="First-Run Welcome Onboarding — Open Vault Folder, Create New Vault, Sync from Another Device, or Try Demo Vault">
+                <img src="assets/desktop-onboarding.png" alt="SilexNib Desktop First-Run Welcome Onboarding showing four local-first vault setup options" width="1600" height="994" loading="lazy" />
+              </button>
+              <figcaption data-i18n="qs.cap1">First-Run Welcome Onboarding · Custom default folder &amp; Close Current Vault</figcaption>
+            </figure>
+            <figure class="shot-card">
+              <button type="button" class="media-trigger" data-caption="Built-In Demo Vault Illustrated User Guide (00_User_Guide.md) — Embedded workflow diagrams in pure-native Live Preview">
+                <img src="assets/desktop-user-guide.png" alt="SilexNib built-in Demo Vault displaying the illustrated 00_User_Guide.md with embedded workflow diagrams" width="1600" height="994" loading="lazy" />
+              </button>
+              <figcaption data-i18n="qs.cap2">Built-In Illustrated Demo Guide (00_User_Guide.md) with embedded diagrams</figcaption>
+            </figure>
+          </div>
+          <div class="gallery-row-2">
+            <figure class="shot-card">
+              <button type="button" class="media-trigger" data-caption="Unified Sidebar Settings — Vault switcher, Sync &amp; Devices, Close Current Vault, 5-language picker &amp; Silex 1.0.3 About">
+                <img src="assets/desktop-unified-settings.png" alt="SilexNib unified sidebar Settings panel showing vault actions, language switcher, and Silex 1.0.3 About card" width="1600" height="994" loading="lazy" />
+              </button>
+              <figcaption data-i18n="qs.cap3">Unified Sidebar Settings · All vault &amp; sync controls in one calm place</figcaption>
+            </figure>
+            <figure class="shot-card">
+              <button type="button" class="media-trigger" data-caption="Sync from Another Device — Receive QR + Nearby LAN Discovery (click to fill address, double-click to start pairing)">
+                <img src="assets/desktop-sync-lan.png" alt="SilexNib Sync from Another Device dialog showing Receive QR code and Nearby LAN devices with click-to-pair hint" width="1560" height="1120" loading="lazy" />
+              </button>
+              <figcaption data-i18n="qs.cap4">Nearby LAN Click-to-Pair &amp; Receive QR across macOS, Linux, Windows &amp; iOS</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="cards-3 reveal">
+          <div class="info-card">
+            <span class="tag" data-i18n="qs.c1Tag">Onboarding &amp; Demo Vault</span>
+            <h3 data-i18n="qs.c1Title">Zero-Guesswork First Launch</h3>
+            <p data-i18n="qs.c1Desc">Pick an existing folder, create a vault anywhere with live full-path preview, pull from another device, or open the illustrated Demo Vault — and return anytime via Close Current Vault in Settings.</p>
+          </div>
+          <div class="info-card">
+            <span class="tag" data-i18n="qs.c2Tag">Windows 10/11 · x86_64</span>
+            <h3 data-i18n="qs.c2Title">Full Native Windows &amp; ConPTY CLI</h3>
+            <p data-i18n="qs.c2Desc">Ships as a zero-UAC per-user NSIS installer (21 MB) and self-contained Portable ZIP (29 MB) with PDFium, ConPTY silex -cli, UTF-8 NTFS safety, and automatic one-click Windows Defender Firewall allow.</p>
+          </div>
+          <div class="info-card">
+            <span class="tag warm" data-i18n="qs.c3Tag">LAN Discovery · 1 Click</span>
+            <h3 data-i18n="qs.c3Title">Effortless Multi-PC Pairing</h3>
+            <p data-i18n="qs.c3Desc">Nearby Mac, Linux, and Windows machines appear automatically inside Sync &amp; Devices — click once to fill IP:Port or double-click to initiate SHA-256 verified mTLS 1.3 pairing (plus full Nix slug vaultId support).</p>
           </div>
         </div>
       </div>
@@ -498,10 +568,10 @@
               </tr>
               <tr>
                 <th scope="row">Self-Contained Package (Bundled Libs)</th>
-                <td><span><strong>31–45 MB</strong> Linux pkgs (<strong>98 MB</strong> universal AppImage)</span></td>
-                <td><span><strong>45 MB</strong> .zip / <strong>61 MB</strong> .dmg</span></td>
+                <td><span><strong>21 MB</strong> Win Setup / <strong>31–45 MB</strong> Linux (<strong>98 MB</strong> AppImage)</span></td>
+                <td><span><strong>45 MB</strong> macOS .zip / <strong>61 MB</strong> .dmg</span></td>
                 <td>341 MB unpacked (Electron)</td>
-                <td><span class="delta-pill">3.1× smaller</span></td>
+                <td><span class="delta-pill">3.1×–16× smaller</span></td>
               </tr>
               <tr>
                 <th scope="row">iPad &amp; iPhone App Store Download</th>
@@ -537,7 +607,7 @@
       </div>
     </section>
 
-    <!-- ==================== 4-PLATFORM ARCHITECTURE & SYNC ==================== -->
+    <!-- ==================== 5-PLATFORM ARCHITECTURE & SYNC ==================== -->
     <section id="platforms" class="band band-deferred">
       <div class="wrap">
         <div class="section-head reveal">
@@ -547,17 +617,17 @@
         </div>
 
         <figure class="diagram-frame reveal">
-          <button type="button" class="media-trigger" data-caption="4-Platform Pure-Native Architecture &amp; Zero-Server mTLS 1.3 Peer-to-Peer Sync Mesh">
-            <img src="assets/architecture-sync-mesh.svg" alt="Architecture diagram showing macOS, Linux, iPadOS, and iOS sharing pure C++20 libsilex_core and syncing directly over mTLS 1.3" width="1120" height="580" loading="lazy" />
+          <button type="button" class="media-trigger" data-caption="5-Platform Pure-Native Architecture (macOS, Linux, Windows, iPadOS &amp; iOS) &amp; Zero-Server mTLS 1.3 Peer-to-Peer Sync Mesh">
+            <img src="assets/architecture-sync-mesh.svg" alt="Architecture diagram showing macOS, Linux, Windows, iPadOS, and iOS sharing pure C++20 libsilex_core and syncing directly over mTLS 1.3" width="1120" height="620" loading="lazy" />
             <span class="zoom-hint" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
               <span data-i18n="media.zoom">Zoom</span>
             </span>
           </button>
-          <figcaption>Tap or click diagram to inspect full resolution · Direct LAN / Tailscale mTLS 1.3 mesh with QR SHA-256 certificate pinning &amp; CRDT handwriting convergence.</figcaption>
+          <figcaption>Tap or click diagram to inspect full resolution · Direct LAN Discovery &amp; Tailscale mTLS 1.3 mesh across all 5 native platforms with QR SHA-256 certificate pinning &amp; CRDT handwriting convergence.</figcaption>
         </figure>
 
-        <div class="cards-4 reveal">
+        <div class="cards-5 reveal">
           <div class="info-card">
             <span class="tag">macOS · 5.8 MB core</span>
             <h3>Apple Silicon Native</h3>
@@ -567,6 +637,11 @@
             <span class="tag">Linux · 7.5 MB core</span>
             <h3>Wayland &amp; X11 Parity</h3>
             <p>C++20 + Qt 6 + Apache-2.0 PDFium. App core is <code>7.5 MB</code>; native distro packages (<code>31–45 MB</code>) + self-contained universal AppImage (<code>98 MB</code> w/ private glibc via <code>sharun</code>) run everywhere.</p>
+          </div>
+          <div class="info-card">
+            <span class="tag">Windows · 21 MB Setup</span>
+            <h3>Windows 10/11 Native</h3>
+            <p>C++20 + Qt 6 + PDFium + ConPTY CLI (<code>silex.com</code>). Zero-UAC NSIS installer (<code>21 MB</code>) &amp; Portable ZIP (<code>28 MB</code>), 1-click Defender Firewall allow &amp; <code>silex://</code> deep-links.</p>
           </div>
           <div class="info-card">
             <span class="tag warm">iPadOS · 3.8 MB</span>
@@ -625,7 +700,7 @@
         <div class="section-head reveal">
           <span class="kicker" data-i18n="dl.kicker">100% Free Forever · Zero Accounts</span>
           <h2 data-i18n="dl.title">Download SilexNib</h2>
-          <p data-i18n="dl.lead">Pick your platform below. Desktop releases ship signed binaries for Apple Silicon macOS, 6 native Linux package formats, and a zero-compile Nix Flake.</p>
+          <p data-i18n="dl.lead">Pick your platform below. Desktop releases ship signed Apple Silicon macOS packages, 6 Linux formats, native Windows 10/11 installers, and a zero-compile Nix Flake.</p>
         </div>
 
         <div class="tabs-shell" data-tabs="downloads">
@@ -633,6 +708,7 @@
             <div class="tablist" role="tablist" focusgroup="tablist nomemory" aria-label="Download platforms">
               <button type="button" role="tab" id="tab-dl-mac" data-panel="dl-mac" aria-selected="true" focusgroupstart data-i18n="dl.tabMac">macOS</button>
               <button type="button" role="tab" id="tab-dl-linux" data-panel="dl-linux" aria-selected="false" tabindex="-1" data-i18n="dl.tabLinux">Linux</button>
+              <button type="button" role="tab" id="tab-dl-win" data-panel="dl-win" aria-selected="false" tabindex="-1" data-i18n="dl.tabWin">Windows</button>
               <button type="button" role="tab" id="tab-dl-nix" data-panel="dl-nix" aria-selected="false" tabindex="-1" data-i18n="dl.tabNix">Nix / NixOS</button>
               <button type="button" role="tab" id="tab-dl-ios" data-panel="dl-ios" aria-selected="false" tabindex="-1" data-i18n="dl.tabIos">iPad &amp; iPhone</button>
             </div>
@@ -697,6 +773,32 @@
                     <h4>Universal AppImage (98 MB) &amp; Flatpak (31 MB) <span class="dl-meta">Portable</span></h4>
                     <p>Self-contained AppImage (<code>98 MB</code> w/ private glibc via <code>sharun</code> — runs on Ubuntu 18.04 / 22.04+ &amp; any x86_64 distro), Flatpak (<code>31 MB</code>), or <code>.tar.gz</code> (<code>43 MB</code>).</p>
                     <a class="btn primary" href="https://github.com/keithxc/silexnib/releases/latest" data-i18n="dl.releasesBtn">Browse All GitHub Releases</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Windows -->
+            <div role="tabpanel" id="dl-win" aria-labelledby="tab-dl-win" hidden="until-found">
+              <div class="panel-inner">
+                <div class="dl-grid">
+                  <div class="dl-card">
+                    <h4>Windows 10/11 Installer <span class="dl-meta">.exe · 21 MB</span></h4>
+                    <p>Per-user NSIS Setup (zero UAC required) with Start Menu entry, User <code>PATH</code>, <code>silex://</code> QR protocol handler, one-click Defender Firewall allow, and full Qt 6 + PDFium runtime.</p>
+                    <a class="btn primary" href="https://github.com/keithxc/silexnib/releases/latest">Download Windows Setup .exe</a>
+                  </div>
+                  <div class="dl-card">
+                    <h4>Windows Portable Archive <span class="dl-meta">.zip · 28 MB</span></h4>
+                    <p>Extract and run anywhere: <code>silex.exe</code> GUI, <code>silex.com</code> / <code>silex-cli.exe</code> ConPTY terminal viewer, and <code>silex-syncd.exe</code> with zero system dependencies.</p>
+                    <a class="btn" href="https://github.com/keithxc/silexnib/releases/latest">Download Portable .zip</a>
+                  </div>
+                  <div class="dl-card">
+                    <h4>Windows Terminal CLI <span class="dl-meta">ConPTY</span></h4>
+                    <p>Run strictly read-only terminal browsing in Windows Terminal, PowerShell, cmd.exe, or OpenSSH with OSC 52 + Win32 drag-to-copy and full UTF-8/CJK support.</p>
+                    <div class="cmd-box">
+                      <code>silex -cli --demo</code>
+                      <button type="button" class="copy-btn" data-copy="silex -cli --demo" data-i18n="dl.copy">Copy</button>
+                    </div>
                   </div>
                 </div>
               </div>

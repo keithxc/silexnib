@@ -61,6 +61,10 @@
   <img src="../docs/assets/preview-notebook-ipad.png" width="38%" alt="Handwriting Notebook" />&nbsp;
   <img src="../docs/assets/iphone-daily-note.png" width="20%" alt="iPhone Daily Note" />
 </p>
+<p align="center">
+  <img src="../docs/assets/desktop-onboarding.png" width="48%" alt="First-Run Onboarding" />&nbsp;
+  <img src="../docs/assets/desktop-sync-lan.png" width="48%" alt="LAN Click-to-Pair" />
+</p>
 
 ## Highlights
 
@@ -82,7 +86,7 @@ Andere Apps und Konverter sind herzlich eingeladen, `ILP1` und `*.snb/` zu unter
 
 - **Headless-SSH-Terminal-Viewer (`silex -cli`)**: Ohne GUI, strikt schreibgeschützt, mit Mausklick & Drag-to-Copy (OSC 52), Retro-Steuerkreuz, Bücher-Ordnern & EPUB-TOC, Zweischicht-Grafik und 5-Sprachen-Handbuch ([`spec/CLI.md`](../spec/CLI.md))
 - **iPad / iPhone (`3,8 MB` im App Store)**: [Apple App Store](https://apps.apple.com/developer/id6810277149) (**SilexNib**, nutzt direkt UIKit / Metal / PDFKit ohne gebündelte Runtime)
-- **macOS / Linux (x86_64)**: Eigenständige Offline-Pakete über [GitHub Releases](https://github.com/keithxc/silexnib/releases/latest) (App-Kern `5,8 MB` macOS / `7,5 MB` Linux): macOS `.dmg` (`61 MB`) / `.zip` (`45 MB`), universelles eigenständiges `.AppImage` (`98 MB` inkl. privater glibc via `sharun` — läuft ab Ubuntu 18.04 / 22.04+) sowie für `glibc >= 2.39` `.flatpak` (`31 MB`) / `.tar.gz` & `.pkg.tar.zst` (`43 MB`) / `.deb` & `.rpm` (`45 MB`)
+- **macOS / Linux / Windows (x86_64)**: Eigenständige Offline-Pakete über [GitHub Releases](https://github.com/keithxc/silexnib/releases/latest): macOS `.dmg` (`61 MB`) / `.zip` (`45 MB`), Windows 10/11 Benutzer-Setup `.exe` (`21 MB`, ohne Admin-Zwang) / Portable `.zip` (`28 MB`, inkl. ConPTY-CLI & Ein-Klick-Firewall-Freigabe), universelles eigenständiges `.AppImage` (`98 MB` inkl. privater glibc via `sharun` — läuft ab Ubuntu 18.04 / 22.04+) sowie für `glibc >= 2.39` `.flatpak` (`31 MB`) / `.tar.gz` & `.pkg.tar.zst` (`43 MB`) / `.deb` & `.rpm` (`45 MB`)
 - **NixOS / nix-darwin / Home Manager**: `nix run github:keithxc/silexnib` (inkl. `nixosModules.silex`, `darwinModules.silex`, `homeManagerModules.silex`)
 - **Lizenz**: Kostenlose proprietäre Binärpakete ([LICENSE](../LICENSE)), Drittanbieter-Hinweise in [THIRD_PARTY_LICENSES.md](../THIRD_PARTY_LICENSES.md)
 - Feedback & Fehlerberichte: [GitHub Issues](https://github.com/keithxc/silexnib/issues)

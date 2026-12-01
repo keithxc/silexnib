@@ -61,6 +61,10 @@
   <img src="../docs/assets/preview-notebook-ipad.png" width="38%" alt="Handwriting Notebook" />&nbsp;
   <img src="../docs/assets/iphone-daily-note.png" width="20%" alt="iPhone Daily Note" />
 </p>
+<p align="center">
+  <img src="../docs/assets/desktop-onboarding.png" width="48%" alt="First-Run Onboarding" />&nbsp;
+  <img src="../docs/assets/desktop-sync-lan.png" width="48%" alt="LAN Click-to-Pair" />
+</p>
 
 ## 主な機能
 
@@ -82,7 +86,7 @@
 
 - **ヘッドレス SSH 端末ビューア（`silex -cli`）**：GUI 不要・読み取り専用、マウス＆ドラッグ自動コピー（OSC 52）・十字キー操作・本棚フォルダ＆EPUB 目次・2 層グラフィック・5 言語マニュアル搭載（[`spec/CLI.md`](../spec/CLI.md)）
 - **iPad / iPhone（App Store 実測わずか `3.8 MB`）**：[Apple App Store](https://apps.apple.com/developer/id6810277149)（**SilexNib**・OS 標準 UIKit / Metal / PDFKit のみ使用）
-- **macOS / Linux（x86_64）**：[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest) から自己完結パッケージを配布（アプリ本体は macOS `5.8 MB` / Linux `7.5 MB`）：macOS `.dmg`（`61 MB`）/ `.zip`（`45 MB`）、Linux 汎用自己完結 `.AppImage`（`98 MB`・`sharun` 私有 glibc 同梱で Ubuntu 18.04 / 22.04+ 対応）、および `glibc >= 2.39` 向け `.flatpak`（`31 MB`）/ `.tar.gz`・`.pkg.tar.zst`（`43 MB`）/ `.deb`・`.rpm`（`45 MB`）
+- **macOS / Linux / Windows（x86_64）**：[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest) から自己完結パッケージを配布：macOS `.dmg`（`61 MB`）/ `.zip`（`45 MB`）、Windows 10/11 ユーザーインストーラ `.exe`（`21 MB`・UAC 不要）/ ポータブル `.zip`（`28 MB`・ConPTY CLI & ファイアウォール 1 クリック許可対応）、Linux 汎用自己完結 `.AppImage`（`98 MB`・`sharun` 私有 glibc 同梱で Ubuntu 18.04 / 22.04+ 対応）、および `glibc >= 2.39` 向け `.flatpak`（`31 MB`）/ `.tar.gz`・`.pkg.tar.zst`（`43 MB`）/ `.deb`・`.rpm`（`45 MB`）
 - **NixOS / nix-darwin / Home Manager**：`nix run github:keithxc/silexnib`（`nixosModules.silex` / `darwinModules.silex` / `homeManagerModules.silex` 対応）
 - **ライセンス**：無料プロプライエタリ（[LICENSE](../LICENSE)）・サードパーティ表記（[THIRD_PARTY_LICENSES.md](../THIRD_PARTY_LICENSES.md)）
 - お問い合わせ・バグ報告：[GitHub Issues](https://github.com/keithxc/silexnib/issues)

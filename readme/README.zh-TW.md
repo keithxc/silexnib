@@ -78,6 +78,16 @@
 ## 每日日記、書籍閱讀與實體分頁手寫
 
 <p align="center">
+  <img src="../docs/assets/desktop-onboarding.png" width="48%" alt="初次啟動引導畫面" />
+  &nbsp;
+  <img src="../docs/assets/desktop-user-guide.png" width="48%" alt="內建圖文操作手冊" />
+</p>
+<p align="center">
+  <img src="../docs/assets/desktop-unified-settings.png" width="48%" alt="統一左側設定面板" />
+  &nbsp;
+  <img src="../docs/assets/desktop-sync-lan.png" width="48%" alt="區網裝置點擊配對與接收 QR" />
+</p>
+<p align="center">
   <img src="../docs/assets/desktop-daily-note.png" width="48%" alt="桌面端每日日記即時預覽" />
   &nbsp;
   <img src="../docs/assets/desktop-daily-sketch.png" width="48%" alt="日記下方無邊框伴生手繪" />
@@ -136,6 +146,7 @@ SilexNib 應用程式免費提供使用（程式碼不開源），但**底層手
 - **無頭 SSH 終端機唯讀瀏覽（`silex -cli`）**：零 X11/Wayland/AppKit 相依，支援類 GUI 滑鼠點擊與左鍵拖曳自動複製（OSC 52 + 本機剪貼簿）、復古方向鍵（`↑↓←→` + `Enter` + `Esc`）、書架資料夾篩選與 EPUB 目錄跳轉、SSH 雙層自適應圖形（Kitty 真像素 + 純 UTF-8 六分塊/點字）及 5 語言內建手冊，詳見 **[`spec/CLI.md`](../spec/CLI.md)**。
 - **iPad / iPhone（App Store 雙平台實測僅 `3.8 MB`）**：透過 **[Apple App Store](https://apps.apple.com/developer/id6810277149)** 安裝 **SilexNib**
 - **macOS（Apple Silicon）**：前往 **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)** 下載已簽章公證的離線獨立包 `.dmg`（`61 MB`）或 `.zip`（`45 MB`）（內含應用主體 `5.8 MB` + 內建 Qt 6 / ICU 函式庫）
+- **Windows 10/11（x86_64）**：前往 **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)** 下載免權限安裝包 `Silex-<ver>-windows-x86_64-setup.exe`（`21 MB`，自動加入 `PATH` 與 `silex://` 協定）或免安裝可攜壓縮包 `Silex-<ver>-windows-x86_64-portable.zip`（`28 MB`），內建 ConPTY `silex -cli` 與 Windows 防火牆一鍵放行
 - **Linux（x86_64）**：前往 **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)** 下載各發行版獨立包（應用主體 `7.5 MB`，發行版套件 `31–45 MB` 適用 `glibc >= 2.39`，通用 AppImage `98 MB` 透過 `sharun` 內建私有 glibc，已實測相容 Ubuntu 18.04 / 22.04+）：
   - **通用單檔 AppImage（全 x86_64 發行版）**：`Silex-<ver>-x86_64.AppImage`（`98 MB`，自包含私有 glibc）
   - **Debian / Ubuntu / Mint / Pop!_OS**：`silex_<ver>_amd64.deb`（`45 MB`）
