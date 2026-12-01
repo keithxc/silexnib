@@ -80,9 +80,9 @@
     <rect x="0" y="0" width="6" height="114" rx="3" fill="#2F6F4E"/>
     <text x="18" y="26" class="card-title">Linux (Wayland / X11)</text>
     <text x="18" y="44" class="card-tag" style="fill:#2F6F4E">Qt 6 Widgets · PDFium · Fcitx5</text>
-    <text x="18" y="66" class="card-body">• DEB, RPM, Arch, Flatpak, Nix, AppImage</text>
-    <text x="18" y="83" class="card-body">• 67 MB systemd sync + headless SSH CLI</text>
-    <text x="18" y="100" class="card-body">• Self-contained private-glibc AppImage</text>
+    <text x="18" y="66" class="card-body">• DEB, RPM, Arch, Flatpak &amp; Nix</text>
+    <text x="18" y="83" class="card-body">• 67 MB sync daemon + SSH CLI</text>
+    <text x="18" y="100" class="card-body">• Private-glibc universal AppImage</text>
   </g>
 
   <g transform="translate(846, 294)">
