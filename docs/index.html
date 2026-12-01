@@ -24,6 +24,7 @@
 
       <nav class="nav-links" aria-label="Primary">
         <a href="#features" data-i18n="nav.features">Features</a>
+        <a href="#cli" data-i18n="nav.cli">Terminal CLI</a>
         <a href="#performance" data-i18n="nav.performance">Performance</a>
         <a href="#platforms" data-i18n="nav.sync">Sync</a>
         <a href="#open-format" data-i18n="nav.format">Open Format</a>
@@ -102,6 +103,8 @@
           <span>iPadOS (Apple Pencil + Metal)</span>
           <span class="sep" aria-hidden="true">·</span>
           <span>iOS (iPhone)</span>
+          <span class="sep" aria-hidden="true">·</span>
+          <span>Terminal CLI (SSH)</span>
         </div>
 
         <div class="hero-stage">
@@ -338,6 +341,82 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HEADLESS SSH TERMINAL VIEWER (silex -cli) ==================== -->
+    <section id="cli" class="band band-deferred">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker" data-i18n="cli.kicker">Headless SSH Mode · Zero GUI Dependency</span>
+          <h2 data-i18n="cli.title">Browse Your Entire Vault Right Inside the Terminal.</h2>
+          <p data-i18n="cli.lead">Run silex -cli locally or over SSH with zero X11, Wayland, or AppKit dependency. Strictly read-only, with SSH-transparent capability probing, two-layer adaptive graphics, and a built-in chapter-collapsible Manual.</p>
+        </div>
+
+        <div class="feature-gallery cli-gallery reveal">
+          <div class="gallery-row-2">
+            <figure class="shot-card">
+              <button type="button" class="media-trigger" data-caption="silex -cli --graphics sextant — Layer 1 pure-UTF-8 2×3 globally optimal two-color Sextant + Half-Block mosaic">
+                <img src="assets/cli-sextant-mosaic.png" alt="Silex CLI rendering a full-color image in Layer 1 pure-UTF-8 2x3 Sextant mosaic mode" width="1600" height="959" loading="lazy" />
+              </button>
+              <figcaption data-i18n="cli.cap1">Layer 1 · Pure-UTF-8 Sextant 2×3 two-color mosaic (--graphics sextant)</figcaption>
+            </figure>
+            <figure class="shot-card">
+              <button type="button" class="media-trigger" data-caption="silex -cli over SSH (Ghostty auto-probed) — Layer 2 Kitty Graphics Protocol native pixels with 8-slot PNG LRU cache">
+                <img src="assets/cli-kitty-native.png" alt="Silex CLI auto-probing Ghostty over SSH and displaying Layer 2 Kitty Graphics native pixels" width="1600" height="959" loading="lazy" />
+              </button>
+              <figcaption data-i18n="cli.cap2">Layer 2 · Kitty Graphics native pixels (auto-probed over SSH)</figcaption>
+            </figure>
+          </div>
+          <div class="gallery-row-2">
+            <figure class="shot-card">
+              <button type="button" class="media-trigger" data-caption="silex -cli --graphics braille — Handwritten .snb notebook rendered in 2×4 Shaded Braille with Auto-Crop">
+                <img src="assets/cli-braille-sketch.png" alt="Silex CLI rendering a handwritten .snb notebook sketch in 2x4 Shaded Braille mode with Auto-Crop" width="1600" height="959" loading="lazy" />
+              </button>
+              <figcaption data-i18n="cli.cap3">Handwritten .snb notebook · 2×4 Shaded Braille + Auto-Crop</figcaption>
+            </figure>
+            <figure class="shot-card">
+              <button type="button" class="media-trigger" data-caption="silex -cli --manual — Built-in 5-language read-only Operation Manual with auto-folded chapters and live SSH capability readout">
+                <img src="assets/cli-manual-folding.png" alt="Silex CLI built-in read-only Markdown Manual showing auto-folded chapters and live Ghostty SSH probe status" width="1600" height="959" loading="lazy" />
+              </button>
+              <figcaption data-i18n="cli.cap4">Built-in 5-language Manual (--manual / F1 / M) with heading folding</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="cards-3 reveal">
+          <div class="info-card">
+            <span class="tag" data-i18n="cli.c1Tag">SSH Auto-Probe · 1 RTT</span>
+            <h3 data-i18n="cli.c1Title">Adapts to Any Terminal</h3>
+            <p data-i18n="cli.c1Desc">In-band XTVERSION, Kitty APC, CSI 16 t &amp; DA1 queries run transparently across SSH in 1–15 ms — auto-selecting Kitty Native, 2×3 Sextant, universal 2×2 Quadrant, or 2×4 Braille (and staying pure UTF-8 inside tmux).</p>
+            <div class="cmd-box">
+              <code>silex -cli ~/my-vault</code>
+              <button type="button" class="copy-btn" data-copy="silex -cli ~/my-vault" data-i18n="dl.copy">Copy</button>
+            </div>
+          </div>
+          <div class="info-card">
+            <span class="tag" data-i18n="cli.c2Tag">7 Graphics Modes · Live 'm'</span>
+            <h3 data-i18n="cli.c2Title">Force Any Pixel Tier</h3>
+            <p data-i18n="cli.c2Desc">Override anytime via --graphics (auto, kitty, sextant, quad, half, braille, mono) or press m live. DEC 2026 synced frames, 8-slot Kitty PNG caching, and zero-overlap modal clearing keep scrolling smooth.</p>
+            <div class="cmd-box">
+              <code>silex -cli --graphics sextant</code>
+              <button type="button" class="copy-btn" data-copy="silex -cli --graphics sextant" data-i18n="dl.copy">Copy</button>
+            </div>
+          </div>
+          <div class="info-card">
+            <span class="tag warm" data-i18n="cli.c3Tag">Strictly Read-Only · 0 Writes</span>
+            <h3 data-i18n="cli.c3Title">Built-In Manual &amp; Folding</h3>
+            <p data-i18n="cli.c3Desc">Never writes vault files, QSettings, or sync state and never binds port 48995. Includes a 5-language built-in Manual with auto-folded chapters and Neovim-style heading folding (z / Z / J / K / click) on every note.</p>
+            <div class="cmd-box">
+              <code>silex -cli --manual</code>
+              <button type="button" class="copy-btn" data-copy="silex -cli --manual" data-i18n="dl.copy">Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="spec-links reveal">
+          <a class="btn" href="https://github.com/keithxc/silexnib/blob/main/spec/CLI.md" data-i18n="cli.readDoc">Read Full CLI.md Guide</a>
         </div>
       </div>
     </section>
@@ -720,6 +799,7 @@
 
         <ul class="nav-drawer-links">
           <li><a href="#features" data-i18n="nav.features">Features</a></li>
+          <li><a href="#cli" data-i18n="nav.cli">Terminal CLI</a></li>
           <li><a href="#performance" data-i18n="nav.performance">Performance</a></li>
           <li><a href="#platforms" data-i18n="nav.sync">Sync</a></li>
           <li><a href="#open-format" data-i18n="nav.format">Open Format</a></li>

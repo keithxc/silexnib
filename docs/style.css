@@ -1140,6 +1140,14 @@ section.band {
   gap: 14px;
 }
 
+.cli-gallery {
+  margin-bottom: 24px;
+}
+
+.info-card .cmd-box {
+  margin-top: 14px;
+}
+
 .gallery-main {
   display: grid;
   grid-template-columns: 1fr;
