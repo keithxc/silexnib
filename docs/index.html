@@ -351,7 +351,7 @@
         <div class="section-head reveal">
           <span class="kicker" data-i18n="cli.kicker">Headless SSH Mode · Zero GUI Dependency</span>
           <h2 data-i18n="cli.title">Browse Your Entire Vault Right Inside the Terminal.</h2>
-          <p data-i18n="cli.lead">Run silex -cli locally or over SSH with zero X11, Wayland, or AppKit dependency. Strictly read-only, with SSH-transparent capability probing, two-layer adaptive graphics, and a built-in chapter-collapsible Manual.</p>
+          <p data-i18n="cli.lead">Run silex -cli locally or over SSH with zero X11, Wayland, or AppKit dependency. Operate it like a GUI with mouse clicks and drag-to-copy (OSC 52) or a retro D-Pad (↑↓←→ + Enter + Esc), with SSH-probed two-layer graphics, Books folders &amp; EPUB TOC, and a 5-language Manual.</p>
         </div>
 
         <div class="feature-gallery cli-gallery reveal">
@@ -387,18 +387,18 @@
 
         <div class="cards-3 reveal">
           <div class="info-card">
-            <span class="tag" data-i18n="cli.c1Tag">SSH Auto-Probe · 1 RTT</span>
-            <h3 data-i18n="cli.c1Title">Adapts to Any Terminal</h3>
-            <p data-i18n="cli.c1Desc">In-band XTVERSION, Kitty APC, CSI 16 t &amp; DA1 queries run transparently across SSH in 1–15 ms — auto-selecting Kitty Native, 2×3 Sextant, universal 2×2 Quadrant, or 2×4 Braille (and staying pure UTF-8 inside tmux).</p>
+            <span class="tag" data-i18n="cli.c1Tag">GUI Mouse + Retro D-Pad</span>
+            <h3 data-i18n="cli.c1Title">Drag-to-Copy &amp; Books TOC</h3>
+            <p data-i18n="cli.c1Desc">Click buttons, tabs (×), Books folders &amp; EPUB TOC directly or steer with ↑↓←→ + Enter + Esc. Drag-select any text to auto-copy via OSC 52 (even over SSH/tmux) + local clipboard, and quit cleanly via [×] or q.</p>
             <div class="cmd-box">
               <code>silex -cli ~/my-vault</code>
               <button type="button" class="copy-btn" data-copy="silex -cli ~/my-vault" data-i18n="dl.copy">Copy</button>
             </div>
           </div>
           <div class="info-card">
-            <span class="tag" data-i18n="cli.c2Tag">7 Graphics Modes · Live 'm'</span>
-            <h3 data-i18n="cli.c2Title">Force Any Pixel Tier</h3>
-            <p data-i18n="cli.c2Desc">Override anytime via --graphics (auto, kitty, sextant, quad, half, braille, mono) or press m live. DEC 2026 synced frames, 8-slot Kitty PNG caching, and zero-overlap modal clearing keep scrolling smooth.</p>
+            <span class="tag" data-i18n="cli.c2Tag">SSH Auto-Probe · 7 Modes</span>
+            <h3 data-i18n="cli.c2Title">Two-Layer Adaptive Graphics</h3>
+            <p data-i18n="cli.c2Desc">1-RTT SSH probes auto-select Kitty native pixels, 2×3 Sextant, 2×2 Quadrant, or 2×4 Braille (pure UTF-8 in tmux). Override anytime via --graphics or press m live, backed by DEC 2026 synced frames &amp; 8-slot PNG caching.</p>
             <div class="cmd-box">
               <code>silex -cli --graphics sextant</code>
               <button type="button" class="copy-btn" data-copy="silex -cli --graphics sextant" data-i18n="dl.copy">Copy</button>
@@ -407,7 +407,7 @@
           <div class="info-card">
             <span class="tag warm" data-i18n="cli.c3Tag">Strictly Read-Only · 0 Writes</span>
             <h3 data-i18n="cli.c3Title">Built-In Manual &amp; Folding</h3>
-            <p data-i18n="cli.c3Desc">Never writes vault files, QSettings, or sync state and never binds port 48995. Includes a 5-language built-in Manual with auto-folded chapters and Neovim-style heading folding (z / Z / J / K / click) on every note.</p>
+            <p data-i18n="cli.c3Desc">Never writes vault files, QSettings, or sync state and never binds port 48995. Includes a 5-language built-in Manual with auto-folded chapters and heading folding (z / Z / J / K / click) on every note.</p>
             <div class="cmd-box">
               <code>silex -cli --manual</code>
               <button type="button" class="copy-btn" data-copy="silex -cli --manual" data-i18n="dl.copy">Copy</button>
@@ -498,8 +498,8 @@
               </tr>
               <tr>
                 <th scope="row">Self-Contained Package (Bundled Libs)</th>
-                <td><span><strong>31–44 MB</strong> Linux (110M unpacked)</span></td>
-                <td><span><strong>45 MB</strong> .zip / <strong>58 MB</strong> .dmg</span></td>
+                <td><span><strong>31–45 MB</strong> Linux pkgs (<strong>98 MB</strong> universal AppImage)</span></td>
+                <td><span><strong>45 MB</strong> .zip / <strong>61 MB</strong> .dmg</span></td>
                 <td>341 MB unpacked (Electron)</td>
                 <td><span class="delta-pill">3.1× smaller</span></td>
               </tr>
@@ -561,12 +561,12 @@
           <div class="info-card">
             <span class="tag">macOS · 5.8 MB core</span>
             <h3>Apple Silicon Native</h3>
-            <p>C++20 + Qt 6 + AppKit + PDFKit. App core is <code>5.8 MB</code>; standalone installers (<code>45 MB .zip</code> / <code>58 MB .dmg</code>) bundle Qt 6 &amp; ICU for zero-dependency macOS compatibility.</p>
+            <p>C++20 + Qt 6 + AppKit + PDFKit. App core is <code>5.8 MB</code>; signed &amp; notarized installers (<code>45 MB .zip</code> / <code>61 MB .dmg</code>) bundle Qt 6 &amp; ICU for zero-dependency macOS compatibility.</p>
           </div>
           <div class="info-card">
             <span class="tag">Linux · 7.5 MB core</span>
             <h3>Wayland &amp; X11 Parity</h3>
-            <p>C++20 + Qt 6 + Apache-2.0 PDFium. App core is <code>7.5 MB</code>; cross-distro installers (<code>31–44 MB</code>) bundle Qt 6, PDFium &amp; ICU so every distro runs out of the box.</p>
+            <p>C++20 + Qt 6 + Apache-2.0 PDFium. App core is <code>7.5 MB</code>; native distro packages (<code>31–45 MB</code>) + self-contained universal AppImage (<code>98 MB</code> w/ private glibc via <code>sharun</code>) run everywhere.</p>
           </div>
           <div class="info-card">
             <span class="tag warm">iPadOS · 3.8 MB</span>
@@ -644,7 +644,7 @@
               <div class="panel-inner">
                 <div class="dl-grid">
                   <div class="dl-card">
-                    <h4>Apple Silicon Installer <span class="dl-meta">.dmg · 58 MB</span></h4>
+                    <h4>Apple Silicon Installer <span class="dl-meta">.dmg · 61 MB</span></h4>
                     <p>Notarized self-contained <code>Silex.app</code> (app core <code>5.8 MB</code> + bundled Qt 6 &amp; ICU for zero-dependency macOS arm64 compatibility).</p>
                     <a class="btn primary" href="https://github.com/keithxc/silexnib/releases/latest">Download macOS .dmg</a>
                   </div>
@@ -670,15 +670,15 @@
               <div class="panel-inner">
                 <div class="dl-grid">
                   <div class="dl-card">
-                    <h4>Debian / Ubuntu / Pop!_OS <span class="dl-meta">.deb · 44 MB</span></h4>
-                    <p>Self-contained x86_64 package (<code>glibc &gt;= 2.39</code>): app core <code>7.5 MB</code> + bundled Qt 6, PDFium &amp; ICU so every distro runs cleanly.</p>
+                    <h4>Debian / Ubuntu / Pop!_OS <span class="dl-meta">.deb · 45 MB</span></h4>
+                    <p>Self-contained x86_64 package (<code>glibc &gt;= 2.39</code>): app core <code>7.5 MB</code> + bundled Qt 6, PDFium &amp; ICU so every modern distro runs cleanly.</p>
                     <div class="cmd-box">
                       <code>sudo apt install ./silex_*_amd64.deb</code>
                       <button type="button" class="copy-btn" data-copy="sudo apt install ./silex_*_amd64.deb" data-i18n="dl.copy">Copy</button>
                     </div>
                   </div>
                   <div class="dl-card">
-                    <h4>Fedora / openSUSE / Bazzite <span class="dl-meta">.rpm · 44 MB</span></h4>
+                    <h4>Fedora / openSUSE / Bazzite <span class="dl-meta">.rpm · 45 MB</span></h4>
                     <p>Self-contained Wayland Qt 6 + PDFium RPM package (app core <code>7.5 MB</code> + bundled cross-distro runtime libs).</p>
                     <div class="cmd-box">
                       <code>sudo dnf install ./silex-*.x86_64.rpm</code>
@@ -694,8 +694,8 @@
                     </div>
                   </div>
                   <div class="dl-card">
-                    <h4>AppImage (40 MB) &amp; Flatpak (31 MB) <span class="dl-meta">Portable</span></h4>
-                    <p>Single-file AppImage (<code>40 MB</code>), Flatpak bundle (<code>31 MB</code>), or portable <code>.tar.gz</code> (<code>43 MB</code>) from GitHub Releases.</p>
+                    <h4>Universal AppImage (98 MB) &amp; Flatpak (31 MB) <span class="dl-meta">Portable</span></h4>
+                    <p>Self-contained AppImage (<code>98 MB</code> w/ private glibc via <code>sharun</code> — runs on Ubuntu 18.04 / 22.04+ &amp; any x86_64 distro), Flatpak (<code>31 MB</code>), or <code>.tar.gz</code> (<code>43 MB</code>).</p>
                     <a class="btn primary" href="https://github.com/keithxc/silexnib/releases/latest" data-i18n="dl.releasesBtn">Browse All GitHub Releases</a>
                   </div>
                 </div>
@@ -749,7 +749,7 @@
             <span>UI Languages: English · 繁體中文（台灣） · 日本語 · 한국어 · Deutsch</span>
             <span>
               <a href="https://github.com/keithxc/silexnib/blob/main/LICENSE">License</a> ·
-              <a href="https://github.com/keithxc/silexnib/blob/main/THIRD_PARTY_LICENSES.md">Third-Party Notices (Qt 6 LGPL-3.0 / PDFium)</a>
+              <a href="https://github.com/keithxc/silexnib/blob/main/THIRD_PARTY_LICENSES.md">Third-Party Notices (Qt 6 LGPL-3.0 / PDFium / sharun)</a>
             </span>
           </div>
         </div>

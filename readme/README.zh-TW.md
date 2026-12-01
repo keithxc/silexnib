@@ -54,7 +54,7 @@
 - **記憶體與安裝體積構成**：桌面 GUI 僅 **1 個程序、RSS 202.9 MB、PSS 164.5 MB**（背景同步模式 PSS 僅 **91.2 MB** / Private Dirty **66.7 MB**），對比 Obsidian 1.13.7（Electron 43）的 **7 個程序、RSS 1,039.4 MB、PSS 625.2 MB**，記憶體低 **3.8–6.9 倍**。體積方面完全透明：
   - **iPad & iPhone App Store 通用安裝包**：實測僅 **`3.8 MB`**（直接呼叫系統 UIKit / Metal / TextKit 2 / PDFKit，零額外運行時）
   - **桌面應用主體**：macOS 僅 **`5.8 MB`**（`silex` `4.3 MB` + `silex-syncd` `1.5 MB`），Linux 僅 **`7.5 MB`**（`5.6 MB` + `1.8 MB`）
-  - **桌面跨版本離線獨立安裝包**（為相容各 Linux 發行版與免依賴雙擊執行，內建 Qt 6 + PDFium + ICU 函式庫）：Linux **`31–44 MB`**（解壓 `110 MB`）、macOS **`.zip` `45 MB` / `.dmg` `58 MB`**（對比 Electron 解壓 `341 MB` 仍精簡 **3.1 倍**）
+  - **桌面跨版本離線獨立安裝包**（為相容各 Linux 發行版與免依賴雙擊執行，內建 Qt 6 + PDFium + ICU 函式庫）：Linux 發行版套件 **`31–45 MB`**（通用自包含 AppImage 另含私有 glibc 與 Mesa 為 **`98 MB`**，可於 Ubuntu 18.04 / 22.04+ 直接執行）、macOS **`.zip` `45 MB` / `.dmg` `61 MB`**（對比 Electron 解壓 `341 MB` 仍精簡 **3.1 倍**）
 - **操作延遲**：快速切換 `0.84 ms`、全庫全文搜尋 `2.76 ms`、開啟 EPUB 3 電子書 `0.31 ms`、載入 592 本書架 `41.7 ms`、6 裝置端對端即時同步 `< 400 ms`。
 
 ---
@@ -133,13 +133,14 @@ SilexNib 應用程式免費提供使用（程式碼不開源），但**底層手
 
 ## 下載、Nix 二進位安裝與回饋
 
+- **無頭 SSH 終端機唯讀瀏覽（`silex -cli`）**：零 X11/Wayland/AppKit 相依，支援類 GUI 滑鼠點擊與左鍵拖曳自動複製（OSC 52 + 本機剪貼簿）、復古方向鍵（`↑↓←→` + `Enter` + `Esc`）、書架資料夾篩選與 EPUB 目錄跳轉、SSH 雙層自適應圖形（Kitty 真像素 + 純 UTF-8 六分塊/點字）及 5 語言內建手冊，詳見 **[`spec/CLI.md`](../spec/CLI.md)**。
 - **iPad / iPhone（App Store 雙平台實測僅 `3.8 MB`）**：透過 **[Apple App Store](https://apps.apple.com/developer/id6810277149)** 安裝 **SilexNib**
-- **macOS（Apple Silicon）**：前往 **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)** 下載已簽章公證的離線獨立包 `.dmg`（`58 MB`）或 `.zip`（`45 MB`）（內含應用主體 `5.8 MB` + 內建 Qt 6 / ICU 函式庫）
-- **Linux（x86_64，`glibc >= 2.39`）**：前往 **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)** 下載各發行版獨立包（應用主體 `7.5 MB`，其餘為跨發行版相容內建的 Qt 6 / PDFium / ICU 函式庫）：
-  - **Debian / Ubuntu / Mint / Pop!_OS**：`silex_<ver>_amd64.deb`（`44 MB`）
-  - **Fedora / openSUSE / RHEL / Bazzite**：`silex-<ver>.x86_64.rpm`（`44 MB`）
+- **macOS（Apple Silicon）**：前往 **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)** 下載已簽章公證的離線獨立包 `.dmg`（`61 MB`）或 `.zip`（`45 MB`）（內含應用主體 `5.8 MB` + 內建 Qt 6 / ICU 函式庫）
+- **Linux（x86_64）**：前往 **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)** 下載各發行版獨立包（應用主體 `7.5 MB`，發行版套件 `31–45 MB` 適用 `glibc >= 2.39`，通用 AppImage `98 MB` 透過 `sharun` 內建私有 glibc，已實測相容 Ubuntu 18.04 / 22.04+）：
+  - **通用單檔 AppImage（全 x86_64 發行版）**：`Silex-<ver>-x86_64.AppImage`（`98 MB`，自包含私有 glibc）
+  - **Debian / Ubuntu / Mint / Pop!_OS**：`silex_<ver>_amd64.deb`（`45 MB`）
+  - **Fedora / openSUSE / RHEL / Bazzite**：`silex-<ver>.x86_64.rpm`（`45 MB`）
   - **Arch / CachyOS / Manjaro**：`silex-<ver>-x86_64.pkg.tar.zst`（`43 MB`）
-  - **通用單檔 AppImage**：`Silex-<ver>-x86_64.AppImage`（`40 MB`）
   - **Flatpak**：`Silex-<ver>-x86_64.flatpak`（`31 MB`）
   - **可攜壓縮包**：`silex-<ver>-linux-x86_64.tar.gz`（`43 MB`）
 - **NixOS / nix-darwin / Home Manager（預編譯二進位 Flake）**：`nix run github:keithxc/silexnib`（並提供 `nixosModules.silex`、`darwinModules.silex` 與 `homeManagerModules.silex`）

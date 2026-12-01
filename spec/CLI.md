@@ -32,6 +32,7 @@ silex -cli --manual
 | `--dark` / `--light` | Force dark or light terminal color palette (overrides desktop preference for this session). |
 | `--graphics <mode>` | Force a specific pixel graphics backend (alias: `--pixel <mode>`). See Section 2 for all 7 modes. |
 | `--mono` | Shorthand for `--graphics mono` (strict 1-bit monochrome Braille dots). |
+| `--no-mouse` | Disable SGR mouse capture so your terminal handles native mouse text selection directly. |
 | `--no-probe` | Skip startup in-band TTY capability probing (`XTVERSION` / Kitty APC / `CSI 16 t` / `DA1`). |
 | `--lang <code>` | Session UI language: `en`, `zh-TW`, `ja`, `ko`, `de`. |
 | `--dump [COLSxROWS]` | Render a single deterministic plain-UTF-8 frame (default `110x34`) to stdout and exit. |
@@ -72,7 +73,7 @@ Inside `tmux` or GNU `screen`, Silex detects the multiplexer and safely stays on
 - **Daily Notes**: Hardcoded `00_journal/YYYY/YYYY-MM-DD.md` layout. Opening an unwritten date (`d` or `D` calendar) expands `00_journal/template.md` strictly in memory as a read-only draft preview.
 - **Handwritten Notebooks (`*.snb/`) & Quick Sketches (`*.ilp`)**: Loaded strictly with `readOnly = true` (zero disk mutations or sync merges). Rasterized via `libsilex_core`'s pure C++20 software renderer with Fit-to-Width (`0`), Auto-Crop (`a`), Zoom (`+`/`-`), Pan (`h/j/k/l`), and Text Block readout.
 - **PDF (`.pdf`)**: Dual mode (`v` toggles **Text + Annotations** vs **Pixel Page** via `PDFium` on Linux / `PDFKit` on macOS), with scanned-paper noise filtering and TOC outline support.
-- **EPUB 2/3 & Books Library (`b`)**: Browse all vault EPUBs and PDFs with live cover preview, filter (`a`), sort (`s`), chapter TOC, inline images, and full-book search.
+- **EPUB 2/3 & Books Library (`b`)**: Browse vault EPUBs and PDFs in a 3-column GUI shelf with a **Folder directory picker** (`←`/`→` or click folder), format filter (`a`), sort (`s`), live cover preview, clickable `[Open]` & `[☰ Outline]`, dedicated **Book TOC popup (`t` / `Enter`)**, inline images, and full-book search.
 - **Code & Plain Text (38+ languages)**: Native C++20 syntax highlighting, line-number gutter, and soft-wrap toggle (`w`).
 - **Images & Binary Files**: Pure-CPU raster decoding (`PNG/JPEG/WebP/GIF/BMP/TIFF`; SVG explicitly skipped in headless mode to guarantee zero GUI font dependency) and safe metadata display for binary files.
 
@@ -142,10 +143,13 @@ Heading folding works in both the built-in Manual (where `##` sections start col
 | `?` | Open Settings, Detected TTY Info & Quick Shortcuts overlay |
 | `q` or `Ctrl+C` | Quit Silex CLI cleanly |
 
-### Mouse Support (SGR 1006)
+### GUI-Style Mouse & Clipboard Copy (SGR 1002 + 1006 + OSC 52)
 
-- **Scroll wheel**: Scrolls Sidebar, Books list, Active Document, or open Overlays.
-- **Left click**: Click header buttons (`[☰]`, Daily Date, `[Books]`), Sidebar tabs & items, or **Markdown headings** to toggle folding.
+- **Drag-to-Select & Auto-Copy**: Hold left mouse button and drag anywhere inside the document viewport to highlight text cleanly (never bleeds across the sidebar `│` divider). Releasing the mouse automatically copies the selected text to your clipboard via **OSC 52** (works transparently across SSH in Ghostty, Kitty, WezTerm, Alacritty, iTerm2, Foot, Konsole, tmux) plus local `pbcopy`/`wl-copy`/`xclip` fallback on non-SSH sessions.
+- **Copy Shortcuts**: `Ctrl+C` copies the active selection without quitting (quits cleanly when no text is selected); `y` copies active selection or focused section; `Y` copies the entire document text; Right-Click copies inside the document; click `[Copy]` on the document/status bar.
+- **Full GUI Clickability**: Click every button on the Header (`[☰]`, `[⚙]`, `‹ Date ›`, `[Books]`, document tabs + `×`, `[Vault▾]`, `[×]` Quit), Sidebar (`Files`, `Outline`, `Links`, `Tasks` tabs & rows), Books Library (Folders column, book rows, `[Open]`, `[☰ Outline]`), Document bar (`[‹]`, `[›]`, `[☰ Outline]`, `[Copy]`, PDF/Notebook controls), Status bar (`[q]Quit`), and Overlays (click rows, calendar dates, `[×]`, or outside to dismiss).
+- **Retro Gamepad D-Pad (`↑↓←→` + `Enter` + `Esc`)**: Every panel can also be operated purely with arrow keys + `Enter` + `Esc` — press `↑` at the top of the Sidebar list to step into Sidebar Tabs and Top Header, `←`/`→` in Books to move between Folders and Books, and `←`/`→` in EPUB/PDF/Notebooks to flip chapters/pages (`Enter` or `t` opens the TOC).
+- **Native Terminal Pass-Through**: Pass `--no-mouse` or toggle `Mouse Mode` inside `?` Settings to hand mouse selection back to the outer terminal emulator at any time.
 
 ---
 

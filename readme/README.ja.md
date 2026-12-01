@@ -80,8 +80,9 @@
 
 ## ダウンロード・Nix バイナリ導入
 
+- **ヘッドレス SSH 端末ビューア（`silex -cli`）**：GUI 不要・読み取り専用、マウス＆ドラッグ自動コピー（OSC 52）・十字キー操作・本棚フォルダ＆EPUB 目次・2 層グラフィック・5 言語マニュアル搭載（[`spec/CLI.md`](../spec/CLI.md)）
 - **iPad / iPhone（App Store 実測わずか `3.8 MB`）**：[Apple App Store](https://apps.apple.com/developer/id6810277149)（**SilexNib**・OS 標準 UIKit / Metal / PDFKit のみ使用）
-- **macOS / Linux（x86_64・`glibc >= 2.39`）**：[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest) から依存関係ゼロの自己完結パッケージを配布（アプリ本体は macOS `5.8 MB` / Linux `7.5 MB`、残りは各ディストリ・OS 互換のための Qt 6 / PDFium / ICU ライブラリ）：macOS `.dmg`（`58 MB`）/ `.zip`（`45 MB`）、Linux `.flatpak`（`31 MB`）/ `.AppImage`（`40 MB`）/ `.tar.gz`・`.pkg.tar.zst`（`43 MB`）/ `.deb`・`.rpm`（`44 MB`）
+- **macOS / Linux（x86_64）**：[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest) から自己完結パッケージを配布（アプリ本体は macOS `5.8 MB` / Linux `7.5 MB`）：macOS `.dmg`（`61 MB`）/ `.zip`（`45 MB`）、Linux 汎用自己完結 `.AppImage`（`98 MB`・`sharun` 私有 glibc 同梱で Ubuntu 18.04 / 22.04+ 対応）、および `glibc >= 2.39` 向け `.flatpak`（`31 MB`）/ `.tar.gz`・`.pkg.tar.zst`（`43 MB`）/ `.deb`・`.rpm`（`45 MB`）
 - **NixOS / nix-darwin / Home Manager**：`nix run github:keithxc/silexnib`（`nixosModules.silex` / `darwinModules.silex` / `homeManagerModules.silex` 対応）
 - **ライセンス**：無料プロプライエタリ（[LICENSE](../LICENSE)）・サードパーティ表記（[THIRD_PARTY_LICENSES.md](../THIRD_PARTY_LICENSES.md)）
 - お問い合わせ・バグ報告：[GitHub Issues](https://github.com/keithxc/silexnib/issues)

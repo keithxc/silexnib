@@ -61,7 +61,16 @@ distributed builds.
 
 ---
 
-## 6. Platform System Frameworks
+## 6. sharun (Desktop: Linux Self-Contained AppImage Only)
+
+- **Component:** `sharun` v0.8.1 (relocatable private glibc loader for cross-distro AppImage compatibility)
+- **License:** `MIT`
+- **Copyright:** VHSgunzo
+- **Website:** https://github.com/VHSgunzo/sharun
+
+---
+
+## 7. Platform System Frameworks
 
 - **macOS:** Apple `AppKit`, `CoreGraphics`, `Foundation`, `PDFKit`, `QuartzCore`
 - **iPadOS / iOS:** Apple `UIKit`, `Metal`, `QuartzCore`, `PDFKit`, `Network`,

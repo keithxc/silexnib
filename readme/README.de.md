@@ -80,8 +80,9 @@ Andere Apps und Konverter sind herzlich eingeladen, `ILP1` und `*.snb/` zu unter
 
 ## Downloads & Nix-Binärinstallation
 
+- **Headless-SSH-Terminal-Viewer (`silex -cli`)**: Ohne GUI, strikt schreibgeschützt, mit Mausklick & Drag-to-Copy (OSC 52), Retro-Steuerkreuz, Bücher-Ordnern & EPUB-TOC, Zweischicht-Grafik und 5-Sprachen-Handbuch ([`spec/CLI.md`](../spec/CLI.md))
 - **iPad / iPhone (`3,8 MB` im App Store)**: [Apple App Store](https://apps.apple.com/developer/id6810277149) (**SilexNib**, nutzt direkt UIKit / Metal / PDFKit ohne gebündelte Runtime)
-- **macOS / Linux (x86_64, `glibc >= 2.39`)**: Eigenständige Offline-Pakete über [GitHub Releases](https://github.com/keithxc/silexnib/releases/latest) (App-Kern nur `5,8 MB` macOS / `7,5 MB` Linux; restliche Größe sind gebündelte Qt-6-/PDFium-/ICU-Bibliotheken für maximale Distro-Kompatibilität): macOS `.dmg` (`58 MB`) / `.zip` (`45 MB`), Linux `.flatpak` (`31 MB`) / `.AppImage` (`40 MB`) / `.tar.gz` & `.pkg.tar.zst` (`43 MB`) / `.deb` & `.rpm` (`44 MB`)
+- **macOS / Linux (x86_64)**: Eigenständige Offline-Pakete über [GitHub Releases](https://github.com/keithxc/silexnib/releases/latest) (App-Kern `5,8 MB` macOS / `7,5 MB` Linux): macOS `.dmg` (`61 MB`) / `.zip` (`45 MB`), universelles eigenständiges `.AppImage` (`98 MB` inkl. privater glibc via `sharun` — läuft ab Ubuntu 18.04 / 22.04+) sowie für `glibc >= 2.39` `.flatpak` (`31 MB`) / `.tar.gz` & `.pkg.tar.zst` (`43 MB`) / `.deb` & `.rpm` (`45 MB`)
 - **NixOS / nix-darwin / Home Manager**: `nix run github:keithxc/silexnib` (inkl. `nixosModules.silex`, `darwinModules.silex`, `homeManagerModules.silex`)
 - **Lizenz**: Kostenlose proprietäre Binärpakete ([LICENSE](../LICENSE)), Drittanbieter-Hinweise in [THIRD_PARTY_LICENSES.md](../THIRD_PARTY_LICENSES.md)
 - Feedback & Fehlerberichte: [GitHub Issues](https://github.com/keithxc/silexnib/issues)
