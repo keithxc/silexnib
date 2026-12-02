@@ -185,12 +185,17 @@ We warmly encourage other Markdown editors, handwriting apps, sync tools, and co
 
 ---
 
-## Downloads & Nix Binary Installation
+## Downloads, Homebrew & Nix Binary Installation
 
 - **Headless SSH Terminal Viewer (`silex -cli`)**: Browse your entire vault locally or over SSH with zero X11/Wayland/AppKit dependency — strictly read-only, GUI-style mouse clicks + drag-to-copy (OSC 52 + local clipboard), retro D-Pad (`↑↓←→` + `Enter` + `Esc`), Books folder picker & EPUB TOC, SSH-probed two-layer graphics (Kitty native + pure-UTF-8 Sextant/Quadrant/Braille), and a 5-language collapsible Manual. See **[`spec/CLI.md`](spec/CLI.md)**.
 - **Product Website & Interactive Download Hub**: **[keithxc.github.io/silexnib](https://keithxc.github.io/silexnib/#download)**
 - **iPad & iPhone (Universal `3.8 MB`)**: Available on the **[Apple App Store](https://apps.apple.com/developer/id6810277149)** (**SilexNib**) — actual **`3.8 MB`** download (`3.6 MB` `.app` bundle, zero bundled runtime thanks to native iOS/iPadOS frameworks)
-- **macOS (Apple Silicon)**: Download signed & notarized self-contained `.dmg` (`61 MB`) or `.zip` (`45 MB`) from **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)** — app core is **`5.8 MB`** (`4.3 MB` `silex` + `1.5 MB` `silex-syncd`); the rest bundles Qt 6 & ICU for zero-dependency macOS compatibility
+- **macOS (Apple Silicon, macOS 14+)**:
+  - **Homebrew Cask** (installs signed & notarized `Silex.app` plus `silex` and `silex-syncd` CLI commands):
+    ```bash
+    brew install --cask keithxc/tap/silex
+    ```
+  - **Direct Download**: Signed & notarized self-contained `.dmg` (`61 MB`) or `.zip` (`45 MB`) from **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)** — app core is **`5.8 MB`** (`4.3 MB` `silex` + `1.5 MB` `silex-syncd`); the rest bundles Qt 6 & ICU for zero-dependency macOS compatibility
 - **Windows 10/11 (x86_64)**: Download per-user NSIS Setup **`Silex-<ver>-windows-x86_64-setup.exe`** (`21 MB`, zero UAC, adds User `PATH` & `silex://` handler) or self-contained **`Silex-<ver>-windows-x86_64-portable.zip`** (`28 MB`) from **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)** — includes `silex.exe` GUI, `silex.com` / `silex-cli.exe` ConPTY terminal viewer, `silex-syncd.exe`, PDFium, and one-click Windows Defender Firewall allow
 - **Linux (x86_64)**: Download self-contained cross-distro packages from **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)** — app core is **`7.5 MB`** (`5.6 MB` `silex` + `1.8 MB` `silex-syncd`); native packages (`31–45 MB`, `glibc >= 2.39`) bundle Qt 6, PDFium, and ICU, while the Universal AppImage (`98 MB`) additionally bundles private glibc & Mesa via `sharun` for older & newer distros alike (verified on Ubuntu 18.04 / 22.04+):
   - **Universal AppImage (any x86_64 distro)**: `Silex-<ver>-x86_64.AppImage` (`98 MB`, self-contained private glibc via `sharun`, `chmod +x` and run)

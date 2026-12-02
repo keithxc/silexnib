@@ -82,10 +82,11 @@ Die SilexNib-Anwendung ist kostenlos nutzbar (Quellcode proprietär), während *
 
 Andere Apps und Konverter sind herzlich eingeladen, `ILP1` und `*.snb/` zu unterstützen.
 
-## Downloads & Nix-Binärinstallation
+## Downloads, Homebrew & Nix-Binärinstallation
 
 - **Headless-SSH-Terminal-Viewer (`silex -cli`)**: Ohne GUI, strikt schreibgeschützt, mit Mausklick & Drag-to-Copy (OSC 52), Retro-Steuerkreuz, Bücher-Ordnern & EPUB-TOC, Zweischicht-Grafik und 5-Sprachen-Handbuch ([`spec/CLI.md`](../spec/CLI.md))
 - **iPad / iPhone (`3,8 MB` im App Store)**: [Apple App Store](https://apps.apple.com/developer/id6810277149) (**SilexNib**, nutzt direkt UIKit / Metal / PDFKit ohne gebündelte Runtime)
+- **macOS Homebrew (Apple Silicon · macOS 14+)**: `brew install --cask keithxc/tap/silex` (installiert notarisierte `Silex.app` samt `silex` / `silex-syncd` CLI)
 - **macOS / Linux / Windows (x86_64)**: Eigenständige Offline-Pakete über [GitHub Releases](https://github.com/keithxc/silexnib/releases/latest): macOS `.dmg` (`61 MB`) / `.zip` (`45 MB`), Windows 10/11 Benutzer-Setup `.exe` (`21 MB`, ohne Admin-Zwang) / Portable `.zip` (`28 MB`, inkl. ConPTY-CLI & Ein-Klick-Firewall-Freigabe), universelles eigenständiges `.AppImage` (`98 MB` inkl. privater glibc via `sharun` — läuft ab Ubuntu 18.04 / 22.04+) sowie für `glibc >= 2.39` `.flatpak` (`31 MB`) / `.tar.gz` & `.pkg.tar.zst` (`43 MB`) / `.deb` & `.rpm` (`45 MB`)
 - **NixOS / nix-darwin / Home Manager**: `nix run github:keithxc/silexnib` (inkl. `nixosModules.silex`, `darwinModules.silex`, `homeManagerModules.silex`)
 - **Lizenz**: Kostenlose proprietäre Binärpakete ([LICENSE](../LICENSE)), Drittanbieter-Hinweise in [THIRD_PARTY_LICENSES.md](../THIRD_PARTY_LICENSES.md)

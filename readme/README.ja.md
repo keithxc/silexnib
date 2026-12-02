@@ -82,10 +82,11 @@
 
 他社ノートアプリ・変換ツールからの読み書き互換実装を歓迎します。
 
-## ダウンロード・Nix バイナリ導入
+## ダウンロード・Homebrew・Nix バイナリ導入
 
 - **ヘッドレス SSH 端末ビューア（`silex -cli`）**：GUI 不要・読み取り専用、マウス＆ドラッグ自動コピー（OSC 52）・十字キー操作・本棚フォルダ＆EPUB 目次・2 層グラフィック・5 言語マニュアル搭載（[`spec/CLI.md`](../spec/CLI.md)）
 - **iPad / iPhone（App Store 実測わずか `3.8 MB`）**：[Apple App Store](https://apps.apple.com/developer/id6810277149)（**SilexNib**・OS 標準 UIKit / Metal / PDFKit のみ使用）
+- **macOS Homebrew（Apple Silicon・macOS 14+）**：`brew install --cask keithxc/tap/silex`（公証済み `Silex.app` と `silex` / `silex-syncd` CLI を一括導入）
 - **macOS / Linux / Windows（x86_64）**：[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest) から自己完結パッケージを配布：macOS `.dmg`（`61 MB`）/ `.zip`（`45 MB`）、Windows 10/11 ユーザーインストーラ `.exe`（`21 MB`・UAC 不要）/ ポータブル `.zip`（`28 MB`・ConPTY CLI & ファイアウォール 1 クリック許可対応）、Linux 汎用自己完結 `.AppImage`（`98 MB`・`sharun` 私有 glibc 同梱で Ubuntu 18.04 / 22.04+ 対応）、および `glibc >= 2.39` 向け `.flatpak`（`31 MB`）/ `.tar.gz`・`.pkg.tar.zst`（`43 MB`）/ `.deb`・`.rpm`（`45 MB`）
 - **NixOS / nix-darwin / Home Manager**：`nix run github:keithxc/silexnib`（`nixosModules.silex` / `darwinModules.silex` / `homeManagerModules.silex` 対応）
 - **ライセンス**：無料プロプライエタリ（[LICENSE](../LICENSE)）・サードパーティ表記（[THIRD_PARTY_LICENSES.md](../THIRD_PARTY_LICENSES.md)）
