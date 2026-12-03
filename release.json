@@ -1,46 +1,50 @@
 {
-  "version": "1.0.3",
-  "tag": "v1.0.3",
+  "version": "1.0.4",
+  "tag": "v1.0.4",
   "linux_x86_64": {
-    "filename": "silex-1.0.3-linux-x86_64.tar.gz",
-    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.3/silex-1.0.3-linux-x86_64.tar.gz",
-    "hash": "sha256-Z73q3kWi30Gk4vA96a1ow366E1f7F5OkaeqrGRyJDhg="
+    "filename": "silex-1.0.4-linux-x86_64.tar.gz",
+    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.4/silex-1.0.4-linux-x86_64.tar.gz",
+    "hash": "sha256-Ado89cnLzt0fiD6ufLfeNylD1tQ6HGosxmnuDe92kWQ="
   },
   "macos_arm64": {
-    "filename": "Silex-1.0.3-macos-arm64.zip",
-    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.3/Silex-1.0.3-macos-arm64.zip",
-    "hash": "sha256-0ZfhzXrdx3R6bkXHlPfkF988jHazoHf2lGHpYYN1Boo="
+    "filename": "Silex-1.0.4-macos-arm64.zip",
+    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.4/Silex-1.0.4-macos-arm64.zip",
+    "hash": "sha256-tFHaz7BGGF8la23hweCW5ioI8b6Oem/+yiOZtdZX3EE="
   },
   "macos_arm64_dmg": {
-    "filename": "Silex-1.0.3-macos-arm64.dmg",
-    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.3/Silex-1.0.3-macos-arm64.dmg"
+    "filename": "Silex-1.0.4-macos-arm64.dmg",
+    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.4/Silex-1.0.4-macos-arm64.dmg"
   },
   "linux_x86_64_appimage": {
-    "filename": "Silex-1.0.3-x86_64.AppImage",
-    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.3/Silex-1.0.3-x86_64.AppImage"
+    "filename": "Silex-1.0.4-x86_64.AppImage",
+    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.4/Silex-1.0.4-x86_64.AppImage"
   },
   "linux_x86_64_deb": {
-    "filename": "silex_1.0.3_amd64.deb",
-    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.3/silex_1.0.3_amd64.deb"
+    "filename": "silex_1.0.4_amd64.deb",
+    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.4/silex_1.0.4_amd64.deb"
   },
   "linux_x86_64_rpm": {
-    "filename": "silex-1.0.3.x86_64.rpm",
-    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.3/silex-1.0.3.x86_64.rpm"
+    "filename": "silex-1.0.4.x86_64.rpm",
+    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.4/silex-1.0.4.x86_64.rpm"
   },
   "linux_x86_64_arch": {
-    "filename": "silex-1.0.3-x86_64.pkg.tar.zst",
-    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.3/silex-1.0.3-x86_64.pkg.tar.zst"
+    "filename": "silex-1.0.4-x86_64.pkg.tar.zst",
+    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.4/silex-1.0.4-x86_64.pkg.tar.zst"
   },
   "linux_x86_64_flatpak": {
-    "filename": "Silex-1.0.3-x86_64.flatpak",
-    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.3/Silex-1.0.3-x86_64.flatpak"
+    "filename": "Silex-1.0.4-x86_64.flatpak",
+    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.4/Silex-1.0.4-x86_64.flatpak"
   },
   "windows_x86_64_setup": {
-    "filename": "Silex-1.0.3-windows-x86_64-setup.exe",
-    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.3/Silex-1.0.3-windows-x86_64-setup.exe"
+    "filename": "Silex-1.0.4-windows-x86_64-setup.exe",
+    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.4/Silex-1.0.4-windows-x86_64-setup.exe"
   },
   "windows_x86_64_portable": {
-    "filename": "Silex-1.0.3-windows-x86_64-portable.zip",
-    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.3/Silex-1.0.3-windows-x86_64-portable.zip"
+    "filename": "Silex-1.0.4-windows-x86_64-portable.zip",
+    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.4/Silex-1.0.4-windows-x86_64-portable.zip"
+  },
+  "android_arm64_apk": {
+    "filename": "Silex-1.0.4-android-arm64.apk",
+    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.4/Silex-1.0.4-android-arm64.apk"
   }
 }

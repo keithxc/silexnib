@@ -102,6 +102,8 @@
           <span class="sep" aria-hidden="true">·</span>
           <span>Windows 10/11 (x86_64)</span>
           <span class="sep" aria-hidden="true">·</span>
+          <span>Android (arm64 · S Pen)</span>
+          <span class="sep" aria-hidden="true">·</span>
           <span>iPadOS (Apple Pencil + Metal)</span>
           <span class="sep" aria-hidden="true">·</span>
           <span>iOS (iPhone)</span>
@@ -710,6 +712,7 @@
               <button type="button" role="tab" id="tab-dl-linux" data-panel="dl-linux" aria-selected="false" tabindex="-1" data-i18n="dl.tabLinux">Linux</button>
               <button type="button" role="tab" id="tab-dl-win" data-panel="dl-win" aria-selected="false" tabindex="-1" data-i18n="dl.tabWin">Windows</button>
               <button type="button" role="tab" id="tab-dl-nix" data-panel="dl-nix" aria-selected="false" tabindex="-1" data-i18n="dl.tabNix">Nix / NixOS</button>
+              <button type="button" role="tab" id="tab-dl-android" data-panel="dl-android" aria-selected="false" tabindex="-1" data-i18n="dl.tabAndroid">Android</button>
               <button type="button" role="tab" id="tab-dl-ios" data-panel="dl-ios" aria-selected="false" tabindex="-1" data-i18n="dl.tabIos">iPad &amp; iPhone</button>
             </div>
           </div>
@@ -831,6 +834,24 @@
                       <code>inputs.silex.url = "github:keithxc/silexnib";</code>
                       <button type="button" class="copy-btn" data-copy='inputs.silex.url = "github:keithxc/silexnib";' data-i18n="dl.copy">Copy</button>
                     </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Android -->
+            <div role="tabpanel" id="dl-android" aria-labelledby="tab-dl-android" hidden="until-found">
+              <div class="panel-inner">
+                <div class="dl-grid">
+                  <div class="dl-card">
+                    <h4>Android Signed APK <span class="dl-meta warm">.apk · 9.4 MB · arm64-v8a</span></h4>
+                    <p>Pure-native Kotlin + OpenGL ES 3.0 + C++20 <code>libsilex_core</code> (Android 8.0+ / API 26+): full S Pen handwriting, Live Preview Markdown, Niagara Daily Journal Index, Books EPUB/PDF, Gallery &amp; Layers, and QR mTLS 1.3 sync.</p>
+                    <a class="btn primary" href="https://github.com/keithxc/silexnib/releases/latest">Download Android .apk</a>
+                  </div>
+                  <div class="dl-card">
+                    <h4>Direct LAN &amp; Tailscale Sync <span class="dl-meta">QR Pairing</span></h4>
+                    <p>Open <strong>Settings → Sync to / Scan Another Device</strong> to scan a desktop QR code or paste a <code>silex://bind</code> link — syncs notes, sketches, reading progress, and bookmarks with zero cloud servers.</p>
+                    <a class="btn" href="support.html">Read Sync Setup Guide</a>
                   </div>
                 </div>
               </div>

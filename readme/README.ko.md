@@ -86,6 +86,7 @@ SilexNib 앱 바이너리는 무료로 배포(소스 비공개)되지만, **필�
 
 - **헤드리스 SSH 터미널 뷰어(`silex -cli`)**: GUI 불필요·읽기 전용, 마우스 클릭 및 드래그 자동 복사(OSC 52)·방향키 조작·서재 폴더 및 EPUB 목차·2계층 그래픽·5개 언어 매뉴얼 지원([`spec/CLI.md`](../spec/CLI.md))
 - **iPad / iPhone (App Store 실측 `3.8 MB`)**: [Apple App Store](https://apps.apple.com/developer/id6810277149)(**SilexNib** · OS 기본 UIKit/Metal/PDFKit 사용)
+- **Android (`arm64-v8a` 서명 APK `9.4 MB`)**: [GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)에서 `Silex-<ver>-android-arm64.apk` 다운로드 (순수 네이티브 Kotlin + OpenGL ES 3.0 + C++20 · S Pen 필기 · Niagara 일기 색인 · 갤러리/레이어 · QR 동기화 지원)
 - **macOS Homebrew (Apple Silicon · macOS 14+)**: `brew install --cask keithxc/tap/silex` (공증된 `Silex.app` 및 `silex` / `silex-syncd` CLI 함께 설치)
 - **macOS / Linux / Windows (x86_64)**: [GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)에서 독립 패키지 제공: macOS `.dmg`(`61 MB`) / `.zip`(`45 MB`), Windows 10/11 사용자 설치 `.exe`(`21 MB` · UAC 불필요) / 포터블 `.zip`(`28 MB` · ConPTY CLI & 방화벽 원클릭 허용), Linux 범용 자체 포함 `.AppImage`(`98 MB` · `sharun` 내장 glibc로 Ubuntu 18.04 / 22.04+ 지원), 및 `glibc >= 2.39`용 `.flatpak`(`31 MB`) / `.tar.gz`·`.pkg.tar.zst`(`43 MB`) / `.deb`·`.rpm`(`45 MB`)
 - **NixOS / nix-darwin / Home Manager**: `nix run github:keithxc/silexnib` (`nixosModules.silex`, `darwinModules.silex`, `homeManagerModules.silex` 지원)

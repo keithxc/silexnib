@@ -190,6 +190,7 @@ We warmly encourage other Markdown editors, handwriting apps, sync tools, and co
 - **Headless SSH Terminal Viewer (`silex -cli`)**: Browse your entire vault locally or over SSH with zero X11/Wayland/AppKit dependency — strictly read-only, GUI-style mouse clicks + drag-to-copy (OSC 52 + local clipboard), retro D-Pad (`↑↓←→` + `Enter` + `Esc`), Books folder picker & EPUB TOC, SSH-probed two-layer graphics (Kitty native + pure-UTF-8 Sextant/Quadrant/Braille), and a 5-language collapsible Manual. See **[`spec/CLI.md`](spec/CLI.md)**.
 - **Product Website & Interactive Download Hub**: **[keithxc.github.io/silexnib](https://keithxc.github.io/silexnib/#download)**
 - **iPad & iPhone (Universal `3.8 MB`)**: Available on the **[Apple App Store](https://apps.apple.com/developer/id6810277149)** (**SilexNib**) — actual **`3.8 MB`** download (`3.6 MB` `.app` bundle, zero bundled runtime thanks to native iOS/iPadOS frameworks)
+- **Android (`arm64-v8a`, Signed APK `9.4 MB`)**: Download **`Silex-<ver>-android-arm64.apk`** from **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)** — pure-native Kotlin + OpenGL ES 3.0 + C++20 `libsilex_core` with S Pen handwriting, Live Preview Markdown, Niagara Daily Journal Index, Books EPUB/PDF, Gallery & Layers, and QR/LAN mTLS 1.3 sync (Android 8.0+ / API 26+)
 - **macOS (Apple Silicon, macOS 14+)**:
   - **Homebrew Cask** (installs signed & notarized `Silex.app` plus `silex` and `silex-syncd` CLI commands):
     ```bash

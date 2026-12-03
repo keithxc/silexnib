@@ -162,6 +162,7 @@
       "dl.tabLinux": "Linux",
       "dl.tabWin": "Windows",
       "dl.tabNix": "Nix / NixOS",
+      "dl.tabAndroid": "Android",
       "dl.tabIos": "iPad & iPhone",
       "dl.releasesBtn": "Browse All GitHub Releases",
       "dl.copy": "Copy",
@@ -276,6 +277,7 @@
       "dl.tabLinux": "Linux",
       "dl.tabWin": "Windows",
       "dl.tabNix": "Nix / NixOS",
+      "dl.tabAndroid": "Android",
       "dl.tabIos": "iPad 與 iPhone",
       "dl.releasesBtn": "前往 GitHub Releases 查看全部版本",
       "dl.copy": "複製",
@@ -390,6 +392,7 @@
       "dl.tabLinux": "Linux",
       "dl.tabWin": "Windows",
       "dl.tabNix": "Nix / NixOS",
+      "dl.tabAndroid": "Android",
       "dl.tabIos": "iPad & iPhone",
       "dl.releasesBtn": "GitHub Releases ですべての版を見る",
       "dl.copy": "コピー",
@@ -504,6 +507,7 @@
       "dl.tabLinux": "Linux",
       "dl.tabWin": "Windows",
       "dl.tabNix": "Nix / NixOS",
+      "dl.tabAndroid": "Android",
       "dl.tabIos": "iPad & iPhone",
       "dl.releasesBtn": "GitHub Releases 전체 보기",
       "dl.copy": "복사",
@@ -618,6 +622,7 @@
       "dl.tabLinux": "Linux",
       "dl.tabWin": "Windows",
       "dl.tabNix": "Nix / NixOS",
+      "dl.tabAndroid": "Android",
       "dl.tabIos": "iPad & iPhone",
       "dl.releasesBtn": "Alle GitHub Releases ansehen",
       "dl.copy": "Kopieren",
@@ -774,6 +779,8 @@
     var plat = (navigator.platform || "").toLowerCase();
     if (/iphone|ipad|ipod/i.test(ua) || (plat === "macintel" && navigator.maxTouchPoints > 1)) {
       tabControllers.downloads.selectById("dl-ios");
+    } else if (/android/i.test(ua)) {
+      tabControllers.downloads.selectById("dl-android");
     } else if (/win/i.test(plat) || /windows/i.test(ua)) {
       tabControllers.downloads.selectById("dl-win");
     } else if (/linux/i.test(plat) || /linux/i.test(ua)) {
