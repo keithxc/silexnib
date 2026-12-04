@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://keithxc.github.io/silexnib/spec/notebook.schema.json",
-  "title": "SilexNib Notebook Manifest (notebook.json)",
+  "title": "Silex Notebook Manifest (notebook.json)",
   "description": "Schema for <notebook>.snb/notebook.json (v1.1, CC0 1.0 Public Domain).",
   "type": "object",
   "required": ["format", "version", "id", "title", "pages"],

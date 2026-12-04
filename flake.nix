@@ -1,5 +1,5 @@
 {
-  description = "SilexNib — Prebuilt binary distribution flake for NixOS, nix-darwin, and Home Manager (closed-source freeware; open ILP1/.snb spec)";
+  description = "Silex — Prebuilt binary distribution flake for NixOS, nix-darwin, and Home Manager (closed-source freeware; open ILP1/.snb spec)";
 
   # Pin nixpkgs to match the official release build ABI (glibc / libstdc++).
   # Avoid overriding `inputs.nixpkgs.follows` unless your host nixpkgs has a compatible glibc/libstdc++.

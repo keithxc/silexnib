@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Zero-dependency Python 3 reference codec, validator, CRDT merger, and exporter
-for the open SilexNib ILP1 (*.ilp) and Silex Notebook (*.snb/) handwriting formats.
+for the open Silex ILP1 (*.ilp) and Silex Notebook (*.snb/) handwriting formats.
 
 License: CC0 1.0 Universal (Public Domain) — free to copy, modify, and embed
 in any open-source or commercial application for format interoperability.
@@ -355,11 +355,11 @@ def page_to_svg(page: InkLeafPage) -> str:
     return "\n".join(parts)
 
 
-def pages_to_xopp_bytes(pages: List[InkLeafPage], title: str = "SilexNib Export") -> bytes:
+def pages_to_xopp_bytes(pages: List[InkLeafPage], title: str = "Silex Export") -> bytes:
     style_map = {0: "graph", 1: "ruled", 2: "dotted", 3: "plain"}
     lines = [
         '<?xml version="1.0" standalone="no"?>',
-        '<xournal creator="SilexNib ilp1_tool" fileversion="4">',
+        '<xournal creator="Silex ilp1_tool" fileversion="4">',
         f"<title>{html.escape(title)}</title>",
     ]
     for pg in pages:
@@ -560,12 +560,12 @@ def _load_pages_from_target(src: Path) -> Tuple[str, List[InkLeafPage]]:
 def _self_test() -> None:
     sample = InkLeafPage(
         strokes=[InkStroke(1, 2, 1795675200000, 0xFF1E293B, 2.2, 0, 0.0, 0.0, 0, [(10.0, 20.0, 0.7), (80.0, 45.0, 0.8)])],
-        text_blocks=[InkTextBlock(3, 4, 1795675200001, 24.0, 60.0, 200.0, 15.0, 0xFF262420, "Hello SilexNib!")],
+        text_blocks=[InkTextBlock(3, 4, 1795675200001, 24.0, 60.0, 200.0, 15.0, 0xFF262420, "Hello Silex!")],
         tombstones=[InkTombstone(9, 10, 1795675200002)],
     )
     decoded = InkLeafPage.from_bytes(sample.to_bytes())
     assert decoded.strokes[0].points[1][0] == 80.0
-    assert decoded.text_blocks[0].text == "Hello SilexNib!"
+    assert decoded.text_blocks[0].text == "Hello Silex!"
     assert decoded.tombstones[0].target_id_low == 10
 
     # Reject NaN page width & path traversal
@@ -599,10 +599,10 @@ def _self_test() -> None:
         assert validate_snb(nb_out) == 2
 
         svg = page_to_svg(sample)
-        assert "<svg " in svg and "Hello SilexNib!" in svg
+        assert "<svg " in svg and "Hello Silex!" in svg
         xopp = pages_to_xopp_bytes([sample], "Test")
         xml = gzip.decompress(xopp).decode("utf-8")
-        assert "<xournal " in xml and "Hello SilexNib!" in xml
+        assert "<xournal " in xml and "Hello Silex!" in xml
 
     print("[PASS] ILP1 & .snb codec, security, CRDT merge, SVG & XOPP self-tests succeeded.")
 

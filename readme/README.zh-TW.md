@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="../docs/assets/silexnib.svg" width="84" height="84" alt="SilexNib 標誌" />
+  <img src="../docs/assets/silexnib.svg" width="84" height="84" alt="Silex 標誌" />
 </p>
 
-<h1 align="center">SilexNib</h1>
+<h1 align="center">Silex</h1>
 
 <p align="center">
   <strong>離線本地 Markdown、實體分頁手寫筆記本與零伺服器跨裝置同步 — 完全免費。</strong>
@@ -19,7 +19,7 @@
 <p align="center">
   <a href="https://keithxc.github.io/silexnib/"><strong>官方網站與下載中心</strong></a> ·
   <a href="https://github.com/keithxc/silexnib/releases">桌面下載</a> ·
-  <a href="https://apps.apple.com/developer/id6810277149">Apple App Store</a> ·
+  <a href="https://apps.apple.com/app/silexnib/id6839505185">Apple App Store（SilexNib）</a> ·
   <a href="../spec/FORMAT.md">開放手寫格式規範（ILP1 / .snb）</a> ·
   <a href="https://keithxc.github.io/silexnib/privacy.html">隱私權政策</a> ·
   <a href="https://keithxc.github.io/silexnib/support.html">支援與常見問題</a>
@@ -27,7 +27,7 @@
 
 <p align="center">
   <a href="https://keithxc.github.io/silexnib/">
-    <img src="../docs/assets/hero-ecosystem.png" width="100%" alt="SilexNib 涵蓋 macOS/Linux 桌面端、iPad Pro 實體手寫與 iPhone 17 Pro 經典橙書架" />
+    <img src="../docs/assets/hero-ecosystem.png" width="100%" alt="Silex 涵蓋 macOS/Linux 桌面端、iPad Pro 實體手寫與 iPhone 17 Pro 經典橙書架" />
   </a>
 </p>
 
@@ -35,20 +35,20 @@
 
 ## 簡介
 
-**SilexNib** 是一款 **100% 純原生編譯**、離線優先的跨裝置個人知識庫與手寫筆記本，涵蓋 **macOS、Linux、iPadOS 與 iOS**。
+**Silex** 是一款 **100% 純原生編譯**、離線優先的跨裝置個人知識庫與手寫筆記本，涵蓋 **macOS、Linux、Windows、Android、iPadOS 與 iOS**。
 
-- **零 Electron、零 WebView、零 JavaScript 執行期**：以純 C++20、Qt 6 Widgets（macOS / Linux）與 UIKit + Metal + PDFKit + Network.framework（iPad / iPhone）打造。
+- **零 Electron、零 WebView、零 JavaScript 執行期**：以純 C++20、Qt 6 Widgets（macOS / Linux / Windows）、Kotlin + OpenGL ES 3.0（Android）與 UIKit + Metal + PDFKit + Network.framework（iPad / iPhone）打造。
 - **永久免費**：無訂閱、無廣告、無帳號登入、無遙測追蹤、無雲端鎖定。
 - **資料永遠屬於你**：標準 UTF-8 Markdown（`.md`）、可攜式單篇附件資料夾（`./<筆記名>.assets/`）、標準 EPUB 2/3 與 ISO 32000-1 PDF、純文字/程式碼，以及**完全公開的手寫格式（`ILP1` 與 `*.snb/`）**。
 
 ---
 
-## 實測效能與資源佔用（SilexNib vs Obsidian）
+## 實測效能與資源佔用（Silex vs Obsidian）
 
 於同一台 **AMD Ryzen 7 7840U（NixOS KDE Wayland）** 與 **Apple M4（macOS）** 載入同一份 **2,383 個檔案 / 1.88 GB 真實知識庫**（1,134 篇 Markdown、480 本 EPUB、112 份 PDF、394 張圖片、3 本 `.snb` 手寫本）實測：
 
 <p align="center">
-  <img src="../docs/assets/benchmark-obsidian-vs-silex.svg" width="100%" alt="SilexNib vs Obsidian 實測效能對比" />
+  <img src="../docs/assets/benchmark-obsidian-vs-silex.svg" width="100%" alt="Silex vs Obsidian 實測效能對比" />
 </p>
 
 - **記憶體與安裝體積構成**：桌面 GUI 僅 **1 個程序、RSS 202.9 MB、PSS 164.5 MB**（背景同步模式 PSS 僅 **91.2 MB** / Private Dirty **66.7 MB**），對比 Obsidian 1.13.7（Electron 43）的 **7 個程序、RSS 1,039.4 MB、PSS 625.2 MB**，記憶體低 **3.8–6.9 倍**。體積方面完全透明：
@@ -62,7 +62,7 @@
 ## 跨平台支援與零伺服器 mTLS 1.3 同步
 
 <p align="center">
-  <img src="../docs/assets/architecture-sync-mesh.svg" width="100%" alt="四平台零伺服器 mTLS 1.3 同步架構" />
+  <img src="../docs/assets/architecture-sync-mesh.svg" width="100%" alt="六平台零伺服器 mTLS 1.3 同步架構" />
 </p>
 
 <p align="center">
@@ -123,14 +123,14 @@
    - 一鍵匯出**多頁向量 PDF（`.pdf`）**與 **Xournal++（`.xopp`）**。
 4. **內建零伺服器跨裝置同步（LAN / Tailscale mTLS 1.3）**
    - 裝置間點對點直連加密（ECDSA P-256 證書 SHA-256 指紋釘紮），無任何中繼或雲端伺服器。
-   - 行動裝置掃描桌面端一次性 QR 碼即可完成配對，自動在 App 私有目錄建立同名知識庫從 0 拉取；電腦端預設存放於 `~/silexnib/<知識庫名>`，支援軟體內無縫遷移庫位置與背景自動同步開關（配對後自動開啟，可手動關閉或由 Nix 宣告式管理）。
+   - 行動裝置掃描桌面端一次性 QR 碼即可完成配對，自動在 App 私有目錄建立同名知識庫從 0 拉取；電腦端預設存放於 `~/silex/<知識庫名>`，支援軟體內無縫遷移庫位置與背景自動同步開關（配對後自動開啟，可手動關閉或由 Nix 宣告式管理）。
    - 內建按庫隔離狀態、示範庫禁同步、`99_trash/` 安全軟刪除、`.ilp`/`.snb` 無損筆跡合併，以及大量刪除防黑洞熔斷保護。
 
 ---
 
 ## 開放手寫格式規範（歡迎生態系相容互通）
 
-SilexNib 應用程式免費提供使用（程式碼不開源），但**底層手寫檔案格式（`ILP1` 與 `*.snb/`）以 [CC0 1.0 公眾領域](../LICENSE-SPEC) 完全公開**：
+Silex 應用程式免費提供使用（程式碼不開源），但**底層手寫檔案格式（`ILP1` 與 `*.snb/`）以 [CC0 1.0 公眾領域](../LICENSE-SPEC) 完全公開**：
 
 - 完整二進位與 JSON 規範（v1.1）：**[`spec/FORMAT.md`](../spec/FORMAT.md)** 與 JSON Schema **[`spec/notebook.schema.json`](../spec/notebook.schema.json)**
 - 單標頭檔純 C99 `ILP1` 頁面編解碼與 CRDT 合併庫（`stb` 風格、零外部相依）：**[`spec/ilp1.h`](../spec/ilp1.h)**（測試：[`spec/ilp1_test.c`](../spec/ilp1_test.c)）
@@ -144,7 +144,7 @@ SilexNib 應用程式免費提供使用（程式碼不開源），但**底層手
 ## 下載、Homebrew 與 Nix 二進位安裝
 
 - **無頭 SSH 終端機唯讀瀏覽（`silex -cli`）**：零 X11/Wayland/AppKit 相依，支援類 GUI 滑鼠點擊與左鍵拖曳自動複製（OSC 52 + 本機剪貼簿）、復古方向鍵（`↑↓←→` + `Enter` + `Esc`）、書架資料夾篩選與 EPUB 目錄跳轉、SSH 雙層自適應圖形（Kitty 真像素 + 純 UTF-8 六分塊/點字）及 5 語言內建手冊，詳見 **[`spec/CLI.md`](../spec/CLI.md)**。
-- **iPad / iPhone（App Store 雙平台實測僅 `3.8 MB`）**：透過 **[Apple App Store](https://apps.apple.com/developer/id6810277149)** 安裝 **SilexNib**
+- **iPad / iPhone（App Store 雙平台實測僅 `3.8 MB`）**：透過 **[Apple App Store](https://apps.apple.com/app/silexnib/id6839505185)** 安裝（商店上架名 **SilexNib**，安裝後顯示為 **Silex**）
 - **Android（`arm64-v8a`，正式簽章 APK `9.4 MB`）**：前往 **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)** 下載 `Silex-<ver>-android-arm64.apk` — 純原生 Kotlin + OpenGL ES 3.0 + C++20 核心，支援 S Pen 手寫、即時預覽 Markdown、Niagara 日記快速索引、書架 EPUB/PDF、畫廊圖層與 QR/區網 mTLS 1.3 同步（Android 8.0+）
 - **macOS（Apple Silicon，macOS 14+）**：
   - **Homebrew Cask**（自動安裝已簽章公證的 `Silex.app` 與 `silex` / `silex-syncd` 命令列工具）：`brew install --cask keithxc/tap/silex`

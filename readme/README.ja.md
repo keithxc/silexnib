@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="../docs/assets/silexnib.svg" width="84" height="84" alt="SilexNib ロゴ" />
+  <img src="../docs/assets/silexnib.svg" width="84" height="84" alt="Silex ロゴ" />
 </p>
 
-<h1 align="center">SilexNib</h1>
+<h1 align="center">Silex</h1>
 
 <p align="center">
   <strong>オフラインローカル Markdown・ページ単位手書きノート・サーバーレス同期 — 完全無料。</strong>
@@ -19,7 +19,7 @@
 <p align="center">
   <a href="https://keithxc.github.io/silexnib/"><strong>公式サイト＆ダウンロード</strong></a> ·
   <a href="https://github.com/keithxc/silexnib/releases">Releases</a> ·
-  <a href="https://apps.apple.com/developer/id6810277149">App Store</a> ·
+  <a href="https://apps.apple.com/app/silexnib/id6839505185">App Store (SilexNib)</a> ·
   <a href="../spec/FORMAT.md">オープン手書き仕様 (ILP1 / .snb)</a> ·
   <a href="https://keithxc.github.io/silexnib/privacy.html">プライバシーポリシー</a> ·
   <a href="https://keithxc.github.io/silexnib/support.html">サポート</a>
@@ -27,7 +27,7 @@
 
 <p align="center">
   <a href="https://keithxc.github.io/silexnib/">
-    <img src="../docs/assets/hero-ecosystem.png" width="100%" alt="SilexNib デスクトップ・iPad Pro・iPhone 17 Pro プレビュー" />
+    <img src="../docs/assets/hero-ecosystem.png" width="100%" alt="Silex デスクトップ・iPad Pro・iPhone 17 Pro プレビュー" />
   </a>
 </p>
 
@@ -35,22 +35,22 @@
 
 ## 概要
 
-**SilexNib** は **macOS・Linux・iPadOS・iOS** 向けの **100% ピュアネイティブ**、オフラインファーストな個人ナレッジベース兼手書きノートアプリです。
+**Silex** は **macOS・Linux・Windows・Android・iPadOS・iOS** 向けの **100% ピュアネイティブ**、オフラインファーストな個人ナレッジベース兼手書きノートアプリです。
 
-- **Electron / WebView / JS ランタイム一切不使用**：C++20・Qt 6 Widgets（デスクトップ）および UIKit + Metal + PDFKit + Network.framework（iPad / iPhone）で構成。
+- **Electron / WebView / JS ランタイム一切不使用**：C++20・Qt 6 Widgets（macOS / Linux / Windows）、Kotlin + OpenGL ES 3.0（Android）、および UIKit + Metal + PDFKit + Network.framework（iPad / iPhone）で構成。
 - **完全無料**：サブスクリプションなし、広告なし、アカウント不要、テレメトリなし。
 - **オープンなファイル形式**：標準 UTF-8 Markdown（`.md`）、ポータブル添付フォルダ（`./<ノート名>.assets/`）、プレーンテキスト/コード、PDF、そして**完全公開の手書き仕様（`ILP1` / `*.snb/`）**。
 
 
 ---
 
-## 実測パフォーマンス・4 プラットフォーム同期・画面プレビュー
+## 実測パフォーマンス・6 プラットフォーム同期・画面プレビュー
 
 <p align="center">
-  <img src="../docs/assets/benchmark-obsidian-vs-silex.svg" width="100%" alt="SilexNib vs Obsidian Benchmark" />
+  <img src="../docs/assets/benchmark-obsidian-vs-silex.svg" width="100%" alt="Silex vs Obsidian Benchmark" />
 </p>
 <p align="center">
-  <img src="../docs/assets/architecture-sync-mesh.svg" width="100%" alt="4-Platform Zero-Server mTLS 1.3 Sync" />
+  <img src="../docs/assets/architecture-sync-mesh.svg" width="100%" alt="6-Platform Zero-Server mTLS 1.3 Sync" />
 </p>
 <p align="center">
   <img src="../docs/assets/desktop-daily-note.png" width="48%" alt="Daily Notes" />&nbsp;
@@ -70,7 +70,7 @@
 
 - **ライブプレビュー Markdown & デイリーノート**：GFM テーブル、Callout、26 以上の言語シンタックスハイライト、`[[wikilinks]]` とリネーム時のリンク自動更新。
 - **紙のノート型手書き（`*.snb/` + `ILP1`）**：A5 / B5 / A4 / iPad 3:4 の固定ページ設計。iPad では Apple Pencil によるイベント駆動 Metal 描画（待機時 CPU ~0%）、iPhone では閲覧・PDF / `.xopp` 書き出しに対応。
-- **サーバー不要の mTLS 1.3 LAN / Tailscale 同期**：ワンタイム QR コードで簡単ペアリング。iOS/iPadOS はアプリ専用領域（`Documents/<保管庫名>`）へ自動同期、PC はデフォルト `~/silexnib/<保管庫名>`＋アプリ内保管庫移動・バックグラウンド自動同期スイッチ（ペアリング後自動有効、手動切替・Nix 宣言設定対応）・大量削除保護を搭載。
+- **サーバー不要の mTLS 1.3 LAN / Tailscale 同期**：ワンタイム QR コードで簡単ペアリング。iOS/iPadOS はアプリ専用領域（`Documents/<保管庫名>`）へ自動同期、PC はデフォルト `~/silex/<保管庫名>`＋アプリ内保管庫移動・バックグラウンド自動同期スイッチ（ペアリング後自動有効、手動切替・Nix 宣言設定対応）・大量削除保護を搭載。
 
 ## オープン手書きプロトコル（互換実装を歓迎します）
 
@@ -85,7 +85,7 @@
 ## ダウンロード・Homebrew・Nix バイナリ導入
 
 - **ヘッドレス SSH 端末ビューア（`silex -cli`）**：GUI 不要・読み取り専用、マウス＆ドラッグ自動コピー（OSC 52）・十字キー操作・本棚フォルダ＆EPUB 目次・2 層グラフィック・5 言語マニュアル搭載（[`spec/CLI.md`](../spec/CLI.md)）
-- **iPad / iPhone（App Store 実測わずか `3.8 MB`）**：[Apple App Store](https://apps.apple.com/developer/id6810277149)（**SilexNib**・OS 標準 UIKit / Metal / PDFKit のみ使用）
+- **iPad / iPhone（App Store 実測わずか `3.8 MB`）**：[Apple App Store](https://apps.apple.com/app/silexnib/id6839505185)（掲載名 **SilexNib**・インストール後は **Silex** として表示・OS 標準 UIKit / Metal / PDFKit のみ使用）
 - **Android（`arm64-v8a`・署名済み APK `9.4 MB`）**：[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest) から `Silex-<ver>-android-arm64.apk` を取得（純ネイティブ Kotlin + OpenGL ES 3.0 + C++20・S Pen 手書き・Niagara 日記インデックス・ギャラリー＆レイヤー・QR 同期対応）
 - **macOS Homebrew（Apple Silicon・macOS 14+）**：`brew install --cask keithxc/tap/silex`（公証済み `Silex.app` と `silex` / `silex-syncd` CLI を一括導入）
 - **macOS / Linux / Windows（x86_64）**：[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest) から自己完結パッケージを配布：macOS `.dmg`（`61 MB`）/ `.zip`（`45 MB`）、Windows 10/11 ユーザーインストーラ `.exe`（`21 MB`・UAC 不要）/ ポータブル `.zip`（`28 MB`・ConPTY CLI & ファイアウォール 1 クリック許可対応）、Linux 汎用自己完結 `.AppImage`（`98 MB`・`sharun` 私有 glibc 同梱で Ubuntu 18.04 / 22.04+ 対応）、および `glibc >= 2.39` 向け `.flatpak`（`31 MB`）/ `.tar.gz`・`.pkg.tar.zst`（`43 MB`）/ `.deb`・`.rpm`（`45 MB`）

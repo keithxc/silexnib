@@ -29,7 +29,7 @@
 
   <!-- Header -->
   <text x="40" y="46" class="kicker">REAL-WORLD BENCHMARK · PURE C++20 NATIVE VS ELECTRON</text>
-  <text x="40" y="74" class="h1">SilexNib 1.0 vs Obsidian 1.13.7 on a Real 2,383-File Vault</text>
+  <text x="40" y="74" class="h1">Silex 1.0 vs Obsidian 1.13.7 on a Real 2,383-File Vault</text>
   <text x="40" y="96" class="subtitle">Same 1.88 GB local vault (1,134 Markdown · 480 EPUB · 112 PDF · 394 images · 3 .snb notebooks) · Measured idle after full load</text>
   <line x1="40" y1="112" x2="1080" y2="112" stroke="#ECE8E0" stroke-width="1"/>
 
@@ -52,7 +52,7 @@
     <text x="486" y="0" text-anchor="middle" class="badge-green">5.1× lower</text>
 
     <!-- Silex bar -->
-    <text x="0" y="23" class="bar-tag-silex">SilexNib</text>
+    <text x="0" y="23" class="bar-tag-silex">Silex</text>
     <rect x="68" y="11" width="340" height="14" rx="4" fill="#EFECE6"/>
     <rect x="68" y="11" width="66" height="14" rx="4" fill="#2B5B84"/>
     <text x="418" y="23" class="val-silex">203 MB</text>
@@ -69,7 +69,7 @@
     <text x="486" y="0" text-anchor="middle" class="badge-green">3.8× lower</text>
 
     <!-- Silex bar -->
-    <text x="0" y="23" class="bar-tag-silex">SilexNib</text>
+    <text x="0" y="23" class="bar-tag-silex">Silex</text>
     <rect x="68" y="11" width="340" height="14" rx="4" fill="#EFECE6"/>
     <rect x="68" y="11" width="90" height="14" rx="4" fill="#2B5B84"/>
     <text x="418" y="23" class="val-silex">165 MB</text>
@@ -86,7 +86,7 @@
     <text x="486" y="0" text-anchor="middle" class="badge-green">3.0× lower</text>
 
     <!-- Silex bar -->
-    <text x="0" y="23" class="bar-tag-silex">SilexNib</text>
+    <text x="0" y="23" class="bar-tag-silex">Silex</text>
     <rect x="68" y="11" width="340" height="14" rx="4" fill="#EFECE6"/>
     <rect x="68" y="11" width="113" height="14" rx="4" fill="#2B5B84"/>
     <text x="418" y="23" class="val-silex">147 MB</text>
@@ -103,7 +103,7 @@
     <text x="486" y="0" text-anchor="middle" class="badge-green">7× fewer</text>
 
     <!-- Silex bar -->
-    <text x="0" y="23" class="bar-tag-silex">SilexNib</text>
+    <text x="0" y="23" class="bar-tag-silex">Silex</text>
     <rect x="68" y="11" width="340" height="14" rx="4" fill="#EFECE6"/>
     <rect x="68" y="11" width="49" height="14" rx="4" fill="#2B5B84"/>
     <text x="418" y="23" class="val-silex">1 proc</text>
@@ -120,7 +120,7 @@
     <text x="486" y="0" text-anchor="middle" class="badge-green">7.6× fewer</text>
 
     <!-- Silex bar -->
-    <text x="0" y="23" class="bar-tag-silex">SilexNib</text>
+    <text x="0" y="23" class="bar-tag-silex">Silex</text>
     <rect x="68" y="11" width="340" height="14" rx="4" fill="#EFECE6"/>
     <rect x="68" y="11" width="45" height="14" rx="4" fill="#2B5B84"/>
     <text x="418" y="23" class="val-silex">17 / 40</text>
@@ -137,7 +137,7 @@
     <text x="486" y="0" text-anchor="middle" class="badge-green">3.1× smaller</text>
 
     <!-- Silex bar: 110 MB full self-contained (32% of 341 MB) with darker 7.5 MB app core -->
-    <text x="0" y="23" class="bar-tag-silex">SilexNib</text>
+    <text x="0" y="23" class="bar-tag-silex">Silex</text>
     <rect x="68" y="11" width="340" height="14" rx="4" fill="#EFECE6"/>
     <rect x="68" y="11" width="110" height="14" rx="4" fill="#8BB2D1"/>
     <rect x="68" y="11" width="10" height="14" rx="4" fill="#2B5B84"/>

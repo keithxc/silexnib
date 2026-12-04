@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="../docs/assets/silexnib.svg" width="84" height="84" alt="SilexNib Logo" />
+  <img src="../docs/assets/silexnib.svg" width="84" height="84" alt="Silex Logo" />
 </p>
 
-<h1 align="center">SilexNib</h1>
+<h1 align="center">Silex</h1>
 
 <p align="center">
   <strong>Offline-Markdown, seitenbasierte Handschrift-Notizbücher & serverlose Synchronisierung — komplett gratis.</strong>
@@ -19,7 +19,7 @@
 <p align="center">
   <a href="https://keithxc.github.io/silexnib/"><strong>Webseite &amp; Download-Hub</strong></a> ·
   <a href="https://github.com/keithxc/silexnib/releases">Releases</a> ·
-  <a href="https://apps.apple.com/developer/id6810277149">App Store</a> ·
+  <a href="https://apps.apple.com/app/silexnib/id6839505185">App Store (SilexNib)</a> ·
   <a href="../spec/FORMAT.md">Offenes Handschrift-Format (ILP1 / .snb)</a> ·
   <a href="https://keithxc.github.io/silexnib/privacy.html">Datenschutz</a> ·
   <a href="https://keithxc.github.io/silexnib/support.html">Support</a>
@@ -27,7 +27,7 @@
 
 <p align="center">
   <a href="https://keithxc.github.io/silexnib/">
-    <img src="../docs/assets/hero-ecosystem.png" width="100%" alt="SilexNib auf Desktop, iPad Pro und iPhone 17 Pro" />
+    <img src="../docs/assets/hero-ecosystem.png" width="100%" alt="Silex auf Desktop, iPad Pro und iPhone 17 Pro" />
   </a>
 </p>
 
@@ -35,9 +35,9 @@
 
 ## Überblick
 
-**SilexNib** ist eine **100 % native**, offline-orientierte Wissensdatenbank und Handschrift-Notizbuch-App für **macOS, Linux, iPadOS und iOS**.
+**Silex** ist eine **100 % native**, offline-orientierte Wissensdatenbank und Handschrift-Notizbuch-App für **macOS, Linux, Windows, Android, iPadOS und iOS**.
 
-- **Kein Electron, kein WebView, keine JS-Laufzeit**: Kompilierter C++20-Kern, Qt 6 Widgets (Desktop) sowie UIKit + Metal + PDFKit + Network.framework (iPad & iPhone).
+- **Kein Electron, kein WebView, keine JS-Laufzeit**: Kompilierter C++20-Kern, Qt 6 Widgets (macOS / Linux / Windows), Kotlin + OpenGL ES 3.0 (Android) sowie UIKit + Metal + PDFKit + Network.framework (iPad & iPhone).
 - **Dauerhaft kostenlos**: Keine Abos, keine Werbung, kein Konto, keine Telemetrie.
 - **Volle Datenhoheit**: Reines UTF-8-Markdown (`.md`), portable Anhangsordner (`./<Notiz>.assets/`), Klartext/Code, PDFs und **offen dokumentierte Handschrift-Formate (`ILP1` & `*.snb/`)**.
 
@@ -47,10 +47,10 @@
 ## Praxis-Benchmark · Multi-Plattform mTLS-1.3-Sync · Einblicke
 
 <p align="center">
-  <img src="../docs/assets/benchmark-obsidian-vs-silex.svg" width="100%" alt="SilexNib vs Obsidian Benchmark" />
+  <img src="../docs/assets/benchmark-obsidian-vs-silex.svg" width="100%" alt="Silex vs Obsidian Benchmark" />
 </p>
 <p align="center">
-  <img src="../docs/assets/architecture-sync-mesh.svg" width="100%" alt="4-Platform Zero-Server mTLS 1.3 Sync" />
+  <img src="../docs/assets/architecture-sync-mesh.svg" width="100%" alt="6-Platform Zero-Server mTLS 1.3 Sync" />
 </p>
 <p align="center">
   <img src="../docs/assets/desktop-daily-note.png" width="48%" alt="Daily Notes" />&nbsp;
@@ -70,11 +70,11 @@
 
 - **Native Live-Vorschau & Tagesnotizen**: GFM-Tabellen, Callouts, Syntax-Highlighting für 26+ Sprachen, `[[Wikilinks]]` mit automatischer Link-Aktualisierung beim Umbenennen.
 - **Seitenbasierte Handschrift-Notizbücher (`*.snb/` + `ILP1`)**: Feste Papierformate (A5 / B5 / A4 / iPad 3:4). Auf dem iPad ereignisgesteuertes Metal-Rendering (~0 % Leerlauf-CPU) mit Apple Pencil; auf dem iPhone schreibgeschützte Ansicht & Export als Vektor-PDF oder Xournal++ (`.xopp`).
-- **Serverlose mTLS-1.3-Synchronisierung (LAN / Tailscale)**: Einmal-QR-Code-Kopplung mit Zertifikats-Fingerabdruck-Pinning. iPad/iPhone nutzen automatisch den privaten App-Speicher, PC nutzt standardmäßig `~/silexnib/<Tresor>` inklusive Tresor-Umzug, Hintergrund-Synchronisierungsschalter (nach Kopplung automatisch aktiv, manuell oder deklarativ via Nix steuerbar) und Schutz vor Massenlöschung.
+- **Serverlose mTLS-1.3-Synchronisierung (LAN / Tailscale)**: Einmal-QR-Code-Kopplung mit Zertifikats-Fingerabdruck-Pinning. iPad/iPhone nutzen automatisch den privaten App-Speicher, PC nutzt standardmäßig `~/silex/<Tresor>` inklusive Tresor-Umzug, Hintergrund-Synchronisierungsschalter (nach Kopplung automatisch aktiv, manuell oder deklarativ via Nix steuerbar) und Schutz vor Massenlöschung.
 
 ## Offenes Handschrift-Protokoll — Kompatibilität willkommen
 
-Die SilexNib-Anwendung ist kostenlos nutzbar (Quellcode proprietär), während **die Dateiformate `ILP1` und `*.snb/` vollständig offen unter [CC0 1.0 Public Domain](../LICENSE-SPEC) stehen**:
+Die Silex-Anwendung ist kostenlos nutzbar (Quellcode proprietär), während **die Dateiformate `ILP1` und `*.snb/` vollständig offen unter [CC0 1.0 Public Domain](../LICENSE-SPEC) stehen**:
 
 - Spezifikation (v1.1): [`spec/FORMAT.md`](../spec/FORMAT.md) · JSON-Schema: [`spec/notebook.schema.json`](../spec/notebook.schema.json)
 - Single-Header-C99-Codecs & CRDT-Merger (`stb`-Stil, ohne Abhängigkeiten): [`spec/ilp1.h`](../spec/ilp1.h) · [`spec/snb.h`](../spec/snb.h)
@@ -85,7 +85,7 @@ Andere Apps und Konverter sind herzlich eingeladen, `ILP1` und `*.snb/` zu unter
 ## Downloads, Homebrew & Nix-Binärinstallation
 
 - **Headless-SSH-Terminal-Viewer (`silex -cli`)**: Ohne GUI, strikt schreibgeschützt, mit Mausklick & Drag-to-Copy (OSC 52), Retro-Steuerkreuz, Bücher-Ordnern & EPUB-TOC, Zweischicht-Grafik und 5-Sprachen-Handbuch ([`spec/CLI.md`](../spec/CLI.md))
-- **iPad / iPhone (`3,8 MB` im App Store)**: [Apple App Store](https://apps.apple.com/developer/id6810277149) (**SilexNib**, nutzt direkt UIKit / Metal / PDFKit ohne gebündelte Runtime)
+- **iPad / iPhone (`3,8 MB` im App Store)**: [Apple App Store](https://apps.apple.com/app/silexnib/id6839505185) (im Store als **SilexNib** gelistet; installiert als **Silex**, nutzt direkt UIKit / Metal / PDFKit ohne gebündelte Runtime)
 - **Android (`arm64-v8a`, signierte APK `9,4 MB`)**: `Silex-<ver>-android-arm64.apk` über [GitHub Releases](https://github.com/keithxc/silexnib/releases/latest) (natives Kotlin + OpenGL ES 3.0 + C++20 mit S-Pen-Handschrift, Niagara-Tagebuch-Index, Galerie/Ebenen und QR-mTLS-1.3-Sync ab Android 8.0)
 - **macOS Homebrew (Apple Silicon · macOS 14+)**: `brew install --cask keithxc/tap/silex` (installiert notarisierte `Silex.app` samt `silex` / `silex-syncd` CLI)
 - **macOS / Linux / Windows (x86_64)**: Eigenständige Offline-Pakete über [GitHub Releases](https://github.com/keithxc/silexnib/releases/latest): macOS `.dmg` (`61 MB`) / `.zip` (`45 MB`), Windows 10/11 Benutzer-Setup `.exe` (`21 MB`, ohne Admin-Zwang) / Portable `.zip` (`28 MB`, inkl. ConPTY-CLI & Ein-Klick-Firewall-Freigabe), universelles eigenständiges `.AppImage` (`98 MB` inkl. privater glibc via `sharun` — läuft ab Ubuntu 18.04 / 22.04+) sowie für `glibc >= 2.39` `.flatpak` (`31 MB`) / `.tar.gz` & `.pkg.tar.zst` (`43 MB`) / `.deb` & `.rpm` (`45 MB`)

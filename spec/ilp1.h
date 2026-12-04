@@ -1,5 +1,5 @@
 /*
- * ilp1.h — Single-header pure C99 codec & CRDT merger for the open SilexNib ILP1 (*.ilp) format.
+ * ilp1.h — Single-header pure C99 codec & CRDT merger for the open Silex ILP1 (*.ilp) format.
  *
  * License: CC0 1.0 Universal (Public Domain) — free to copy, embed, modify, and use
  *          in any open-source or commercial application with zero restrictions.

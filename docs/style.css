@@ -1,4 +1,4 @@
-/* SilexNib — Pure-Native Editorial Design System
+/* Silex — Pure-Native Editorial Design System
  * Follows modern-web-guidance: color-scheme + light-dark(), @starting-style top-layer
  * transitions, pure-CSS modal scroll containment, scroll-driven reveals,
  * content-visibility: auto, container-query responsive tables, and WAI-ARIA tabs.
@@ -1402,8 +1402,8 @@ table.bench-table tbody tr:last-child td { border-bottom: 0; }
     color: var(--muted);
     text-align: left;
   }
-  table.bench-table tbody td:nth-child(2)::before { content: var(--col-2, "SilexNib GUI"); }
-  table.bench-table tbody td:nth-child(3)::before { content: var(--col-3, "SilexNib BG"); }
+  table.bench-table tbody td:nth-child(2)::before { content: var(--col-2, "Silex GUI"); }
+  table.bench-table tbody td:nth-child(3)::before { content: var(--col-3, "Silex BG"); }
   table.bench-table tbody td:nth-child(4)::before { content: var(--col-4, "Obsidian"); }
   table.bench-table tbody td:nth-child(5)::before { content: var(--col-5, "Gain"); }
 }

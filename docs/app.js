@@ -1,4 +1,4 @@
-/* SilexNib GitHub Pages — Interactive Controller
+/* Silex GitHub Pages — Interactive Controller
  * - Strict 5-language i18n (en, zh-TW, ja, ko, de — never zh-CN)
  * - 2-state OS-reverting color-scheme toggle synchronized across tabs
  * - Accessible WAI-ARIA tablists (with beforematch find-in-page activation)
@@ -69,8 +69,8 @@
       "media.zoom": "Zoom",
       "hero.badge": "Pure Native C++20 & Metal · Zero Electron · Free Forever",
       "hero.title": "Notes, Books & Handwriting — Pure Native, Zero Cloud.",
-      "hero.lead": "SilexNib unites fast Live Preview Markdown, year-archived Daily Notes, a pure-native EPUB 2/3 & PDF library, physical Apple Pencil notebooks, headless SSH CLI, and zero-server mTLS 1.3 sync across macOS, Linux, Windows, iPad, and iPhone.",
-      "hero.ctaDownload": "Download SilexNib",
+      "hero.lead": "Silex unites fast Live Preview Markdown, year-archived Daily Notes, a pure-native EPUB 2/3 & PDF library, physical Apple Pencil & S Pen notebooks, headless SSH CLI, and zero-server mTLS 1.3 sync across macOS, Linux, Windows, Android, iPad, and iPhone.",
+      "hero.ctaDownload": "Download Silex",
       "hero.ctaFormat": "Open ILP1 / .snb Format",
       "hero.ctaGithub": "GitHub",
       "m1.label": "Lower RAM vs Electron",
@@ -92,7 +92,7 @@
       "f1.desc": "Write in crisp pure-native Live Preview with GFM tables, callouts, wikilinks, and Tasks Rollup — and sketch freely right below your journal in a sibling .snb notebook.",
       "f1.b1": "Hardcoded 00_journal/YYYY/YYYY-MM-DD.md with optional template expansion & single-click calendar stepping",
       "f1.b2": "Portable ./<note>.assets/ bundles automatically follow renames & moves with zero broken links",
-      "f1.b3": "Sibling <note>.snb sketches render borderlessly below Markdown on macOS, Linux, iPad & iPhone",
+      "f1.b3": "Sibling <note>.snb sketches render borderlessly below Markdown on macOS, Linux, Windows, Android, iPad & iPhone",
       "f1.b4": "Native syntax highlighting for 26+ programming languages & instant 2.76 ms full-text search",
       "f2.title": "Instant Offline Bookshelf & ISO 32000-1 PDF Editor",
       "f2.desc": "A zero-WebView EPUB 2/3 engine in C++20 + TextKit 2 / Qt opens books in 0.31 ms alongside first-class native PDF annotations saved directly inside the standard PDF.",
@@ -107,7 +107,7 @@
       "f3.b3": "One-click export to multi-page vector PDF (.pdf) and Xournal++ (.xopp)",
       "f3.b4": "Open CC0 1.0 Public Domain binary format (ilp1.h, snb.h, Python CLI) for lifelong portability",
       "f4.title": "Direct LAN & Tailscale Sync — Zero Servers, Zero Accounts",
-      "f4.desc": "Pair macOS, Linux, iPad, and iPhone by scanning a one-time QR code with SHA-256 certificate pinning. Changes propagate across your private mesh in under 400 ms.",
+      "f4.desc": "Pair macOS, Linux, Windows, Android, iPad, and iPhone by scanning a one-time QR code with SHA-256 certificate pinning. Changes propagate across your private mesh in under 400 ms.",
       "f4.b1": "Mutual TLS 1.3 (TLS_AES_256_GCM_SHA384) directly between your own devices — never touches a cloud relay",
       "f4.b2": "Monotonic CRDT merging for .ilp pages and notebook.json prevents overwrites on concurrent Apple Pencil edits",
       "f4.b3": "100% pure vaults with zero .silex/ hidden directories — safe for Git, rsync, or Syncthing",
@@ -154,10 +154,10 @@
       "plat.lead": "Zero cross-platform web wrappers. Every platform renders with its native UI toolkit while sharing one verified C++20 engine.",
       "spec.kicker": "Open Standard · CC0 1.0 Public Domain",
       "spec.title": "Your Handwriting Is Never Locked In.",
-      "spec.lead": "While SilexNib's compiled binaries are freeware, the ILP1 page format and *.snb/ notebook container are dedicated to the Public Domain with single-header C99 SDKs and a zero-dependency Python CLI.",
+      "spec.lead": "While Silex's compiled binaries are freeware, the ILP1 page format and *.snb/ notebook container are dedicated to the Public Domain with single-header C99 SDKs and a zero-dependency Python CLI.",
       "dl.kicker": "100% Free Forever · Zero Accounts",
-      "dl.title": "Download SilexNib",
-      "dl.lead": "Pick your platform below. Desktop releases ship Homebrew Cask & signed Apple Silicon macOS packages, 6 Linux formats, native Windows 10/11 installers, and a zero-compile Nix Flake.",
+      "dl.title": "Download Silex",
+      "dl.lead": "Pick your platform below. Releases ship Homebrew Cask & signed Apple Silicon macOS packages, 6 Linux formats, native Windows 10/11 installers, a signed Android APK, a zero-compile Nix Flake, and the universal iPad & iPhone app.",
       "dl.tabMac": "macOS",
       "dl.tabLinux": "Linux",
       "dl.tabWin": "Windows",
@@ -167,7 +167,7 @@
       "dl.releasesBtn": "Browse All GitHub Releases",
       "dl.copy": "Copy",
       "dl.copied": "Copied",
-      "footer.copy": "© 2026 SilexNib · Pure Native, Offline-First, Free Forever."
+      "footer.copy": "© 2026 Silex · Pure Native, Offline-First, Free Forever."
     },
     "zh-TW": {
       "nav.features": "核心功能",
@@ -184,8 +184,8 @@
       "media.zoom": "放大檢視",
       "hero.badge": "純原生 C++20 與 Metal · 零 Electron · 永久免費",
       "hero.title": "本地筆記、書籍閱讀與實體手寫 — 純原生，無雲端。",
-      "hero.lead": "SilexNib 整合高速即時預覽 Markdown、按年歸檔每日日記、純原生 EPUB 2/3 與 PDF 書架、Apple Pencil 實體分頁手寫筆記本、無頭 SSH 終端機檢視，以及涵蓋 macOS、Linux、Windows、iPad 與 iPhone 的零伺服器 mTLS 1.3 跨裝置同步。",
-      "hero.ctaDownload": "下載 SilexNib",
+      "hero.lead": "Silex 整合高速即時預覽 Markdown、按年歸檔每日日記、純原生 EPUB 2/3 與 PDF 書架、Apple Pencil 與 S Pen 實體分頁手寫筆記本、無頭 SSH 終端機檢視，以及涵蓋 macOS、Linux、Windows、Android、iPad 與 iPhone 的零伺服器 mTLS 1.3 跨裝置同步。",
+      "hero.ctaDownload": "下載 Silex",
       "hero.ctaFormat": "開放手寫規範（ILP1 / .snb）",
       "hero.ctaGithub": "GitHub",
       "m1.label": "記憶體更低（對比 Electron）",
@@ -207,7 +207,7 @@
       "f1.desc": "以純原生即時預覽流暢書寫 GFM 表格、Callout、雙向連結與待辦彙總，並在日記下方直接檢視同名 .snb 手寫草圖。",
       "f1.b1": "標準 00_journal/YYYY/YYYY-MM-DD.md 按年歸檔，支援範本展開與單鍵日期步進",
       "f1.b2": "可攜式 ./<筆記名>.assets/ 附件資料夾隨更名與搬移自動同步更新連結",
-      "f1.b3": "同名 <筆記名>.snb 草圖於 macOS、Linux、iPad、iPhone 筆記正文下方無邊框呈現",
+      "f1.b3": "同名 <筆記名>.snb 草圖於 macOS、Linux、Windows、Android、iPad、iPhone 筆記正文下方無邊框呈現",
       "f1.b4": "原生支援 26+ 種程式語言語法高亮與 2.76 ms 全庫全文搜尋",
       "f2.title": "離線書架與標準 ISO 32000-1 PDF 編輯器",
       "f2.desc": "零 WebView 的 C++20 + TextKit 2 / Qt 原生 EPUB 2/3 引擎僅需 0.31 ms 開書，並提供零隱藏附檔的原生 PDF 標註與頁面整理。",
@@ -222,7 +222,7 @@
       "f3.b3": "一鍵匯出多頁向量 PDF（.pdf）與 Xournal++（.xopp）",
       "f3.b4": "以 CC0 1.0 公眾領域完全公開 ILP1 / *.snb/ 格式，附單標頭 C99 函式庫與 Python 工具",
       "f4.title": "區網與 Tailscale 直連同步 — 零伺服器、零帳號",
-      "f4.desc": "掃描一次性 QR 碼並核對 SHA-256 證書指紋即可串聯 macOS、Linux、iPad 與 iPhone，多裝置筆跡與筆記 400 ms 內即時收斂。",
+      "f4.desc": "掃描一次性 QR 碼並核對 SHA-256 證書指紋即可串聯 macOS、Linux、Windows、Android、iPad 與 iPhone，多裝置筆跡與筆記 400 ms 內即時收斂。",
       "f4.b1": "裝置間以雙向 mTLS 1.3（TLS_AES_256_GCM_SHA384）點對點直連，絕不經過任何雲端中繼",
       "f4.b2": ".ilp 與 notebook.json 採單調 CRDT 無損合併，多裝置同時手寫絕不覆蓋遺失",
       "f4.b3": "知識庫目錄 100% 純淨無 .silex/ 隱藏設定檔，可放心搭配 Git、rsync 或 Syncthing",
@@ -269,10 +269,10 @@
       "plat.lead": "絕不使用跨平台網頁外殼。各系統皆採用原生介面框架，底層共用同一套經過完整測試的 C++20 核心。",
       "spec.kicker": "開放標準 · CC0 1.0 公眾領域",
       "spec.title": "您的手寫筆記永不被綁定。",
-      "spec.lead": "SilexNib 執行檔永久免費提供，底層 ILP1 頁面格式與 *.snb/ 筆記本規範更以 CC0 1.0 完全公開，附帶零相依 C99 單標頭 SDK 與 Python CLI，歡迎所有筆記軟體互通相容。",
+      "spec.lead": "Silex 執行檔永久免費提供，底層 ILP1 頁面格式與 *.snb/ 筆記本規範更以 CC0 1.0 完全公開，附帶零相依 C99 單標頭 SDK 與 Python CLI，歡迎所有筆記軟體互通相容。",
       "dl.kicker": "永久免費 · 無需帳號",
-      "dl.title": "下載 SilexNib",
-      "dl.lead": "選擇您的平台。桌面版提供 macOS Homebrew Cask 與 Apple Silicon 公證套件、6 種 Linux 原生格式、原生 Windows 10/11 安裝包與免編譯 Nix Flake。",
+      "dl.title": "下載 Silex",
+      "dl.lead": "選擇您的平台。提供 macOS Homebrew Cask 與 Apple Silicon 公證套件、6 種 Linux 原生格式、原生 Windows 10/11 安裝包、Android 正式簽章 APK、免編譯 Nix Flake 與 iPad / iPhone 通用版（App Store 上架名 SilexNib）。",
       "dl.tabMac": "macOS",
       "dl.tabLinux": "Linux",
       "dl.tabWin": "Windows",
@@ -282,7 +282,7 @@
       "dl.releasesBtn": "前往 GitHub Releases 查看全部版本",
       "dl.copy": "複製",
       "dl.copied": "已複製",
-      "footer.copy": "© 2026 SilexNib · 純原生、離線優先、永久免費。"
+      "footer.copy": "© 2026 Silex · 純原生、離線優先、永久免費。"
     },
     ja: {
       "nav.features": "機能",
@@ -299,8 +299,8 @@
       "media.zoom": "拡大",
       "hero.badge": "ピュアネイティブ C++20 & Metal · Zero Electron · 完全無料",
       "hero.title": "ノート・電子書籍・手書きを、クラウドなしの純ネイティブで。",
-      "hero.lead": "SilexNib は高速ライブプレビュー Markdown、年別デイリーノート、ネイティブ EPUB 2/3 & PDF リーダー、Apple Pencil ページ手書きノート、ヘッドレス SSH CLI、サーバー不要の mTLS 1.3 同期を macOS・Linux・Windows・iPad・iPhone で統合します。",
-      "hero.ctaDownload": "SilexNib をダウンロード",
+      "hero.lead": "Silex は高速ライブプレビュー Markdown、年別デイリーノート、ネイティブ EPUB 2/3 & PDF リーダー、Apple Pencil & S Pen ページ手書きノート、ヘッドレス SSH CLI、サーバー不要の mTLS 1.3 同期を macOS・Linux・Windows・Android・iPad・iPhone で統合します。",
+      "hero.ctaDownload": "Silex をダウンロード",
       "hero.ctaFormat": "オープン仕様 (ILP1 / .snb)",
       "hero.ctaGithub": "GitHub",
       "m1.label": "Electron 比でメモリ削減",
@@ -322,7 +322,7 @@
       "f1.desc": "GFM テーブル、コールアウト、Wiki リンクを備えた純ネイティブ Markdown の直下に、同名 .snb スケッチを枠なしで表示します。",
       "f1.b1": "00_journal/YYYY/YYYY-MM-DD.md 自動整理、テンプレート展開・日付ステッパー対応",
       "f1.b2": "./<note>.assets/ が名前変更や移動に自動追従しリンク切れを防止",
-      "f1.b3": "同名 .snb スケッチを macOS / Linux / iPad / iPhone 全機種でノート直下に表示",
+      "f1.b3": "同名 .snb スケッチを macOS / Linux / Windows / Android / iPad / iPhone 全機種でノート直下に表示",
       "f1.b4": "26 言語以上の構文ハイライトと 2.76 ms の全文検索",
       "f2.title": "WebView 不使用の本棚 & ISO 32000-1 PDF 編集",
       "f2.desc": "C++20 + TextKit 2 / Qt 製 EPUB 2/3 エンジンは 0.31 ms で書籍を開き、標準 PDF へ直接保存する本格注釈機能を備えます。",
@@ -386,8 +386,8 @@
       "spec.title": "手書きデータを永遠にロックインしない。",
       "spec.lead": "ILP1 ページ形式と *.snb/ コンテナは CC0 1.0 で完全公開。単一ヘッダ C99 SDK と Python CLI を同梱しています。",
       "dl.kicker": "完全無料 · アカウント不要",
-      "dl.title": "SilexNib をダウンロード",
-      "dl.lead": "お使いのプラットフォームを選択してください。macOS（Homebrew Cask / DMG / ZIP）、6 種の Linux パッケージ、Windows 10/11、Nix Flake、App Store をサポート。",
+      "dl.title": "Silex をダウンロード",
+      "dl.lead": "お使いのプラットフォームを選択してください。macOS（Homebrew Cask / DMG / ZIP）、6 種の Linux パッケージ、Windows 10/11、Android APK、Nix Flake、App Store（掲載名：SilexNib）をサポート。",
       "dl.tabMac": "macOS",
       "dl.tabLinux": "Linux",
       "dl.tabWin": "Windows",
@@ -397,7 +397,7 @@
       "dl.releasesBtn": "GitHub Releases ですべての版を見る",
       "dl.copy": "コピー",
       "dl.copied": "コピー済み",
-      "footer.copy": "© 2026 SilexNib · ピュアネイティブ・オフライン優先・完全無料。"
+      "footer.copy": "© 2026 Silex · ピュアネイティブ・オフライン優先・完全無料。"
     },
     ko: {
       "nav.features": "주요 기능",
@@ -414,8 +414,8 @@
       "media.zoom": "확대",
       "hero.badge": "순수 네이티브 C++20 & Metal · Zero Electron · 평생 무료",
       "hero.title": "노트, 전자책, 필기를 클라우드 없는 순수 네이티브로.",
-      "hero.lead": "SilexNib는 빠른 라이브 프리뷰 Markdown, 연도별 데일리 노트, 네이티브 EPUB 2/3 & PDF 서재, 페이지 단위 Apple Pencil 필기 노트, 헤드리스 SSH CLI, 서버 없는 mTLS 1.3 동기화를 macOS·Linux·Windows·iPad·iPhone에 통합했습니다.",
-      "hero.ctaDownload": "SilexNib 다운로드",
+      "hero.lead": "Silex는 빠른 라이브 프리뷰 Markdown, 연도별 데일리 노트, 네이티브 EPUB 2/3 & PDF 서재, 페이지 단위 Apple Pencil & S Pen 필기 노트, 헤드리스 SSH CLI, 서버 없는 mTLS 1.3 동기화를 macOS·Linux·Windows·Android·iPad·iPhone에 통합했습니다.",
+      "hero.ctaDownload": "Silex 다운로드",
       "hero.ctaFormat": "오픈 규격 (ILP1 / .snb)",
       "hero.ctaGithub": "GitHub",
       "m1.label": "Electron 대비 낮은 메모리",
@@ -437,7 +437,7 @@
       "f1.desc": "GFM 표, 콜아웃, 위키링크를 네이티브로 편집하면서 노트 바로 아래에 동반 .snb 스케치를 자연스럽게 표시합니다.",
       "f1.b1": "00_journal/YYYY/YYYY-MM-DD.md 자동 정리, 템플릿 전개 및 원클릭 날짜 이동",
       "f1.b2": "휴대용 ./<note>.assets/ 번들이 파일 이름 변경·이동 시 링크를 자동 갱신",
-      "f1.b3": "동반 .snb 스케치를 macOS·Linux·iPad·iPhone 전 기기에서 Markdown 아래에 표시",
+      "f1.b3": "동반 .snb 스케치를 macOS·Linux·Windows·Android·iPad·iPhone 전 기기에서 Markdown 아래에 표시",
       "f1.b4": "26개 이상 언어 구문 강조와 2.76 ms 전체 전문 검색",
       "f2.title": "WebView 없는 오프라인 서재 & ISO 32000-1 PDF 편집",
       "f2.desc": "C++20 + TextKit 2 / Qt 네이티브 EPUB 2/3 엔진으로 0.31 ms 만에 책을 열고, 사이드카 없이 표준 PDF 주석을 저장합니다.",
@@ -501,8 +501,8 @@
       "spec.title": "당신의 필기 데이터는 절대 종속되지 않습니다.",
       "spec.lead": "ILP1 페이지 규격과 *.snb/ 컨테이너는 단일 헤더 C99 SDK 및 Python CLI와 함께 CC0 1.0으로 공개되어 있습니다.",
       "dl.kicker": "평생 무료 · 계정 불필요",
-      "dl.title": "SilexNib 다운로드",
-      "dl.lead": "플랫폼을 선택하세요. Apple Silicon macOS(Homebrew Cask / DMG / ZIP), 6종 Linux 네이티브 패키지, Windows 10/11, Nix Flake 및 App Store를 지원합니다.",
+      "dl.title": "Silex 다운로드",
+      "dl.lead": "플랫폼을 선택하세요. Apple Silicon macOS(Homebrew Cask / DMG / ZIP), 6종 Linux 네이티브 패키지, Windows 10/11, Android APK, Nix Flake 및 App Store(등록명: SilexNib)를 지원합니다.",
       "dl.tabMac": "macOS",
       "dl.tabLinux": "Linux",
       "dl.tabWin": "Windows",
@@ -512,7 +512,7 @@
       "dl.releasesBtn": "GitHub Releases 전체 보기",
       "dl.copy": "복사",
       "dl.copied": "복사됨",
-      "footer.copy": "© 2026 SilexNib · 순수 네이티브, 오프라인 우선, 평생 무료."
+      "footer.copy": "© 2026 Silex · 순수 네이티브, 오프라인 우선, 평생 무료."
     },
     de: {
       "nav.features": "Funktionen",
@@ -529,8 +529,8 @@
       "media.zoom": "Zoom",
       "hero.badge": "100 % Nativ C++20 & Metal · Ohne Electron · Dauerhaft Gratis",
       "hero.title": "Notizen, Bücher & Handschrift — Nativ, ohne Cloud.",
-      "hero.lead": "SilexNib vereint blitzschnelles Live-Preview-Markdown, jahresarchivierte Tagesnotizen, eine native EPUB-2/3- & PDF-Bibliothek, seitenbasierte Apple-Pencil-Notizbücher, Headless-SSH-CLI und serverlose mTLS-1.3-Synchronisierung für macOS, Linux, Windows, iPad und iPhone.",
-      "hero.ctaDownload": "SilexNib herunterladen",
+      "hero.lead": "Silex vereint blitzschnelles Live-Preview-Markdown, jahresarchivierte Tagesnotizen, eine native EPUB-2/3- & PDF-Bibliothek, seitenbasierte Apple-Pencil- & S-Pen-Notizbücher, Headless-SSH-CLI und serverlose mTLS-1.3-Synchronisierung für macOS, Linux, Windows, Android, iPad und iPhone.",
+      "hero.ctaDownload": "Silex herunterladen",
       "hero.ctaFormat": "Offenes ILP1 / .snb Format",
       "hero.ctaGithub": "GitHub",
       "m1.label": "Weniger RAM als Electron",
@@ -552,7 +552,7 @@
       "f1.desc": "Schreiben Sie flüssig in nativem Live-Preview-Markdown mit Tabellen, Callouts und Aufgaben — und sehen Sie zugehörige .snb-Skizzen direkt darunter.",
       "f1.b1": "Jahresstruktur 00_journal/YYYY/YYYY-MM-DD.md mit Vorlagen & Kalender-Stepper",
       "f1.b2": "Portable ./<note>.assets/-Ordner aktualisieren Links beim Umbenennen automatisch",
-      "f1.b3": "Zugehörige .snb-Skizzen erscheinen unter Markdown auf macOS, Linux, iPad & iPhone",
+      "f1.b3": "Zugehörige .snb-Skizzen erscheinen unter Markdown auf macOS, Linux, Windows, Android, iPad & iPhone",
       "f1.b4": "Syntax-Highlighting für 26+ Sprachen & 2,76 ms Volltextsuche",
       "f2.title": "Offline-Bücherregal & nativer ISO-32000-1-PDF-Editor",
       "f2.desc": "Eine C++20-EPUB-Engine ohne WebView öffnet Bücher in 0,31 ms; PDF-Anmerkungen werden ohne Sidecars direkt im Standard-PDF gespeichert.",
@@ -567,7 +567,7 @@
       "f3.b3": "Ein-Klick-Export als mehrseitiges Vektor-PDF (.pdf) und Xournal++ (.xopp)",
       "f3.b4": "CC0-1.0-Public-Domain-Format (ilp1.h, snb.h, Python-CLI) für dauerhafte Offenheit",
       "f4.title": "Direkte LAN- & Tailscale-Synchronisierung ohne Server",
-      "f4.desc": "Koppeln Sie macOS, Linux, iPad und iPhone per Einmal-QR-Code mit SHA-256-Pinning — Änderungen konvergieren in unter 400 ms.",
+      "f4.desc": "Koppeln Sie macOS, Linux, Windows, Android, iPad und iPhone per Einmal-QR-Code mit SHA-256-Pinning — Änderungen konvergieren in unter 400 ms.",
       "f4.b1": "Gegenseitiges TLS 1.3 direkt zwischen Ihren Geräten — kein Cloud-Relay",
       "f4.b2": "Monotoner CRDT-Merge für .ilp & notebook.json schützt parallele Handschrift-Striche",
       "f4.b3": "100 % saubere Tresore ohne versteckte .silex/-Ordner — ideal für Git & rsync",
@@ -616,8 +616,8 @@
       "spec.title": "Ihre Handschrift bleibt für immer frei.",
       "spec.lead": "Das ILP1-Seitenformat und *.snb/-Notizbücher sind gemeinfrei (CC0 1.0) inklusive Single-Header-C99-SDKs und Python-CLI.",
       "dl.kicker": "Dauerhaft Gratis · Ohne Konto",
-      "dl.title": "SilexNib herunterladen",
-      "dl.lead": "Wählen Sie Ihre Plattform: Apple-Silicon-macOS (Homebrew Cask / DMG / ZIP), 6 Linux-Paketformate, Windows 10/11, Nix Flake und App Store.",
+      "dl.title": "Silex herunterladen",
+      "dl.lead": "Wählen Sie Ihre Plattform: Apple-Silicon-macOS (Homebrew Cask / DMG / ZIP), 6 Linux-Paketformate, Windows 10/11, Android-APK, Nix Flake und App Store (Eintrag: SilexNib).",
       "dl.tabMac": "macOS",
       "dl.tabLinux": "Linux",
       "dl.tabWin": "Windows",
@@ -627,7 +627,7 @@
       "dl.releasesBtn": "Alle GitHub Releases ansehen",
       "dl.copy": "Kopieren",
       "dl.copied": "Kopiert",
-      "footer.copy": "© 2026 SilexNib · 100 % Nativ, Offline-First, Dauerhaft Gratis."
+      "footer.copy": "© 2026 Silex · 100 % Nativ, Offline-First, Dauerhaft Gratis."
     }
   };
 
@@ -879,7 +879,7 @@
         if (!img) return;
         lbImg.src = img.currentSrc || img.src;
         lbImg.alt = img.alt || "";
-        lbCap.textContent = trigger.getAttribute("data-caption") || img.alt || "SilexNib";
+        lbCap.textContent = trigger.getAttribute("data-caption") || img.alt || "Silex";
         lightbox.removeAttribute("data-closing");
         lightbox.showModal();
       });

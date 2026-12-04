@@ -1,12 +1,12 @@
 # Third-Party Open-Source Licenses
 
-Silex / SilexNib (desktop and mobile) uses the following third-party libraries
+Silex (desktop and mobile) uses the following third-party libraries
 and frameworks. All application-level GPL dependencies have been excluded from
 distributed builds.
 
 ---
 
-## 1. Qt 6 (Desktop: macOS & Linux)
+## 1. Qt 6 (Desktop: macOS, Linux & Windows)
 
 - **Components:** `QtCore`, `QtGui`, `QtWidgets`, `QtNetwork`, `QtImageFormats`,
   and `QtWayland` (Linux)
@@ -25,7 +25,7 @@ distributed builds.
 
 ---
 
-## 2. PDFium (Desktop: Linux)
+## 2. PDFium (Desktop: Linux & Windows)
 
 - **Component:** `libpdfium` (native PDF rendering, outline, and text search)
 - **License:** `Apache-2.0` AND `BSD-3-Clause` AND `MIT`

@@ -1,6 +1,6 @@
 /*
  * snb.h — Single-header pure C99 manifest parser, serializer, validator & CRDT merger
- *         for the open SilexNib Notebook (*.snb/notebook.json) format.
+ *         for the open Silex Notebook (*.snb/notebook.json) format.
  *
  * License: CC0 1.0 Universal (Public Domain) — free to copy, embed, modify, and use
  *          in any open-source or commercial application with zero restrictions.

@@ -78,7 +78,7 @@ static int run_unit_tests(void) {
     tb_in[0].id_high = 20; tb_in[0].id_low = 1; tb_in[0].updated_hlc_ms = 1500;
     tb_in[0].x = 24.0f; tb_in[0].y = 60.0f; tb_in[0].width = 200.0f; tb_in[0].font_size_pt = 15.0f;
     tb_in[0].argb_color = 0xFF262420u;
-    tb_in[0].text = "Hello SilexNib!";
+    tb_in[0].text = "Hello Silex!";
     tb_in[0].text_len = (uint32_t)strlen(tb_in[0].text);
 
     tm_in[0].target_id_high = 99; tm_in[0].target_id_low = 1; tm_in[0].deleted_hlc_ms = 900;
@@ -93,7 +93,7 @@ static int run_unit_tests(void) {
     CHECK(ilp1_decode(raw_a, len_a, &dec) == ILP1_OK);
     CHECK(dec.stroke_count == 2 && dec.strokes[1].flags == ILP1_STROKE_FLAG_HIGHLIGHTER);
     CHECK(dec.strokes[0].points[1].x == 80.0f);
-    CHECK(dec.text_block_count == 1 && strcmp(dec.text_blocks[0].text, "Hello SilexNib!") == 0);
+    CHECK(dec.text_block_count == 1 && strcmp(dec.text_blocks[0].text, "Hello Silex!") == 0);
     CHECK(dec.tombstone_count == 1 && dec.tombstones[0].deleted_hlc_ms == 900);
 
     /* 2. Malformed / truncated / bad-magic input safety */

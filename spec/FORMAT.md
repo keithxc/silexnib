@@ -1,4 +1,4 @@
-# SilexNib Open Handwriting Format Specification (`ILP1` & `*.snb/`)
+# Silex Open Handwriting Format Specification (`ILP1` & `*.snb/`)
 
 **Status**: Stable v1.1 (2026-11-30)  
 **License**: [CC0 1.0 Universal (Public Domain)](../LICENSE-SPEC) — **third-party note-taking, handwriting, and sync apps are warmly welcome to read, write, convert, and interoperate with `ILP1` and `*.snb/` with zero licensing restrictions.**

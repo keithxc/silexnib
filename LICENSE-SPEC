@@ -16,10 +16,10 @@ https://creativecommons.org/publicdomain/zero/1.0/legalcode
 
 ---
 
-Note on SilexNib Application Binaries:
-The SilexNib desktop and mobile applications distributed via GitHub Releases
-and the Apple App Store are free to download and use (zero ads, zero
-subscriptions, zero telemetry), while the application source code remains
-proprietary. The open `ILP1` and `*.snb/` file formats are dedicated under CC0
-so your notes and handwriting remain permanently yours and interoperable across
-any software.
+Note on Silex Application Binaries:
+The Silex desktop and mobile applications distributed via GitHub Releases
+and the Apple App Store (listed as SilexNib on the App Store) are free to
+download and use (zero ads, zero subscriptions, zero telemetry), while the
+application source code remains proprietary. The open `ILP1` and `*.snb/`
+file formats are dedicated under CC0 so your notes and handwriting remain
+permanently yours and interoperable across any software.
