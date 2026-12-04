@@ -70,7 +70,16 @@ distributed builds.
 
 ---
 
-## 7. Platform System Frameworks
+## 7. Lucide Icons (All Platforms)
+
+- **Component:** Canonical 24×24 vector UI icons (`src/core/lucide_icons.*`)
+- **License:** `ISC` (with portions derived from Feather Icons under `MIT`)
+- **Copyright:** Lucide Contributors (ISC); portions copyright (c) 2013–2026 Cole Bemis as part of Feather (MIT)
+- **Website:** https://lucide.dev
+
+---
+
+## 8. Platform System Frameworks
 
 - **macOS:** Apple `AppKit`, `CoreGraphics`, `Foundation`, `PDFKit`, `QuartzCore`
 - **iPadOS / iOS:** Apple `UIKit`, `Metal`, `QuartzCore`, `PDFKit`, `Network`,
