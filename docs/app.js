@@ -71,6 +71,7 @@
       "hero.title": "Notes, Books & Handwriting — Pure Native, Zero Cloud.",
       "hero.lead": "Silex unites fast Live Preview Markdown, year-archived Daily Notes, a pure-native EPUB 2/3 & PDF library, physical Apple Pencil & S Pen notebooks, headless SSH CLI, and zero-server mTLS 1.3 sync across macOS, Linux, Windows, Android, iPad, and iPhone.",
       "hero.ctaDownload": "Download Silex",
+      "hero.ctaAndroidBeta": "Android Beta (Google Play)",
       "hero.ctaFormat": "Open ILP1 / .snb Format",
       "hero.ctaGithub": "GitHub",
       "m1.label": "Lower RAM vs Electron",
@@ -157,7 +158,7 @@
       "spec.lead": "While Silex's compiled binaries are freeware, the ILP1 page format and *.snb/ notebook container are dedicated to the Public Domain with single-header C99 SDKs and a zero-dependency Python CLI.",
       "dl.kicker": "100% Free Forever · Zero Accounts",
       "dl.title": "Download Silex",
-      "dl.lead": "Pick your platform below. Releases ship Homebrew Cask & signed Apple Silicon macOS packages, 6 Linux formats, native Windows 10/11 installers, a signed Android APK, a zero-compile Nix Flake, and the universal iPad & iPhone app.",
+      "dl.lead": "Pick your platform below. Releases ship Homebrew Cask & signed Apple Silicon macOS packages, 6 Linux formats, native Windows 10/11 installers, Android Google Play Closed Testing & signed APK, a zero-compile Nix Flake, and the universal iPad & iPhone app.",
       "dl.tabMac": "macOS",
       "dl.tabLinux": "Linux",
       "dl.tabWin": "Windows",
@@ -186,6 +187,7 @@
       "hero.title": "本地筆記、書籍閱讀與實體手寫 — 純原生，無雲端。",
       "hero.lead": "Silex 整合高速即時預覽 Markdown、按年歸檔每日日記、純原生 EPUB 2/3 與 PDF 書架、Apple Pencil 與 S Pen 實體分頁手寫筆記本、無頭 SSH 終端機檢視，以及涵蓋 macOS、Linux、Windows、Android、iPad 與 iPhone 的零伺服器 mTLS 1.3 跨裝置同步。",
       "hero.ctaDownload": "下載 Silex",
+      "hero.ctaAndroidBeta": "Android 測試版（Google Play）",
       "hero.ctaFormat": "開放手寫規範（ILP1 / .snb）",
       "hero.ctaGithub": "GitHub",
       "m1.label": "記憶體更低（對比 Electron）",
@@ -272,7 +274,7 @@
       "spec.lead": "Silex 執行檔永久免費提供，底層 ILP1 頁面格式與 *.snb/ 筆記本規範更以 CC0 1.0 完全公開，附帶零相依 C99 單標頭 SDK 與 Python CLI，歡迎所有筆記軟體互通相容。",
       "dl.kicker": "永久免費 · 無需帳號",
       "dl.title": "下載 Silex",
-      "dl.lead": "選擇您的平台。提供 macOS Homebrew Cask 與 Apple Silicon 公證套件、6 種 Linux 原生格式、原生 Windows 10/11 安裝包、Android 正式簽章 APK、免編譯 Nix Flake 與 iPad / iPhone 通用版（App Store 上架名 SilexNib）。",
+      "dl.lead": "選擇您的平台。提供 macOS Homebrew Cask 與 Apple Silicon 公證套件、6 種 Linux 原生格式、原生 Windows 10/11 安裝包、Android Google Play 封閉測試與簽章 APK、免編譯 Nix Flake 與 iPad / iPhone 通用版（App Store 上架名 SilexNib）。",
       "dl.tabMac": "macOS",
       "dl.tabLinux": "Linux",
       "dl.tabWin": "Windows",
@@ -301,6 +303,7 @@
       "hero.title": "ノート・電子書籍・手書きを、クラウドなしの純ネイティブで。",
       "hero.lead": "Silex は高速ライブプレビュー Markdown、年別デイリーノート、ネイティブ EPUB 2/3 & PDF リーダー、Apple Pencil & S Pen ページ手書きノート、ヘッドレス SSH CLI、サーバー不要の mTLS 1.3 同期を macOS・Linux・Windows・Android・iPad・iPhone で統合します。",
       "hero.ctaDownload": "Silex をダウンロード",
+      "hero.ctaAndroidBeta": "Android ベータ（Google Play）",
       "hero.ctaFormat": "オープン仕様 (ILP1 / .snb)",
       "hero.ctaGithub": "GitHub",
       "m1.label": "Electron 比でメモリ削減",
@@ -387,7 +390,7 @@
       "spec.lead": "ILP1 ページ形式と *.snb/ コンテナは CC0 1.0 で完全公開。単一ヘッダ C99 SDK と Python CLI を同梱しています。",
       "dl.kicker": "完全無料 · アカウント不要",
       "dl.title": "Silex をダウンロード",
-      "dl.lead": "お使いのプラットフォームを選択してください。macOS（Homebrew Cask / DMG / ZIP）、6 種の Linux パッケージ、Windows 10/11、Android APK、Nix Flake、App Store（掲載名：SilexNib）をサポート。",
+      "dl.lead": "お使いのプラットフォームを選択してください。macOS（Homebrew Cask / DMG / ZIP）、6 種の Linux パッケージ、Windows 10/11、Android（Google Play クローズドテスト / APK）、Nix Flake、App Store（掲載名：SilexNib）をサポート。",
       "dl.tabMac": "macOS",
       "dl.tabLinux": "Linux",
       "dl.tabWin": "Windows",
@@ -416,6 +419,7 @@
       "hero.title": "노트, 전자책, 필기를 클라우드 없는 순수 네이티브로.",
       "hero.lead": "Silex는 빠른 라이브 프리뷰 Markdown, 연도별 데일리 노트, 네이티브 EPUB 2/3 & PDF 서재, 페이지 단위 Apple Pencil & S Pen 필기 노트, 헤드리스 SSH CLI, 서버 없는 mTLS 1.3 동기화를 macOS·Linux·Windows·Android·iPad·iPhone에 통합했습니다.",
       "hero.ctaDownload": "Silex 다운로드",
+      "hero.ctaAndroidBeta": "Android 베타 (Google Play)",
       "hero.ctaFormat": "오픈 규격 (ILP1 / .snb)",
       "hero.ctaGithub": "GitHub",
       "m1.label": "Electron 대비 낮은 메모리",
@@ -502,7 +506,7 @@
       "spec.lead": "ILP1 페이지 규격과 *.snb/ 컨테이너는 단일 헤더 C99 SDK 및 Python CLI와 함께 CC0 1.0으로 공개되어 있습니다.",
       "dl.kicker": "평생 무료 · 계정 불필요",
       "dl.title": "Silex 다운로드",
-      "dl.lead": "플랫폼을 선택하세요. Apple Silicon macOS(Homebrew Cask / DMG / ZIP), 6종 Linux 네이티브 패키지, Windows 10/11, Android APK, Nix Flake 및 App Store(등록명: SilexNib)를 지원합니다.",
+      "dl.lead": "플랫폼을 선택하세요. Apple Silicon macOS(Homebrew Cask / DMG / ZIP), 6종 Linux 네이티브 패키지, Windows 10/11, Android(Google Play 비공개 테스트 / APK), Nix Flake 및 App Store(등록명: SilexNib)를 지원합니다.",
       "dl.tabMac": "macOS",
       "dl.tabLinux": "Linux",
       "dl.tabWin": "Windows",
@@ -531,6 +535,7 @@
       "hero.title": "Notizen, Bücher & Handschrift — Nativ, ohne Cloud.",
       "hero.lead": "Silex vereint blitzschnelles Live-Preview-Markdown, jahresarchivierte Tagesnotizen, eine native EPUB-2/3- & PDF-Bibliothek, seitenbasierte Apple-Pencil- & S-Pen-Notizbücher, Headless-SSH-CLI und serverlose mTLS-1.3-Synchronisierung für macOS, Linux, Windows, Android, iPad und iPhone.",
       "hero.ctaDownload": "Silex herunterladen",
+      "hero.ctaAndroidBeta": "Android-Beta (Google Play)",
       "hero.ctaFormat": "Offenes ILP1 / .snb Format",
       "hero.ctaGithub": "GitHub",
       "m1.label": "Weniger RAM als Electron",
@@ -617,7 +622,7 @@
       "spec.lead": "Das ILP1-Seitenformat und *.snb/-Notizbücher sind gemeinfrei (CC0 1.0) inklusive Single-Header-C99-SDKs und Python-CLI.",
       "dl.kicker": "Dauerhaft Gratis · Ohne Konto",
       "dl.title": "Silex herunterladen",
-      "dl.lead": "Wählen Sie Ihre Plattform: Apple-Silicon-macOS (Homebrew Cask / DMG / ZIP), 6 Linux-Paketformate, Windows 10/11, Android-APK, Nix Flake und App Store (Eintrag: SilexNib).",
+      "dl.lead": "Wählen Sie Ihre Plattform: Apple-Silicon-macOS (Homebrew Cask / DMG / ZIP), 6 Linux-Paketformate, Windows 10/11, Android (Google Play Beta / APK), Nix Flake und App Store (Eintrag: SilexNib).",
       "dl.tabMac": "macOS",
       "dl.tabLinux": "Linux",
       "dl.tabWin": "Windows",
@@ -773,20 +778,33 @@
     tabControllers[el.getAttribute("data-tabs")] = initTabGroup(el);
   });
 
-  // Auto-select visitor's platform tab in the Download Hub
+  // Auto-select visitor's platform tab (or explicit #dl-* hash) in the Download Hub
   if (tabControllers.downloads) {
-    var ua = navigator.userAgent || "";
-    var plat = (navigator.platform || "").toLowerCase();
-    if (/iphone|ipad|ipod/i.test(ua) || (plat === "macintel" && navigator.maxTouchPoints > 1)) {
-      tabControllers.downloads.selectById("dl-ios");
-    } else if (/android/i.test(ua)) {
-      tabControllers.downloads.selectById("dl-android");
-    } else if (/win/i.test(plat) || /windows/i.test(ua)) {
-      tabControllers.downloads.selectById("dl-win");
-    } else if (/linux/i.test(plat) || /linux/i.test(ua)) {
-      tabControllers.downloads.selectById("dl-linux");
-    } else {
-      tabControllers.downloads.selectById("dl-mac");
+    function selectDownloadFromHash() {
+      var h = (window.location.hash || "").replace(/^#/, "");
+      if (/^dl-(mac|linux|win|nix|android|ios)$/.test(h)) {
+        tabControllers.downloads.selectById(h);
+        var dlSec = document.getElementById("download");
+        if (dlSec) dlSec.scrollIntoView({ behavior: "smooth", block: "start" });
+        return true;
+      }
+      return false;
+    }
+    window.addEventListener("hashchange", selectDownloadFromHash);
+    if (!selectDownloadFromHash()) {
+      var ua = navigator.userAgent || "";
+      var plat = (navigator.platform || "").toLowerCase();
+      if (/iphone|ipad|ipod/i.test(ua) || (plat === "macintel" && navigator.maxTouchPoints > 1)) {
+        tabControllers.downloads.selectById("dl-ios");
+      } else if (/android/i.test(ua)) {
+        tabControllers.downloads.selectById("dl-android");
+      } else if (/win/i.test(plat) || /windows/i.test(ua)) {
+        tabControllers.downloads.selectById("dl-win");
+      } else if (/linux/i.test(plat) || /linux/i.test(ua)) {
+        tabControllers.downloads.selectById("dl-linux");
+      } else {
+        tabControllers.downloads.selectById("dl-mac");
+      }
     }
   }
 

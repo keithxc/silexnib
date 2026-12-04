@@ -19,6 +19,7 @@
 <p align="center">
   <a href="https://keithxc.github.io/silexnib/"><strong>官方網站與下載中心</strong></a> ·
   <a href="https://github.com/keithxc/silexnib/releases">桌面下載</a> ·
+  <a href="https://keithxc.github.io/silexnib/#dl-android">Google Play 測試（Android）</a> ·
   <a href="https://apps.apple.com/app/silexnib/id6839505185">Apple App Store（SilexNib）</a> ·
   <a href="../spec/FORMAT.md">開放手寫格式規範（ILP1 / .snb）</a> ·
   <a href="https://keithxc.github.io/silexnib/privacy.html">隱私權政策</a> ·
@@ -145,7 +146,9 @@ Silex 應用程式免費提供使用（程式碼不開源），但**底層手寫
 
 - **無頭 SSH 終端機唯讀瀏覽（`silex -cli`）**：零 X11/Wayland/AppKit 相依，支援類 GUI 滑鼠點擊與左鍵拖曳自動複製（OSC 52 + 本機剪貼簿）、復古方向鍵（`↑↓←→` + `Enter` + `Esc`）、書架資料夾篩選與 EPUB 目錄跳轉、SSH 雙層自適應圖形（Kitty 真像素 + 純 UTF-8 六分塊/點字）及 5 語言內建手冊，詳見 **[`spec/CLI.md`](../spec/CLI.md)**。
 - **iPad / iPhone（App Store 雙平台實測僅 `3.8 MB`）**：透過 **[Apple App Store](https://apps.apple.com/app/silexnib/id6839505185)** 安裝（商店上架名 **SilexNib**，安裝後顯示為 **Silex**）
-- **Android（`arm64-v8a`，正式簽章 APK `9.4 MB`）**：前往 **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)** 下載 `Silex-<ver>-android-arm64.apk` — 純原生 Kotlin + OpenGL ES 3.0 + C++20 核心，支援 S Pen 手寫、即時預覽 Markdown、Niagara 日記快速索引、書架 EPUB/PDF、畫廊圖層與 QR/區網 mTLS 1.3 同步（Android 8.0+）
+- **Android（`arm64-v8a`，Android 8.0+ / API 26+）**：純原生 Kotlin + OpenGL ES 3.0 + C++20 核心，支援 S Pen 手寫、即時預覽 Markdown、Niagara 日記快速索引、書架 EPUB/PDF、畫廊圖層與 QR/區網 mTLS 1.3 同步：
+  - **Google Play 封閉測試（Beta，`8.0 MB`）**：**1)** 加入公開的 **[Silex Android Testers Google 群組](https://groups.google.com/g/silex-android-testers)** → **2)** 前往 **[Google Play 加入測試並安裝 Silex](https://play.google.com/apps/testing/com.keithxc.silex)**
+  - **直接下載正式簽章 APK（`9.4 MB`）**：前往 **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)** 取得 `Silex-<ver>-android-arm64.apk`
 - **macOS（Apple Silicon，macOS 14+）**：
   - **Homebrew Cask**（自動安裝已簽章公證的 `Silex.app` 與 `silex` / `silex-syncd` 命令列工具）：`brew install --cask keithxc/tap/silex`
   - **直接下載**：前往 **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)** 下載已簽章公證的離線獨立包 `.dmg`（`61 MB`）或 `.zip`（`45 MB`）（內含應用主體 `5.8 MB` + 內建 Qt 6 / ICU 函式庫）

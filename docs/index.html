@@ -91,6 +91,7 @@
             </svg>
             <span data-i18n="hero.ctaDownload">Download Silex</span>
           </a>
+          <a class="btn" href="#dl-android" data-i18n="hero.ctaAndroidBeta">Android Beta (Google Play)</a>
           <a class="btn" href="https://github.com/keithxc/silexnib/blob/main/spec/FORMAT.md" data-i18n="hero.ctaFormat">Open ILP1 / .snb Format</a>
           <a class="btn" href="https://github.com/keithxc/silexnib" data-i18n="hero.ctaGithub">GitHub</a>
         </div>
@@ -646,7 +647,7 @@
             <p>C++20 + Qt 6 + PDFium + ConPTY CLI (<code>silex.com</code>). Zero-UAC NSIS installer (<code>21 MB</code>) &amp; Portable ZIP (<code>28 MB</code>), 1-click Defender Firewall allow &amp; <code>silex://</code> deep-links.</p>
           </div>
           <div class="info-card">
-            <span class="tag">Android · 9.4 MB APK</span>
+            <span class="tag">Android · Google Play Beta &amp; APK</span>
             <h3>Native Kotlin &amp; S Pen</h3>
             <p>C++20 JNI + Kotlin + OpenGL ES 3.0 (Android 8.0+ / arm64). Full S Pen handwriting with layers, Live Preview Markdown, Niagara Daily Index, Books EPUB/PDF, Gallery &amp; QR sync.</p>
           </div>
@@ -707,7 +708,7 @@
         <div class="section-head reveal">
           <span class="kicker" data-i18n="dl.kicker">100% Free Forever · Zero Accounts</span>
           <h2 data-i18n="dl.title">Download Silex</h2>
-          <p data-i18n="dl.lead">Pick your platform below. Releases ship Homebrew Cask &amp; signed Apple Silicon macOS packages, 6 Linux formats, native Windows 10/11 installers, a signed Android APK, a zero-compile Nix Flake, and the universal iPad &amp; iPhone app.</p>
+          <p data-i18n="dl.lead">Pick your platform below. Releases ship Homebrew Cask &amp; signed Apple Silicon macOS packages, 6 Linux formats, native Windows 10/11 installers, Android Google Play Closed Testing &amp; signed APK, a zero-compile Nix Flake, and the universal iPad &amp; iPhone app.</p>
         </div>
 
         <div class="tabs-shell" data-tabs="downloads">
@@ -849,9 +850,17 @@
               <div class="panel-inner">
                 <div class="dl-grid">
                   <div class="dl-card">
-                    <h4>Android Signed APK <span class="dl-meta warm">.apk · 9.4 MB · arm64-v8a</span></h4>
-                    <p>Pure-native Kotlin + OpenGL ES 3.0 + C++20 <code>libsilex_core</code> (Android 8.0+ / API 26+): full S Pen handwriting, Live Preview Markdown, Niagara Daily Journal Index, Books EPUB/PDF, Gallery &amp; Layers, and QR mTLS 1.3 sync.</p>
-                    <a class="btn primary" href="https://github.com/keithxc/silexnib/releases/latest">Download Android .apk</a>
+                    <h4>Google Play Closed Testing <span class="dl-meta warm">Beta · 8.0 MB · Recommended</span></h4>
+                    <p>Join in 2 quick steps with your Google Play account: <strong>1)</strong> Join the public <strong>Silex Android Testers</strong> Google Group, then <strong>2)</strong> open the Google Play opt-in link and install <strong>Silex</strong> (helps unlock public Play Store release).</p>
+                    <div class="dl-actions">
+                      <a class="btn primary" href="https://groups.google.com/g/silex-android-testers" target="_blank" rel="noopener">1. Join Google Group</a>
+                      <a class="btn" href="https://play.google.com/apps/testing/com.keithxc.silex" target="_blank" rel="noopener">2. Opt in on Google Play</a>
+                    </div>
+                  </div>
+                  <div class="dl-card">
+                    <h4>Android Signed APK <span class="dl-meta">.apk · 9.4 MB · arm64-v8a</span></h4>
+                    <p>Direct sideload without Google Play: pure-native Kotlin + OpenGL ES 3.0 + C++20 <code>libsilex_core</code> (Android 8.0+ / API 26+) with S Pen handwriting, Live Preview Markdown, Niagara Daily Journal Index, Books EPUB/PDF, and QR mTLS 1.3 sync.</p>
+                    <a class="btn" href="https://github.com/keithxc/silexnib/releases/latest">Download Android .apk</a>
                   </div>
                   <div class="dl-card">
                     <h4>Direct LAN &amp; Tailscale Sync <span class="dl-meta">QR Pairing</span></h4>

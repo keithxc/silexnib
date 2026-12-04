@@ -19,6 +19,7 @@
 <p align="center">
   <a href="https://keithxc.github.io/silexnib/"><strong>Product Website &amp; Download Hub</strong></a> ·
   <a href="https://github.com/keithxc/silexnib/releases">Desktop Releases</a> ·
+  <a href="https://keithxc.github.io/silexnib/#dl-android">Google Play Beta (Android)</a> ·
   <a href="https://apps.apple.com/app/silexnib/id6839505185">Apple App Store (SilexNib)</a> ·
   <a href="spec/FORMAT.md">Open Format (ILP1 / .snb)</a> ·
   <a href="https://keithxc.github.io/silexnib/privacy.html">Privacy</a> ·
@@ -191,7 +192,9 @@ We warmly encourage other Markdown editors, handwriting apps, sync tools, and co
 - **Headless SSH Terminal Viewer (`silex -cli`)**: Browse your entire vault locally or over SSH with zero X11/Wayland/AppKit dependency — strictly read-only, GUI-style mouse clicks + drag-to-copy (OSC 52 + local clipboard), retro D-Pad (`↑↓←→` + `Enter` + `Esc`), Books folder picker & EPUB TOC, SSH-probed two-layer graphics (Kitty native + pure-UTF-8 Sextant/Quadrant/Braille), and a 5-language collapsible Manual. See **[`spec/CLI.md`](spec/CLI.md)**.
 - **Product Website & Interactive Download Hub**: **[keithxc.github.io/silexnib](https://keithxc.github.io/silexnib/#download)**
 - **iPad & iPhone (Universal `3.8 MB`)**: Available on the **[Apple App Store](https://apps.apple.com/app/silexnib/id6839505185)** (listed as **SilexNib**; installs as **Silex**) — actual **`3.8 MB`** download (`3.6 MB` `.app` bundle, zero bundled runtime thanks to native iOS/iPadOS frameworks)
-- **Android (`arm64-v8a`, Signed APK `9.4 MB`)**: Download **`Silex-<ver>-android-arm64.apk`** from **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)** — pure-native Kotlin + OpenGL ES 3.0 + C++20 `libsilex_core` with S Pen handwriting, Live Preview Markdown, Niagara Daily Journal Index, Books EPUB/PDF, Gallery & Layers, and QR/LAN mTLS 1.3 sync (Android 8.0+ / API 26+)
+- **Android (`arm64-v8a`, Android 8.0+ / API 26+)**: Pure-native Kotlin + OpenGL ES 3.0 + C++20 `libsilex_core` with S Pen handwriting, Live Preview Markdown, Niagara Daily Journal Index, Books EPUB/PDF, Gallery & Layers, and QR/LAN mTLS 1.3 sync:
+  - **Google Play Closed Testing (Beta, `8.0 MB`)**: **1)** Join the public **[Silex Android Testers Google Group](https://groups.google.com/g/silex-android-testers)** → **2)** Opt in and install **[Silex on Google Play](https://play.google.com/apps/testing/com.keithxc.silex)**
+  - **Direct Signed APK (`9.4 MB`)**: Download **`Silex-<ver>-android-arm64.apk`** from **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)**
 - **macOS (Apple Silicon, macOS 14+)**:
   - **Homebrew Cask** (installs signed & notarized `Silex.app` plus `silex` and `silex-syncd` CLI commands):
     ```bash
