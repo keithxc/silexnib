@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
   <script>try{var t=localStorage.getItem("silexnib_theme");if(t==="light"||t==="dark")document.querySelector('meta[name="color-scheme"]').content=t;}catch(e){}</script>
-  <title>Silex — Pure-Native Offline Markdown, Books &amp; Handwriting Notebooks</title>
-  <meta name="description" content="Pure-native offline Markdown, Daily Notes, EPUB 2/3 &amp; PDF Books, physical Apple Pencil &amp; S Pen notebooks, headless SSH CLI, and zero-server mTLS 1.3 sync across macOS, Linux, Windows, Android, iPadOS, and iOS. Free forever." />
-  <meta property="og:title" content="Silex — Notes, Books &amp; Handwriting, Pure Native" />
-  <meta property="og:description" content="5.1× lower RAM than Electron, 0.84 ms Quick Open, 0.31 ms EPUB 3, Metal Apple Pencil &amp; OpenGL ES S Pen notebooks, macOS/Linux/Windows desktop + SSH CLI, and direct LAN/Tailscale mTLS 1.3 sync. Free forever." />
+  <title>Silex — One Quiet Paper Notebook for Your Diary, Sketches &amp; Books</title>
+  <meta name="description" content="Write daily diaries, sketch page by page with Apple Pencil or S Pen, read EPUB &amp; PDF books, and draft stories — 100% free forever, offline, and saved in ordinary folders you own on iPad, iPhone, Android, Mac, Windows, and Linux." />
+  <meta property="og:title" content="Silex — Paper Diary, Sketchbook &amp; Books (Free Forever)" />
+  <meta property="og:description" content="A tiny 3.8 MB paper notebook for diaries, Apple Pencil &amp; S Pen sketching, e-books, and distraction-free writing across all 6 platforms. Free forever, no account required." />
   <meta property="og:image" content="https://keithxc.github.io/silexnib/assets/hero-ecosystem.png" />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="assets/silexnib.svg" />
@@ -24,10 +24,9 @@
 
       <nav class="nav-links" aria-label="Primary">
         <a href="#features" data-i18n="nav.features">Features</a>
-        <a href="#cli" data-i18n="nav.cli">Terminal CLI</a>
-        <a href="#performance" data-i18n="nav.performance">Performance</a>
-        <a href="#platforms" data-i18n="nav.sync">Sync</a>
-        <a href="#open-format" data-i18n="nav.format">Open Format</a>
+        <a href="#platforms" data-i18n="nav.sync">Devices &amp; Sync</a>
+        <a href="#download" data-i18n="nav.download">Download</a>
+        <a href="#performance" data-i18n="nav.performance">For Power Users</a>
         <a href="privacy.html" data-i18n="nav.privacy">Privacy</a>
         <a href="support.html" data-i18n="nav.support">Support</a>
       </nav>
@@ -75,13 +74,13 @@
       <div class="wrap">
         <div class="hero-badge">
           <span class="hero-badge-dot" aria-hidden="true"></span>
-          <span data-i18n="hero.badge">Pure Native C++20 &amp; Metal · Zero Electron · Free Forever</span>
+          <span data-i18n="hero.badge">Free Forever · Works Offline · No Account Needed</span>
         </div>
 
-        <h1 data-i18n="hero.title">Notes, Books &amp; Handwriting — Pure Native, Zero Cloud.</h1>
+        <h1 data-i18n="hero.title">One Quiet Paper Notebook for Your Diary, Sketches &amp; Books.</h1>
 
         <p class="lead" data-i18n="hero.lead">
-          Silex unites fast Live Preview Markdown, year-archived Daily Notes, a pure-native EPUB 2/3 &amp; PDF library, physical Apple Pencil &amp; S Pen notebooks, headless SSH CLI, and zero-server mTLS 1.3 sync across macOS, Linux, Windows, Android, iPad, and iPhone.
+          Write daily diaries, sketch page by page with Apple Pencil or S Pen, read EPUB &amp; PDF books, and draft stories — saved in ordinary folders you own forever on iPad, iPhone, Android, Mac, Windows, and Linux.
         </p>
 
         <div class="cta-row">
@@ -92,24 +91,22 @@
             <span data-i18n="hero.ctaDownload">Download Silex</span>
           </a>
           <a class="btn" href="#dl-android" data-i18n="hero.ctaAndroidBeta">Android Beta (Google Play)</a>
-          <a class="btn" href="https://github.com/keithxc/silexnib/blob/main/spec/FORMAT.md" data-i18n="hero.ctaFormat">Open ILP1 / .snb Format</a>
+          <a class="btn" href="#performance" data-i18n="hero.ctaFormat">For Power Users</a>
           <a class="btn" href="https://github.com/keithxc/silexnib" data-i18n="hero.ctaGithub">GitHub</a>
         </div>
 
         <div class="platform-pills" aria-label="Supported platforms">
-          <span>macOS (Apple Silicon)</span>
+          <span>iPad (Apple Pencil)</span>
           <span class="sep" aria-hidden="true">·</span>
-          <span>Linux (Wayland / X11 · Nix)</span>
+          <span>iPhone</span>
           <span class="sep" aria-hidden="true">·</span>
-          <span>Windows 10/11 (x86_64)</span>
+          <span>Android (S Pen)</span>
           <span class="sep" aria-hidden="true">·</span>
-          <span>Android (arm64 · S Pen)</span>
+          <span>Mac</span>
           <span class="sep" aria-hidden="true">·</span>
-          <span>iPadOS (Apple Pencil + Metal)</span>
+          <span>Windows</span>
           <span class="sep" aria-hidden="true">·</span>
-          <span>iOS (iPhone)</span>
-          <span class="sep" aria-hidden="true">·</span>
-          <span>Terminal CLI (SSH / ConPTY)</span>
+          <span>Linux</span>
         </div>
 
         <div class="hero-stage">
@@ -124,23 +121,23 @@
         <div class="metrics-strip">
           <div class="metric-card">
             <div class="metric-val accent">5.1×</div>
-            <div class="metric-label" data-i18n="m1.label">Lower RAM vs Electron</div>
-            <div class="metric-sub" data-i18n="m1.sub">203 MB GUI · 178 MB BG vs 1,039 MB</div>
+            <div class="metric-label" data-i18n="m1.label">Lighter on Your Battery</div>
+            <div class="metric-sub" data-i18n="m1.sub">Uses a fraction of the memory of web-based note apps</div>
           </div>
           <div class="metric-card">
             <div class="metric-val green">0.84 ms</div>
-            <div class="metric-label" data-i18n="m2.label">Quick Switcher</div>
-            <div class="metric-sub" data-i18n="m2.sub">Fuzzy match on 2,383-file vault (M4)</div>
+            <div class="metric-label" data-i18n="m2.label">Instant Search</div>
+            <div class="metric-sub" data-i18n="m2.sub">Find any diary page, quote, or sketch in a blink</div>
           </div>
           <div class="metric-card">
             <div class="metric-val warm">&lt; 400 ms</div>
-            <div class="metric-label" data-i18n="m3.label">6-Device QuickPush</div>
-            <div class="metric-sub" data-i18n="m3.sub">Direct LAN / Tailscale mTLS 1.3 mesh</div>
+            <div class="metric-label" data-i18n="m3.label">Direct Wi-Fi Sync</div>
+            <div class="metric-sub" data-i18n="m3.sub">Scan a QR code to sync straight between your own devices</div>
           </div>
           <div class="metric-card">
             <div class="metric-val">3.8 MB</div>
-            <div class="metric-label" data-i18n="m4.label">iPad &amp; iPhone App</div>
-            <div class="metric-sub" data-i18n="m4.sub">App Store total · Desktop core 5.8–7.5 MB (+Qt 6 libs in standalone pkgs)</div>
+            <div class="metric-label" data-i18n="m4.label">Tiny iPad &amp; iPhone App</div>
+            <div class="metric-sub" data-i18n="m4.sub">Just 3.8 MB on the App Store · 100% free forever</div>
           </div>
         </div>
       </div>
@@ -150,18 +147,18 @@
     <section id="features" class="band band-deferred">
       <div class="wrap">
         <div class="section-head reveal">
-          <span class="kicker" data-i18n="feat.kicker">Built for Real Workflows</span>
-          <h2 data-i18n="feat.title">Four Native Pillars, One Clean Local Vault.</h2>
-          <p data-i18n="feat.lead">Every Markdown note, attachment bundle, EPUB book, annotated PDF, and physical handwriting notebook stays an ordinary file you own forever.</p>
+          <span class="kicker" data-i18n="feat.kicker">Simple Like Real Paper</span>
+          <h2 data-i18n="feat.title">Write, Sketch, Read &amp; Keep Everything Yours.</h2>
+          <p data-i18n="feat.lead">No accounts, no subscriptions, no confusing setup. Every diary page, sketch, and book stays in ordinary folders you own forever.</p>
         </div>
 
         <div class="tabs-shell" data-tabs="features">
           <div class="tablist-wrap">
             <div class="tablist" role="tablist" focusgroup="tablist nomemory" aria-label="Silex core capabilities">
-              <button type="button" role="tab" id="tab-daily" data-panel="panel-daily" aria-selected="true" focusgroupstart data-i18n="tab.daily">Daily Notes &amp; Markdown</button>
-              <button type="button" role="tab" id="tab-books" data-panel="panel-books" aria-selected="false" tabindex="-1" data-i18n="tab.books">Books &amp; PDF Reader</button>
-              <button type="button" role="tab" id="tab-ink" data-panel="panel-ink" aria-selected="false" tabindex="-1" data-i18n="tab.ink">Apple Pencil &amp; .snb</button>
-              <button type="button" role="tab" id="tab-sync" data-panel="panel-sync" aria-selected="false" tabindex="-1" data-i18n="tab.sync">mTLS 1.3 Sync</button>
+              <button type="button" role="tab" id="tab-daily" data-panel="panel-daily" aria-selected="true" focusgroupstart data-i18n="tab.daily">Diary &amp; Writing</button>
+              <button type="button" role="tab" id="tab-books" data-panel="panel-books" aria-selected="false" tabindex="-1" data-i18n="tab.books">Books &amp; PDF</button>
+              <button type="button" role="tab" id="tab-ink" data-panel="panel-ink" aria-selected="false" tabindex="-1" data-i18n="tab.ink">Paper Sketchbook</button>
+              <button type="button" role="tab" id="tab-sync" data-panel="panel-sync" aria-selected="false" tabindex="-1" data-i18n="tab.sync">Wi-Fi QR Sync</button>
             </div>
           </div>
 
@@ -944,10 +941,9 @@
 
         <ul class="nav-drawer-links">
           <li><a href="#features" data-i18n="nav.features">Features</a></li>
-          <li><a href="#cli" data-i18n="nav.cli">Terminal CLI</a></li>
-          <li><a href="#performance" data-i18n="nav.performance">Performance</a></li>
-          <li><a href="#platforms" data-i18n="nav.sync">Sync</a></li>
-          <li><a href="#open-format" data-i18n="nav.format">Open Format</a></li>
+          <li><a href="#platforms" data-i18n="nav.sync">Devices &amp; Sync</a></li>
+          <li><a href="#download" data-i18n="nav.download">Download</a></li>
+          <li><a href="#performance" data-i18n="nav.performance">For Power Users</a></li>
           <li class="nav-drawer-divider" aria-hidden="true"></li>
           <li><a href="privacy.html" data-i18n="nav.privacy">Privacy</a></li>
           <li><a href="support.html" data-i18n="nav.support">Support</a></li>
