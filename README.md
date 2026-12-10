@@ -94,7 +94,7 @@ Measured on the **exact same 2,383-file / 1.88 GB local vault** (`1,134` Markdow
 | Platform | Engine | Capabilities |
 | --- | --- | --- |
 | **macOS (Apple Silicon)** | Pure C++20 + Qt 6 + AppKit + PDFKit | Live Preview Markdown, Daily Notes + companion `.snb`, Books EPUB 2/3 & native PDF editor, mouse/KB `.snb` editing, `silex -cli` SSH viewer, tray background mTLS 1.3 sync |
-| **Linux (Wayland / X11)** | Pure C++20 + Qt 6 + PDFium | Full desktop parity, frameless native chrome, Fcitx5 CJK IME, `67 MB` systemd background sync daemon, `silex -cli` SSH viewer, DEB/RPM/Arch/AppImage/Flatpak/Nix |
+| **Linux (Wayland / X11)** | Pure C++20 + Qt 6 + PDFium | Full desktop parity, frameless native chrome, Fcitx5 CJK IME, `67 MB` systemd background sync daemon, `silex -cli` SSH viewer, DEB/RPM/Arch/AppImage/Nix |
 | **Windows 10/11 (x86_64)** | Pure C++20 + Qt 6 + PDFium + ConPTY | Full desktop parity, ConPTY `silex -cli` read-only viewer (`silex.com`), one-click Windows Defender Firewall allow, `silex://` QR handler, zero-UAC NSIS Setup (`21 MB`) & Portable ZIP (`28 MB`) |
 | **Android (arm64)** | Pure C++20 + Kotlin + OpenGL ES 3.0 + JNI | Full S Pen handwriting with layers, Live Preview Markdown + companion `.snb`, Niagara Daily Journal Index, Books EPUB/PDF, Gallery & QR/LAN mTLS 1.3 sync (`9.4 MB` signed APK) |
 | **iPadOS (iPad)** | Pure C++20 + Swift + UIKit + Metal + TextKit 2 + PDFKit | Flagship Apple Pencil page-by-page handwriting (`~0%` idle CPU), Live Preview Markdown, Daily Notes + companion `.snb`, Books EPUB 3, PDF Pencil annotations, QR mTLS 1.3 sync |
@@ -207,7 +207,6 @@ We warmly encourage other Markdown editors, handwriting apps, sync tools, and co
   - **Debian / Ubuntu / Mint / Pop!_OS**: `silex_<ver>_amd64.deb` (`45 MB`, `sudo apt install ./silex_<ver>_amd64.deb`)
   - **Fedora / openSUSE / RHEL / Bazzite**: `silex-<ver>.x86_64.rpm` (`45 MB`, `sudo dnf install ./silex-<ver>.x86_64.rpm`)
   - **Arch / CachyOS / Manjaro**: `silex-<ver>-x86_64.pkg.tar.zst` (`43 MB`, `sudo pacman -U ./silex-<ver>-x86_64.pkg.tar.zst`)
-  - **Flatpak**: `Silex-<ver>-x86_64.flatpak` (`31 MB`, `flatpak install --user ./Silex-<ver>-x86_64.flatpak`)
   - **Portable tarball**: `silex-<ver>-linux-x86_64.tar.gz` (`43 MB`)
 - **NixOS / nix-darwin / Home Manager (Prebuilt Binary Flake)**:
   ```bash

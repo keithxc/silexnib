@@ -91,7 +91,7 @@
   - **Google Play クローズドテスト（ベータ `8.0 MB`）**：**1)** 公開グループ **[Silex Android Testers](https://groups.google.com/g/silex-android-testers)** に参加 → **2)** **[Google Play でテスター登録して Silex をインストール](https://play.google.com/apps/testing/com.keithxc.silex)**
   - **署名済み APK 直接ダウンロード（`9.4 MB`）**：[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest) から `Silex-<ver>-android-arm64.apk` を取得
 - **macOS Homebrew（Apple Silicon・macOS 14+）**：`brew install --cask keithxc/tap/silex`（公証済み `Silex.app` と `silex` / `silex-syncd` CLI を一括導入）
-- **macOS / Linux / Windows（x86_64）**：[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest) から自己完結パッケージを配布：macOS `.dmg`（`61 MB`）/ `.zip`（`45 MB`）、Windows 10/11 ユーザーインストーラ `.exe`（`21 MB`・UAC 不要）/ ポータブル `.zip`（`28 MB`・ConPTY CLI & ファイアウォール 1 クリック許可対応）、Linux 汎用自己完結 `.AppImage`（`98 MB`・`sharun` 私有 glibc 同梱で Ubuntu 18.04 / 22.04+ 対応）、および `glibc >= 2.39` 向け `.flatpak`（`31 MB`）/ `.tar.gz`・`.pkg.tar.zst`（`43 MB`）/ `.deb`・`.rpm`（`45 MB`）
+- **macOS / Linux / Windows（x86_64）**：[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest) から自己完結パッケージを配布：macOS `.dmg`（`61 MB`）/ `.zip`（`45 MB`）、Windows 10/11 ユーザーインストーラ `.exe`（`21 MB`・UAC 不要）/ ポータブル `.zip`（`28 MB`・ConPTY CLI & ファイアウォール 1 クリック許可対応）、Linux 汎用自己完結 `.AppImage`（`98 MB`・`sharun` 私有 glibc 同梱で Ubuntu 18.04 / 22.04+ 対応）、および `glibc >= 2.39` 向け `.tar.gz`・`.pkg.tar.zst`（`43 MB`）/ `.deb`・`.rpm`（`45 MB`）
 - **NixOS / nix-darwin / Home Manager**：`nix run github:keithxc/silexnib`（`nixosModules.silex` / `darwinModules.silex` / `homeManagerModules.silex` 対応）
 - **ライセンス**：無料プロプライエタリ（[LICENSE](../LICENSE)）・サードパーティ表記（[THIRD_PARTY_LICENSES.md](../THIRD_PARTY_LICENSES.md)）
 - お問い合わせ・バグ報告：[GitHub Issues](https://github.com/keithxc/silexnib/issues)

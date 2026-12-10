@@ -158,7 +158,6 @@ Silex 應用程式免費提供使用（程式碼不開源），但**底層手寫
   - **Debian / Ubuntu / Mint / Pop!_OS**：`silex_<ver>_amd64.deb`（`45 MB`）
   - **Fedora / openSUSE / RHEL / Bazzite**：`silex-<ver>.x86_64.rpm`（`45 MB`）
   - **Arch / CachyOS / Manjaro**：`silex-<ver>-x86_64.pkg.tar.zst`（`43 MB`）
-  - **Flatpak**：`Silex-<ver>-x86_64.flatpak`（`31 MB`）
   - **可攜壓縮包**：`silex-<ver>-linux-x86_64.tar.gz`（`43 MB`）
 - **NixOS / nix-darwin / Home Manager（預編譯二進位 Flake）**：`nix run github:keithxc/silexnib`（並提供 `nixosModules.silex`、`darwinModules.silex` 與 `homeManagerModules.silex`）
 - **授權與第三方聲明**：閉源免費軟體（[LICENSE](../LICENSE)），第三方開源元件聲明（含動態連結 Qt 6 LGPL-3.0 與 PDFium Apache-2.0/BSD-3-Clause）見 [THIRD_PARTY_LICENSES.md](../THIRD_PARTY_LICENSES.md)
