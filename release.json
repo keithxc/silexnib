@@ -1,52 +1,52 @@
 {
-  "version": "1.0.6",
-  "tag": "v1.0.6",
+  "version": "1.0.8",
+  "tag": "v1.0.8",
   "update_level": "recommended",
   "linux_x86_64": {
-    "filename": "silex-1.0.6-linux-x86_64.tar.gz",
-    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.6/silex-1.0.6-linux-x86_64.tar.gz",
-    "hash": "sha256-rMXlBvh59Dnada65HQfo22w6+DL8ahXNpM7OWgWHkmU="
+    "filename": "silex-1.0.8-linux-x86_64.tar.gz",
+    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.8/silex-1.0.8-linux-x86_64.tar.gz",
+    "hash": "sha256-NWVDq4LBh4YWLAH9ZlAivhi1E3ll1ymZNCWrpEdG1ps="
   },
   "macos_arm64": {
-    "filename": "Silex-1.0.6-macos-arm64.zip",
-    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.6/Silex-1.0.6-macos-arm64.zip",
-    "hash": "sha256-JJ70NovPoEY/kq1wmXFFIU452Z/O65FH+0ymiob5zO0="
+    "filename": "Silex-1.0.8-macos-arm64.zip",
+    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.8/Silex-1.0.8-macos-arm64.zip",
+    "hash": "sha256-QspJUFqTPte4Jf6yzPwG25wtNbW2r/chYJoanRTLVv4="
   },
   "macos_arm64_dmg": {
-    "filename": "Silex-1.0.6-macos-arm64.dmg",
-    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.6/Silex-1.0.6-macos-arm64.dmg"
+    "filename": "Silex-1.0.8-macos-arm64.dmg",
+    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.8/Silex-1.0.8-macos-arm64.dmg"
   },
   "linux_x86_64_appimage": {
-    "filename": "Silex-1.0.6-x86_64.AppImage",
-    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.6/Silex-1.0.6-x86_64.AppImage"
+    "filename": "Silex-1.0.8-x86_64.AppImage",
+    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.8/Silex-1.0.8-x86_64.AppImage"
   },
   "linux_x86_64_deb": {
-    "filename": "silex_1.0.6_amd64.deb",
-    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.6/silex_1.0.6_amd64.deb"
+    "filename": "silex_1.0.8_amd64.deb",
+    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.8/silex_1.0.8_amd64.deb"
   },
   "linux_x86_64_rpm": {
-    "filename": "silex-1.0.6.x86_64.rpm",
-    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.6/silex-1.0.6.x86_64.rpm"
+    "filename": "silex-1.0.8.x86_64.rpm",
+    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.8/silex-1.0.8.x86_64.rpm"
   },
   "linux_x86_64_arch": {
-    "filename": "silex-1.0.6-x86_64.pkg.tar.zst",
-    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.6/silex-1.0.6-x86_64.pkg.tar.zst"
+    "filename": "silex-1.0.8-x86_64.pkg.tar.zst",
+    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.8/silex-1.0.8-x86_64.pkg.tar.zst"
   },
   "linux_x86_64_flatpak": {
-    "filename": "Silex-1.0.6-x86_64.flatpak",
-    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.6/Silex-1.0.6-x86_64.flatpak"
+    "filename": "Silex-1.0.8-x86_64.flatpak",
+    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.8/Silex-1.0.8-x86_64.flatpak"
   },
   "windows_x86_64_setup": {
-    "filename": "Silex-1.0.6-windows-x86_64-setup.exe",
-    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.6/Silex-1.0.6-windows-x86_64-setup.exe"
+    "filename": "Silex-1.0.8-windows-x86_64-setup.exe",
+    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.8/Silex-1.0.8-windows-x86_64-setup.exe"
   },
   "windows_x86_64_portable": {
-    "filename": "Silex-1.0.6-windows-x86_64-portable.zip",
-    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.6/Silex-1.0.6-windows-x86_64-portable.zip"
+    "filename": "Silex-1.0.8-windows-x86_64-portable.zip",
+    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.8/Silex-1.0.8-windows-x86_64-portable.zip"
   },
   "android_arm64_apk": {
-    "filename": "Silex-1.0.6-android-arm64.apk",
-    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.6/Silex-1.0.6-android-arm64.apk"
+    "filename": "Silex-1.0.8-android-arm64.apk",
+    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.8/Silex-1.0.8-android-arm64.apk"
   },
-  "update_notice": "Pure-native rich Markdown canvas, unified Read-Only Live Preview, SVG Gallery rendering, and cross-platform hidden/dotfile sync rules."
+  "update_notice": "Inline sketches inside notes, Android native PDF markup, simpler Same Wi-Fi QR sync, Focus Mode, 5 stationery accents, and Paper Card PNG export."
 }
