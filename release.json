@@ -1,48 +1,48 @@
 {
-  "version": "1.0.8",
-  "tag": "v1.0.8",
+  "version": "1.0.9",
+  "tag": "v1.0.9",
   "update_level": "recommended",
   "linux_x86_64": {
-    "filename": "silex-1.0.8-linux-x86_64.tar.gz",
-    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.8/silex-1.0.8-linux-x86_64.tar.gz",
-    "hash": "sha256-NWVDq4LBh4YWLAH9ZlAivhi1E3ll1ymZNCWrpEdG1ps="
+    "filename": "silex-1.0.9-linux-x86_64.tar.gz",
+    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.9/silex-1.0.9-linux-x86_64.tar.gz",
+    "hash": "sha256-8ObonfUXy71/7z+JMCu4UnV31kmUlQ7rIy67BQ2tBQU="
   },
   "macos_arm64": {
-    "filename": "Silex-1.0.8-macos-arm64.zip",
-    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.8/Silex-1.0.8-macos-arm64.zip",
-    "hash": "sha256-QspJUFqTPte4Jf6yzPwG25wtNbW2r/chYJoanRTLVv4="
+    "filename": "Silex-1.0.9-macos-arm64.zip",
+    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.9/Silex-1.0.9-macos-arm64.zip",
+    "hash": "sha256-ryJE1rMj5oe0siHKFucjDwmXy7tZy7JL5/Uqj6JHFMI="
   },
   "macos_arm64_dmg": {
-    "filename": "Silex-1.0.8-macos-arm64.dmg",
-    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.8/Silex-1.0.8-macos-arm64.dmg"
+    "filename": "Silex-1.0.9-macos-arm64.dmg",
+    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.9/Silex-1.0.9-macos-arm64.dmg"
   },
   "linux_x86_64_appimage": {
-    "filename": "Silex-1.0.8-x86_64.AppImage",
-    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.8/Silex-1.0.8-x86_64.AppImage"
+    "filename": "Silex-1.0.9-x86_64.AppImage",
+    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.9/Silex-1.0.9-x86_64.AppImage"
   },
   "linux_x86_64_deb": {
-    "filename": "silex_1.0.8_amd64.deb",
-    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.8/silex_1.0.8_amd64.deb"
+    "filename": "silex_1.0.9_amd64.deb",
+    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.9/silex_1.0.9_amd64.deb"
   },
   "linux_x86_64_rpm": {
-    "filename": "silex-1.0.8.x86_64.rpm",
-    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.8/silex-1.0.8.x86_64.rpm"
+    "filename": "silex-1.0.9.x86_64.rpm",
+    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.9/silex-1.0.9.x86_64.rpm"
   },
   "linux_x86_64_arch": {
-    "filename": "silex-1.0.8-x86_64.pkg.tar.zst",
-    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.8/silex-1.0.8-x86_64.pkg.tar.zst"
+    "filename": "silex-1.0.9-x86_64.pkg.tar.zst",
+    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.9/silex-1.0.9-x86_64.pkg.tar.zst"
   },
   "windows_x86_64_setup": {
-    "filename": "Silex-1.0.8-windows-x86_64-setup.exe",
-    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.8/Silex-1.0.8-windows-x86_64-setup.exe"
+    "filename": "Silex-1.0.9-windows-x86_64-setup.exe",
+    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.9/Silex-1.0.9-windows-x86_64-setup.exe"
   },
   "windows_x86_64_portable": {
-    "filename": "Silex-1.0.8-windows-x86_64-portable.zip",
-    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.8/Silex-1.0.8-windows-x86_64-portable.zip"
+    "filename": "Silex-1.0.9-windows-x86_64-portable.zip",
+    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.9/Silex-1.0.9-windows-x86_64-portable.zip"
   },
   "android_arm64_apk": {
-    "filename": "Silex-1.0.8-android-arm64.apk",
-    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.8/Silex-1.0.8-android-arm64.apk"
+    "filename": "Silex-1.0.9-android-arm64.apk",
+    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.9/Silex-1.0.9-android-arm64.apk"
   },
-  "update_notice": "Inline sketches inside notes, Android native PDF markup, simpler Same Wi-Fi QR sync, Focus Mode, 5 stationery accents, and Paper Card PNG export."
+  "update_notice": "Empty folders now appear immediately in the sidebar, plus faster 2D tiled rendering for very large tables, diagrams, formulas, high-res photos, and long notes across all 6 platforms."
 }

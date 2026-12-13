@@ -359,9 +359,9 @@
     <section id="quickstart" class="band band-deferred">
       <div class="wrap">
         <div class="section-head reveal">
-          <span class="kicker" data-i18n="qs.kicker">New in v1.0.8 · Inline Sketches, Same Wi-Fi QR &amp; All 6 Platforms</span>
-          <h2 data-i18n="qs.title">Guided First-Run, Inline Sketches &amp; One Desk Across All 6 Platforms.</h2>
-          <p data-i18n="qs.lead">Start cleanly from any local folder, insert sketches right between paragraphs, mark up PDFs natively on desktop &amp; mobile, export warm Paper Cards, and pair macOS, Linux, Windows, iPad, iPhone &amp; Android over the same Wi-Fi with one QR scan.</p>
+          <span class="kicker" data-i18n="qs.kicker">New in v1.0.9 · Large Tables, Diagrams, Formulas &amp; All 6 Platforms</span>
+          <h2 data-i18n="qs.title">Instant Empty Folders, Smooth Large Notes &amp; One Desk Across All 6 Platforms.</h2>
+          <p data-i18n="qs.lead">Organize empty folders right away, smoothly pan huge tables, flowcharts, math formulas, high-res photos &amp; multi-megabyte notes, sketch between paragraphs, mark up PDFs natively, and pair macOS, Linux, Windows, iPad, iPhone &amp; Android over the same Wi-Fi with one QR scan.</p>
         </div>
 
         <div class="feature-gallery cli-gallery reveal">
@@ -404,7 +404,7 @@
           <div class="info-card">
             <span class="tag" data-i18n="qs.c2Tag">Windows 10/11 · x86_64</span>
             <h3 data-i18n="qs.c2Title">Full Native Windows &amp; ConPTY CLI</h3>
-            <p data-i18n="qs.c2Desc">Ships as a zero-UAC per-user NSIS installer (21 MB) and self-contained Portable ZIP (29 MB) with PDFium, ConPTY silex -cli, UTF-8 NTFS safety, and automatic one-click Windows Defender Firewall allow.</p>
+            <p data-i18n="qs.c2Desc">Ships as a zero-UAC per-user NSIS installer (22 MB) and self-contained Portable ZIP (30 MB) with PDFium, ConPTY silex -cli, UTF-8 NTFS safety, and automatic one-click Windows Defender Firewall allow.</p>
           </div>
           <div class="info-card">
             <span class="tag warm" data-i18n="qs.c3Tag">LAN Discovery · 1 Click</span>
@@ -705,7 +705,7 @@
         <div class="section-head reveal">
           <span class="kicker" data-i18n="dl.kicker">100% Free Forever · Zero Accounts</span>
           <h2 data-i18n="dl.title">Download Silex</h2>
-          <p data-i18n="dl.lead">Pick your platform below. Releases ship Homebrew Cask &amp; signed Apple Silicon macOS packages, 6 Linux formats, native Windows 10/11 installers, Android Google Play Closed Testing &amp; signed APK, a zero-compile Nix Flake, and the universal iPad &amp; iPhone app.</p>
+          <p data-i18n="dl.lead">Pick your platform below. Releases ship Homebrew Cask &amp; signed Apple Silicon macOS packages, 5 Linux formats, native Windows 10/11 installers, Android Google Play Closed Testing &amp; signed APK, a zero-compile Nix Flake, and the universal iPad &amp; iPhone app.</p>
         </div>
 
         <div class="tabs-shell" data-tabs="downloads">
@@ -734,12 +734,12 @@
                     </div>
                   </div>
                   <div class="dl-card">
-                    <h4>Apple Silicon Installer <span class="dl-meta">.dmg · 61 MB</span></h4>
+                    <h4>Apple Silicon Installer <span class="dl-meta">.dmg · 65 MB</span></h4>
                     <p>Notarized self-contained <code>Silex.app</code> (app core <code>5.8 MB</code> + bundled Qt 6 &amp; ICU for zero-dependency macOS arm64 compatibility).</p>
                     <a class="btn primary" href="https://github.com/keithxc/silexnib/releases/latest">Download macOS .dmg</a>
                   </div>
                   <div class="dl-card">
-                    <h4>Portable App Archive <span class="dl-meta">.zip · 45 MB</span></h4>
+                    <h4>Portable App Archive <span class="dl-meta">.zip · 48 MB</span></h4>
                     <p>Notarized self-contained <code>Silex.app</code> archive (app core <code>5.8 MB</code> + bundled Qt 6 &amp; ICU) with SHA-256 verification.</p>
                     <a class="btn" href="https://github.com/keithxc/silexnib/releases/latest">Download macOS .zip</a>
                   </div>
@@ -760,7 +760,7 @@
               <div class="panel-inner">
                 <div class="dl-grid">
                   <div class="dl-card">
-                    <h4>Debian / Ubuntu / Pop!_OS <span class="dl-meta">.deb · 45 MB</span></h4>
+                    <h4>Debian / Ubuntu / Pop!_OS <span class="dl-meta">.deb · 47 MB</span></h4>
                     <p>Self-contained x86_64 package (<code>glibc &gt;= 2.39</code>): app core <code>7.5 MB</code> + bundled Qt 6, PDFium &amp; ICU so every modern distro runs cleanly.</p>
                     <div class="cmd-box">
                       <code>sudo apt install ./silex_*_amd64.deb</code>
@@ -768,7 +768,7 @@
                     </div>
                   </div>
                   <div class="dl-card">
-                    <h4>Fedora / openSUSE / Bazzite <span class="dl-meta">.rpm · 45 MB</span></h4>
+                    <h4>Fedora / openSUSE / Bazzite <span class="dl-meta">.rpm · 47 MB</span></h4>
                     <p>Self-contained Wayland Qt 6 + PDFium RPM package (app core <code>7.5 MB</code> + bundled cross-distro runtime libs).</p>
                     <div class="cmd-box">
                       <code>sudo dnf install ./silex-*.x86_64.rpm</code>
@@ -776,7 +776,7 @@
                     </div>
                   </div>
                   <div class="dl-card">
-                    <h4>Arch / CachyOS / Manjaro <span class="dl-meta">.pkg.tar.zst · 43 MB</span></h4>
+                    <h4>Arch / CachyOS / Manjaro <span class="dl-meta">.pkg.tar.zst · 45 MB</span></h4>
                     <p>Self-contained pacman archive (app core <code>7.5 MB</code> + bundled Qt 6 / PDFium) ready for Hyprland, KDE Plasma, and GNOME.</p>
                     <div class="cmd-box">
                       <code>sudo pacman -U ./silex-*-x86_64.pkg.tar.zst</code>
@@ -784,8 +784,8 @@
                     </div>
                   </div>
                   <div class="dl-card">
-                    <h4>Universal AppImage (98 MB) &amp; Portable Archive <span class="dl-meta">Portable</span></h4>
-                    <p>Self-contained AppImage (<code>98 MB</code> w/ private glibc via <code>sharun</code> — runs on Ubuntu 18.04 / 22.04+ &amp; any x86_64 distro) or portable <code>.tar.gz</code> (<code>43 MB</code>).</p>
+                    <h4>Universal AppImage (99 MB) &amp; Portable Archive <span class="dl-meta">Portable</span></h4>
+                    <p>Self-contained AppImage (<code>99 MB</code> w/ private glibc via <code>sharun</code> — runs on Ubuntu 18.04 / 22.04+ &amp; any x86_64 distro) or portable <code>.tar.gz</code> (<code>45 MB</code>).</p>
                     <a class="btn primary" href="https://github.com/keithxc/silexnib/releases/latest" data-i18n="dl.releasesBtn">Browse All GitHub Releases</a>
                   </div>
                 </div>
@@ -797,12 +797,12 @@
               <div class="panel-inner">
                 <div class="dl-grid">
                   <div class="dl-card">
-                    <h4>Windows 10/11 Installer <span class="dl-meta">.exe · 21 MB</span></h4>
+                    <h4>Windows 10/11 Installer <span class="dl-meta">.exe · 22 MB</span></h4>
                     <p>Per-user NSIS Setup (zero UAC required) with Start Menu entry, User <code>PATH</code>, <code>silex://</code> QR protocol handler, one-click Defender Firewall allow, and full Qt 6 + PDFium runtime.</p>
                     <a class="btn primary" href="https://github.com/keithxc/silexnib/releases/latest">Download Windows Setup .exe</a>
                   </div>
                   <div class="dl-card">
-                    <h4>Windows Portable Archive <span class="dl-meta">.zip · 28 MB</span></h4>
+                    <h4>Windows Portable Archive <span class="dl-meta">.zip · 30 MB</span></h4>
                     <p>Extract and run anywhere: <code>silex.exe</code> GUI, <code>silex.com</code> / <code>silex-cli.exe</code> ConPTY terminal viewer, and <code>silex-syncd.exe</code> with zero system dependencies.</p>
                     <a class="btn" href="https://github.com/keithxc/silexnib/releases/latest">Download Portable .zip</a>
                   </div>
@@ -847,7 +847,7 @@
               <div class="panel-inner">
                 <div class="dl-grid">
                   <div class="dl-card">
-                    <h4>Google Play Closed Testing <span class="dl-meta warm">Beta · 8.0 MB · Recommended</span></h4>
+                    <h4>Google Play Closed Testing <span class="dl-meta warm">Beta · 13 MB · Recommended</span></h4>
                     <p>Join in 2 quick steps with your Google Play account: <strong>1)</strong> Join the public <strong>Silex Android Testers</strong> Google Group, then <strong>2)</strong> open the Google Play opt-in link and install <strong>Silex</strong> (helps unlock public Play Store release).</p>
                     <div class="dl-actions">
                       <a class="btn primary" href="https://groups.google.com/g/silex-android-testers" target="_blank" rel="noopener">1. Join Google Group</a>
@@ -855,8 +855,8 @@
                     </div>
                   </div>
                   <div class="dl-card">
-                    <h4>Android Signed APK <span class="dl-meta">.apk · 9.4 MB · arm64-v8a</span></h4>
-                    <p>Direct sideload without Google Play: pure-native Kotlin + OpenGL ES 3.0 + C++20 <code>libsilex_core</code> (Android 8.0+ / API 26+) with S Pen handwriting, Live Preview Markdown, Niagara Daily Journal Index, Books EPUB/PDF, and QR mTLS 1.3 sync.</p>
+                    <h4>Android Signed APK <span class="dl-meta">.apk · 16.6 MB · arm64-v8a</span></h4>
+                    <p>Direct sideload without Google Play: pure-native Kotlin + OpenGL ES 3.0 + C++20 <code>libsilex_core</code> + native PDFium (Android 8.0+ / API 26+) with S Pen handwriting, Live Preview Markdown, native PDF editing, Books EPUB/PDF, and Same Wi-Fi QR sync.</p>
                     <a class="btn" href="https://github.com/keithxc/silexnib/releases/latest">Download Android .apk</a>
                   </div>
                   <div class="dl-card">
