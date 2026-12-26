@@ -4,6 +4,13 @@
 let
   cfg = config.services.silex;
   system = pkgs.stdenv.hostPlatform.system;
+  primaryUser = lib.attrByPath [ "system" "primaryUser" ] null config;
+  appBinary = "/Applications/Nix Apps/Silex.app/Contents/MacOS/silex";
+  wrappedBinary = "/Applications/Nix Apps/Silex.app/Contents/MacOS/.silex-wrapped";
+  storeWrappedBinary = "${cfg.package}/Applications/Silex.app/Contents/MacOS/.silex-wrapped";
+  storeBinary = "${cfg.package}/Applications/Silex.app/Contents/MacOS/silex";
+  agentLabel = "org.nixos.silex";
+  agentEnabled = cfg.startAtLogin && cfg.backgroundRun != false;
 
   peerSubmodule = lib.types.submodule {
     options = {
@@ -66,17 +73,99 @@ in
 
     environment.etc."silex/managed.json".text = builtins.toJSON managedAttrs;
 
-    launchd.user.agents.silex = lib.mkIf (cfg.startAtLogin && cfg.backgroundRun != false) {
+    launchd.user.agents.silex = lib.mkIf agentEnabled {
       serviceConfig = {
         ProgramArguments = [
-          "/Applications/Nix Apps/Silex.app/Contents/MacOS/silex"
+          appBinary
           "--background-if-enabled"
         ];
+        EnvironmentVariables = {
+          # Pin Nix store path in plist so every Silex upgrade changes the plist,
+          # forcing nix-darwin to unload + load the LaunchAgent AFTER updating
+          # /Applications/Nix Apps/Silex.app. This refreshes macOS BTM/LWCR cdhash
+          # constraints and prevents post-reboot SIGKILL Launch Constraint Violations.
+          SILEX_PACKAGE = "${cfg.package}";
+        };
         RunAtLoad = true;
         KeepAlive = { SuccessfulExit = false; };
         LimitLoadToSessionType = "Aqua";
         ProcessType = "Background";
       };
     };
+
+    # Gracefully stop stale Silex.app instances running from an older Nix store
+    # generation (e.g. GUI sessions started outside launchd that launchctl unload
+    # does not reach), then kickstart the LaunchAgent if enabled.
+    # Wrapped in a subshell so early exit never aborts /run/current-system update.
+    system.activationScripts.postActivation.text = lib.mkIf (primaryUser != null) (lib.mkAfter ''
+      (
+        set -u
+        user=${lib.escapeShellArg primaryUser}
+        uid=$(/usr/bin/id -u "$user" 2>/dev/null || echo "")
+        [ -n "$uid" ] || exit 0
+        if ! /bin/launchctl print "gui/$uid" >/dev/null 2>&1; then
+          exit 0
+        fi
+
+        app_bin=${lib.escapeShellArg appBinary}
+        wrapped_bin=${lib.escapeShellArg wrappedBinary}
+        store_bin=${lib.escapeShellArg storeBinary}
+        store_wrapped=${lib.escapeShellArg storeWrappedBinary}
+        target="gui/$uid/${agentLabel}"
+        plist="/Users/$user/Library/LaunchAgents/${agentLabel}.plist"
+
+        wrapper_inode=$(/usr/bin/stat -f %i "$app_bin" 2>/dev/null || echo "")
+        wrapped_inode=$(/usr/bin/stat -f %i "$wrapped_bin" 2>/dev/null || echo "")
+
+        pids=$(/usr/bin/pgrep -u "$uid" -f '/Silex\.app/Contents/MacOS/(\.silex-wrapped|silex)( |$)' || true)
+        stale=""
+        for pid in $pids; do
+          got_path=$(/usr/sbin/lsof -F "fn" -p "$pid" 2>/dev/null \
+            | /usr/bin/awk '/^ftxt$/{txt=1; next} txt && /^n/{print substr($0,2); exit} /^f/{txt=0}')
+          got_inode=$(/usr/sbin/lsof -F "fi" -p "$pid" 2>/dev/null \
+            | /usr/bin/awk '/^ftxt$/{txt=1; next} txt && /^i/{print substr($0,2); exit} /^f/{txt=0}')
+          if [ -z "$got_path" ] \
+            || [ "$got_path" = "$store_wrapped" ] \
+            || [ "$got_path" = "$store_bin" ] \
+            || { [ -n "$got_inode" ] && { [ "$got_inode" = "$wrapped_inode" ] || [ "$got_inode" = "$wrapper_inode" ]; }; }
+          then
+            continue
+          fi
+          stale="$stale $pid"
+        done
+
+        if [ -n "$stale" ]; then
+          echo "silex: gracefully stopping stale process(es)$stale before switching to ${cfg.package}"
+          # Silex handles SIGTERM via socketpair -> MainWindow::requestQuit() (flushes dirty notes & settings).
+          # shellcheck disable=SC2086
+          /bin/kill -TERM $stale 2>/dev/null || true
+          alive=""
+          for _ in $(/usr/bin/seq 1 25); do
+            alive=""
+            for pid in $stale; do
+              /bin/kill -0 "$pid" 2>/dev/null && alive="$alive $pid"
+            done
+            [ -z "$alive" ] && break
+            /bin/sleep 0.2
+          done
+          if [ -n "$alive" ]; then
+            echo "warning: silex: forcing exit on unresponsive stale process(es)$alive" >&2
+            # shellcheck disable=SC2086
+            /bin/kill -KILL $alive 2>/dev/null || true
+            /bin/sleep 0.3
+          fi
+
+          if ${if agentEnabled then "true" else "false"}; then
+            if /bin/launchctl print "$target" >/dev/null 2>&1; then
+              /bin/launchctl kickstart -k "$target" || \
+                echo "warning: silex: failed to kickstart $target" >&2
+            elif [ -f "$plist" ]; then
+              /bin/launchctl bootstrap "gui/$uid" "$plist" || \
+                echo "warning: silex: failed to bootstrap $plist" >&2
+            fi
+          fi
+        fi
+      )
+    '');
   };
 }

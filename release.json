@@ -1,48 +1,48 @@
 {
-  "version": "1.0.9",
-  "tag": "v1.0.9",
+  "version": "1.0.10",
+  "tag": "v1.0.10",
   "update_level": "recommended",
   "linux_x86_64": {
-    "filename": "silex-1.0.9-linux-x86_64.tar.gz",
-    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.9/silex-1.0.9-linux-x86_64.tar.gz",
-    "hash": "sha256-8ObonfUXy71/7z+JMCu4UnV31kmUlQ7rIy67BQ2tBQU="
+    "filename": "silex-1.0.10-linux-x86_64.tar.gz",
+    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.10/silex-1.0.10-linux-x86_64.tar.gz",
+    "hash": "sha256-Zgc/z9y2KRnxG2Zd5Nqyxgr+vFOYCwMxZzbRelAAQ18="
   },
   "macos_arm64": {
-    "filename": "Silex-1.0.9-macos-arm64.zip",
-    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.9/Silex-1.0.9-macos-arm64.zip",
-    "hash": "sha256-ryJE1rMj5oe0siHKFucjDwmXy7tZy7JL5/Uqj6JHFMI="
+    "filename": "Silex-1.0.10-macos-arm64.zip",
+    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.10/Silex-1.0.10-macos-arm64.zip",
+    "hash": "sha256-Dpik/tKKQu8qRfXFKO3rfNg/OJzXIfw/oQGzzdeiztY="
   },
   "macos_arm64_dmg": {
-    "filename": "Silex-1.0.9-macos-arm64.dmg",
-    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.9/Silex-1.0.9-macos-arm64.dmg"
+    "filename": "Silex-1.0.10-macos-arm64.dmg",
+    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.10/Silex-1.0.10-macos-arm64.dmg"
   },
   "linux_x86_64_appimage": {
-    "filename": "Silex-1.0.9-x86_64.AppImage",
-    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.9/Silex-1.0.9-x86_64.AppImage"
+    "filename": "Silex-1.0.10-x86_64.AppImage",
+    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.10/Silex-1.0.10-x86_64.AppImage"
   },
   "linux_x86_64_deb": {
-    "filename": "silex_1.0.9_amd64.deb",
-    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.9/silex_1.0.9_amd64.deb"
+    "filename": "silex_1.0.10_amd64.deb",
+    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.10/silex_1.0.10_amd64.deb"
   },
   "linux_x86_64_rpm": {
-    "filename": "silex-1.0.9.x86_64.rpm",
-    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.9/silex-1.0.9.x86_64.rpm"
+    "filename": "silex-1.0.10.x86_64.rpm",
+    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.10/silex-1.0.10.x86_64.rpm"
   },
   "linux_x86_64_arch": {
-    "filename": "silex-1.0.9-x86_64.pkg.tar.zst",
-    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.9/silex-1.0.9-x86_64.pkg.tar.zst"
+    "filename": "silex-1.0.10-x86_64.pkg.tar.zst",
+    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.10/silex-1.0.10-x86_64.pkg.tar.zst"
   },
   "windows_x86_64_setup": {
-    "filename": "Silex-1.0.9-windows-x86_64-setup.exe",
-    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.9/Silex-1.0.9-windows-x86_64-setup.exe"
+    "filename": "Silex-1.0.10-windows-x86_64-setup.exe",
+    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.10/Silex-1.0.10-windows-x86_64-setup.exe"
   },
   "windows_x86_64_portable": {
-    "filename": "Silex-1.0.9-windows-x86_64-portable.zip",
-    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.9/Silex-1.0.9-windows-x86_64-portable.zip"
+    "filename": "Silex-1.0.10-windows-x86_64-portable.zip",
+    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.10/Silex-1.0.10-windows-x86_64-portable.zip"
   },
   "android_arm64_apk": {
-    "filename": "Silex-1.0.9-android-arm64.apk",
-    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.9/Silex-1.0.9-android-arm64.apk"
+    "filename": "Silex-1.0.10-android-arm64.apk",
+    "url": "https://github.com/keithxc/silexnib/releases/download/v1.0.10/Silex-1.0.10-android-arm64.apk"
   },
-  "update_notice": "Empty folders now appear immediately in the sidebar, plus faster 2D tiled rendering for very large tables, diagrams, formulas, high-res photos, and long notes across all 6 platforms."
+  "update_notice": "Silex 1.0.10 adds hardcover Bookshelf & cover lookup, built-in Tailscale sync, and opt-in terminal Live Edit."
 }

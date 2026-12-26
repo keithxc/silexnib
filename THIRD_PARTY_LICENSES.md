@@ -79,7 +79,16 @@ distributed builds.
 
 ---
 
-## 8. Platform System Frameworks
+## 8. TSNetKit & Tailscale Go Core (All Platforms)
+
+- **Component:** `TSNetKit` (`github.com/keithxc/tsnetkit`, first-party commercial license from `keithxc`) and embedded `tailscale.com` `tsnet` Go userspace mesh engine
+- **License:** `tailscale.com` Go packages are licensed under the **BSD-3-Clause License**
+- **Copyright:** Copyright (c) Tailscale Inc & AUTHORS
+- **Website:** https://github.com/tailscale/tailscale
+
+---
+
+## 9. Platform System Frameworks
 
 - **macOS:** Apple `AppKit`, `CoreGraphics`, `Foundation`, `PDFKit`, `QuartzCore`
 - **iPadOS / iOS:** Apple `UIKit`, `Metal`, `QuartzCore`, `PDFKit`, `Network`,
