@@ -12,6 +12,32 @@ let
   agentLabel = "org.nixos.silex";
   agentEnabled = cfg.startAtLogin && cfg.backgroundRun != false;
 
+  lsregisterCleanup = pkgs.writeShellScript "silex-lsregister-clean" ''
+    lsreg="/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister"
+    app="/Applications/Nix Apps/Silex.app"
+    [ -x "$lsreg" ] && [ -d "$app" ] || exit 0
+    "$lsreg" -dump 2>/dev/null | /usr/bin/awk '
+      /^--------------------------------------------------------------------------------/ {
+        if (hit && path != "") print path
+        path = ""; hit = 0
+      }
+      /^path:/ {
+        sub(/^path:[ \t]+/, "")
+        sub(/ \(0x[0-9a-fA-F]+\)$/, "")
+        path = $0
+      }
+      /identifier:.*com\.keithxc\.silex$/ { hit = 1 }
+      END { if (hit && path != "") print path }
+    ' | /usr/bin/sort -u | while IFS= read -r p; do
+      case "$p" in
+        /nix/store/*-silex-*/Applications/Silex.app)
+          "$lsreg" -u "$p" >/dev/null 2>&1 || true
+          ;;
+      esac
+    done
+    "$lsreg" -f "$app" >/dev/null 2>&1 || true
+  '';
+
   peerSubmodule = lib.types.submodule {
     options = {
       deviceId = lib.mkOption { type = lib.types.str; default = ""; };
@@ -165,6 +191,11 @@ in
             fi
           fi
         fi
+
+        # Unregister stale /nix/store/*-silex-*/Applications/Silex.app LaunchServices
+        # entries and re-register /Applications/Nix Apps/Silex.app so Spotlight,
+        # Dock, and silex:// URLs never drift to an older store generation.
+        /bin/launchctl asuser "$uid" /usr/bin/sudo -u "$user" ${lsregisterCleanup} || true
       )
     '');
   };
