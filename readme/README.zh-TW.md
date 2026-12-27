@@ -53,9 +53,9 @@
 </p>
 
 - **記憶體與安裝體積構成**：桌面 GUI 僅 **1 個程序、RSS 202.9 MB、PSS 164.5 MB**（背景同步模式 PSS 僅 **91.2 MB** / Private Dirty **66.7 MB**），對比 Obsidian 1.13.7（Electron 43）的 **7 個程序、RSS 1,039.4 MB、PSS 625.2 MB**，記憶體低 **3.8–6.9 倍**。體積方面完全透明：
-  - **iPad & iPhone App Store 通用安裝包**：實測僅 **`3.8 MB`**（直接呼叫系統 UIKit / Metal / TextKit 2 / PDFKit，零額外運行時）
-  - **桌面應用主體**：macOS 僅 **`5.8 MB`**（`silex` `4.3 MB` + `silex-syncd` `1.5 MB`），Linux 僅 **`7.5 MB`**（`5.6 MB` + `1.8 MB`）
-  - **桌面跨版本離線獨立安裝包**（為相容各 Linux 發行版與免依賴雙擊執行，內建 Qt 6 + PDFium + ICU 函式庫）：Linux 發行版套件 **`31–45 MB`**（通用自包含 AppImage 另含私有 glibc 與 Mesa 為 **`98 MB`**，可於 Ubuntu 18.04 / 22.04+ 直接執行）、macOS **`.zip` `45 MB` / `.dmg` `61 MB`**（對比 Electron 解壓 `341 MB` 仍精簡 **3.1 倍**）
+  - **iPad & iPhone App Store 通用安裝包**：實測 **`24.1 MB`**（約 **`5.5 MB`** 純原生主體直接呼叫系統 UIKit / Metal / TextKit 2 / PDFKit、零 WebView ＋ 約 **`18 MB`** 內建可選 Tailscale 遠端同步引擎 `TSNetKit`）
+  - **原生應用主體（不含運行庫與內建 Tailscale）**：iOS 約 **`5.5 MB`**、macOS 約 **`10 MB`**、Linux 約 **`13 MB`**
+  - **桌面跨版本離線獨立安裝包**（內建 Qt 6 + PDFium + ICU 與可選 Tailscale `TSNetKit` 以便免依賴雙擊執行）：Windows 安裝包 **`28 MB`** / 可攜包 **`38 MB`**（解壓 `110 MB`）、Linux 發行版套件 **`62–63 MB`**（解壓 `171 MB`；通用自包含 AppImage 另含私有 glibc 與 Mesa 為 **`114 MB`**，可於 Ubuntu 18.04 / 22.04+ 直接執行）、macOS **`.zip` `65 MB` / `.dmg` `81 MB`**（對比 Electron 解壓 `341 MB` 仍精簡 **2.0–3.1 倍**）
 - **操作延遲**：快速切換 `0.84 ms`、全庫全文搜尋 `2.76 ms`、開啟 EPUB 3 電子書 `0.31 ms`、載入 592 本書架 `41.7 ms`、6 裝置端對端即時同步 `< 400 ms`。
 
 ---
@@ -145,20 +145,20 @@ Silex 應用程式免費提供使用（程式碼不開源），但**底層手寫
 ## 下載、Homebrew 與 Nix 二進位安裝
 
 - **無頭 SSH 終端機唯讀瀏覽（`silex -cli`）**：零 X11/Wayland/AppKit 相依，支援類 GUI 滑鼠點擊與左鍵拖曳自動複製（OSC 52 + 本機剪貼簿）、復古方向鍵（`↑↓←→` + `Enter` + `Esc`）、書架資料夾篩選與 EPUB 目錄跳轉、SSH 雙層自適應圖形（Kitty 真像素 + 純 UTF-8 六分塊/點字）及 5 語言內建手冊，詳見 **[`spec/CLI.md`](../spec/CLI.md)**。
-- **iPad / iPhone（App Store 雙平台實測僅 `3.8 MB`）**：透過 **[Apple App Store](https://apps.apple.com/app/silexnib/id6839505185)** 安裝（商店上架名 **SilexNib**，安裝後顯示為 **Silex**）
-- **Android（`arm64-v8a`，Android 8.0+ / API 26+）**：純原生 Kotlin + OpenGL ES 3.0 + C++20 核心，支援 S Pen 手寫、即時預覽 Markdown、Niagara 日記快速索引、書架 EPUB/PDF、畫廊圖層與 QR/區網 mTLS 1.3 同步：
-  - **Google Play 封閉測試（Beta，`8.0 MB`）**：**1)** 加入公開的 **[Silex Android Testers Google 群組](https://groups.google.com/g/silex-android-testers)** → **2)** 前往 **[Google Play 加入測試並安裝 Silex](https://play.google.com/apps/testing/com.keithxc.silex)**
-  - **直接下載正式簽章 APK（`9.4 MB`）**：前往 **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)** 取得 `Silex-<ver>-android-arm64.apk`
+- **iPad / iPhone（App Store 雙平台實測 `24.1 MB`）**：透過 **[Apple App Store](https://apps.apple.com/app/silexnib/id6839505185)** 安裝（商店上架名 **SilexNib**，安裝後顯示為 **Silex**；含約 `5.5 MB` 原生主體＋約 `18 MB` 內建可選 Tailscale 遠端同步）
+- **Android（`arm64-v8a`，Android 8.0+ / API 26+）**：純原生 Kotlin + OpenGL ES 3.0 + C++20 核心 + 原生 PDFium + 內建 Tailscale，支援 S Pen 手寫、即時預覽 Markdown、Niagara 日記快速索引、書架 EPUB/PDF、畫廊圖層與 QR/區網/Tailscale mTLS 1.3 同步：
+  - **Google Play 封閉測試（Beta，約 `20 MB`）**：**1)** 加入公開的 **[Silex Android Testers Google 群組](https://groups.google.com/g/silex-android-testers)** → **2)** 前往 **[Google Play 加入測試並安裝 Silex](https://play.google.com/apps/testing/com.keithxc.silex)**
+  - **直接下載正式簽章 APK（`36.6 MB`）**：前往 **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)** 取得 `Silex-<ver>-android-arm64.apk`
 - **macOS（Apple Silicon，macOS 14+）**：
   - **Homebrew Cask**（自動安裝已簽章公證的 `Silex.app` 與 `silex` / `silex-syncd` 命令列工具）：`brew install --cask keithxc/tap/silex`
-  - **直接下載**：前往 **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)** 下載已簽章公證的離線獨立包 `.dmg`（`61 MB`）或 `.zip`（`45 MB`）（內含應用主體 `5.8 MB` + 內建 Qt 6 / ICU 函式庫）
-- **Windows 10/11（x86_64）**：前往 **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)** 下載免權限安裝包 `Silex-<ver>-windows-x86_64-setup.exe`（`21 MB`，自動加入 `PATH` 與 `silex://` 協定）或免安裝可攜壓縮包 `Silex-<ver>-windows-x86_64-portable.zip`（`28 MB`），內建 ConPTY `silex -cli` 與 Windows 防火牆一鍵放行
-- **Linux（x86_64）**：前往 **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)** 下載各發行版獨立包（應用主體 `7.5 MB`，發行版套件 `31–45 MB` 適用 `glibc >= 2.39`，通用 AppImage `98 MB` 透過 `sharun` 內建私有 glibc，已實測相容 Ubuntu 18.04 / 22.04+）：
-  - **通用單檔 AppImage（全 x86_64 發行版）**：`Silex-<ver>-x86_64.AppImage`（`98 MB`，自包含私有 glibc）
-  - **Debian / Ubuntu / Mint / Pop!_OS**：`silex_<ver>_amd64.deb`（`45 MB`）
-  - **Fedora / openSUSE / RHEL / Bazzite**：`silex-<ver>.x86_64.rpm`（`45 MB`）
-  - **Arch / CachyOS / Manjaro**：`silex-<ver>-x86_64.pkg.tar.zst`（`43 MB`）
-  - **可攜壓縮包**：`silex-<ver>-linux-x86_64.tar.gz`（`43 MB`）
+  - **直接下載**：前往 **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)** 下載已簽章公證的離線獨立包 `.dmg`（`81 MB`）或 `.zip`（`65 MB`）（內建 Qt 6、ICU 與 Tailscale 遠端同步）
+- **Windows 10/11（x86_64）**：前往 **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)** 下載免權限安裝包 `Silex-<ver>-windows-x86_64-setup.exe`（`28 MB`，自動加入 `PATH` 與 `silex://` 協定）或免安裝可攜壓縮包 `Silex-<ver>-windows-x86_64-portable.zip`（`38 MB`），內建 ConPTY `silex -cli`、共享 `tsnetkit.dll` 與 Windows 防火牆一鍵放行
+- **Linux（x86_64）**：前往 **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)** 下載各發行版獨立包（發行版套件 `62–63 MB` 適用 `glibc >= 2.39`，內建 Qt 6、PDFium、ICU 與 Tailscale；通用 AppImage `114 MB` 另透過 `sharun` 內建私有 glibc，已實測相容 Ubuntu 18.04 / 22.04+）：
+  - **通用單檔 AppImage（全 x86_64 發行版）**：`Silex-<ver>-x86_64.AppImage`（`114 MB`，自包含私有 glibc）
+  - **Debian / Ubuntu / Mint / Pop!_OS**：`silex_<ver>_amd64.deb`（`63 MB`）
+  - **Fedora / openSUSE / RHEL / Bazzite**：`silex-<ver>.x86_64.rpm`（`63 MB`）
+  - **Arch / CachyOS / Manjaro**：`silex-<ver>-x86_64.pkg.tar.zst`（`62 MB`）
+  - **可攜壓縮包**：`silex-<ver>-linux-x86_64.tar.gz`（`62 MB`）
 - **NixOS / nix-darwin / Home Manager（預編譯二進位 Flake）**：`nix run github:keithxc/silexnib`（並提供 `nixosModules.silex`、`darwinModules.silex` 與 `homeManagerModules.silex`）
 - **授權與第三方聲明**：閉源免費軟體（[LICENSE](../LICENSE)），第三方開源元件聲明（含動態連結 Qt 6 LGPL-3.0 與 PDFium Apache-2.0/BSD-3-Clause）見 [THIRD_PARTY_LICENSES.md](../THIRD_PARTY_LICENSES.md)
 - **隱私權政策**：[https://keithxc.github.io/silexnib/privacy.html](https://keithxc.github.io/silexnib/privacy.html)

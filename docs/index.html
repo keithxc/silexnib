@@ -8,7 +8,7 @@
   <title>Silex — One Quiet Paper Notebook for Your Diary, Sketches &amp; Books</title>
   <meta name="description" content="Write daily diaries, sketch page by page with Apple Pencil or S Pen, read EPUB &amp; PDF books, and draft stories — 100% free forever, offline, and saved in ordinary folders you own on iPad, iPhone, Android, Mac, Windows, and Linux." />
   <meta property="og:title" content="Silex — Paper Diary, Sketchbook &amp; Books (Free Forever)" />
-  <meta property="og:description" content="A tiny 3.8 MB paper notebook for diaries, Apple Pencil &amp; S Pen sketching, e-books, and distraction-free writing across all 6 platforms. Free forever, no account required." />
+  <meta property="og:description" content="A compact 24 MB pure-native paper notebook for diaries, Apple Pencil &amp; S Pen sketching, e-books, and distraction-free writing across all 6 platforms. Free forever, no account required." />
   <meta property="og:image" content="https://keithxc.github.io/silexnib/assets/hero-ecosystem.png" />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="assets/silexnib.svg" />
@@ -135,9 +135,9 @@
             <div class="metric-sub" data-i18n="m3.sub">Scan a QR code to sync straight between your own devices</div>
           </div>
           <div class="metric-card">
-            <div class="metric-val">3.8 MB</div>
-            <div class="metric-label" data-i18n="m4.label">Tiny iPad &amp; iPhone App</div>
-            <div class="metric-sub" data-i18n="m4.sub">Just 3.8 MB on the App Store · 100% free forever</div>
+            <div class="metric-val">24 MB</div>
+            <div class="metric-label" data-i18n="m4.label">Compact iPad &amp; iPhone App</div>
+            <div class="metric-sub" data-i18n="m4.sub">24.1 MB on the App Store · Notes, ink, books &amp; sync all built in</div>
           </div>
         </div>
       </div>
@@ -560,25 +560,25 @@
                 <td><span class="delta-pill">6.8×–7.6× fewer</span></td>
               </tr>
               <tr>
-                <th scope="row">App Binary Core (Excl. Shared Runtime)</th>
-                <td><span><strong>7.5 MB</strong> Linux (5.6M + 1.8M)</span></td>
-                <td><span><strong>5.8 MB</strong> macOS (4.3M + 1.5M)</span></td>
+                <th scope="row">App Binary Core (Excl. Runtime &amp; Tailscale)</th>
+                <td><span><strong>~13 MB</strong> Linux / <strong>~10 MB</strong> macOS</span></td>
+                <td><span><strong>~5.5 MB</strong> iOS (+ ~18–20 MB TSNetKit)</span></td>
                 <td>26 MB (app.asar)</td>
-                <td><span class="delta-pill">3.5×–4.5× smaller</span></td>
+                <td><span class="delta-pill">2.0×–4.7× smaller core</span></td>
               </tr>
               <tr>
-                <th scope="row">Self-Contained Package (Bundled Libs)</th>
-                <td><span><strong>21 MB</strong> Win Setup / <strong>31–45 MB</strong> Linux (<strong>98 MB</strong> AppImage)</span></td>
-                <td><span><strong>45 MB</strong> macOS .zip / <strong>61 MB</strong> .dmg</span></td>
+                <th scope="row">Self-Contained Package (Bundled Libs + Tailscale)</th>
+                <td><span><strong>28 MB</strong> Win Setup / <strong>62–63 MB</strong> Linux (<strong>114 MB</strong> AppImage)</span></td>
+                <td><span><strong>65 MB</strong> macOS .zip / <strong>81 MB</strong> .dmg (110–177 MB unpacked)</span></td>
                 <td>341 MB unpacked (Electron)</td>
-                <td><span class="delta-pill">3.1×–16× smaller</span></td>
+                <td><span class="delta-pill">2.0×–3.1× smaller</span></td>
               </tr>
               <tr>
                 <th scope="row">iPad &amp; iPhone App Store Download</th>
-                <td><span><strong>3.8 MB</strong> (Universal iOS)</span></td>
-                <td><span>3.6 MB <code>.app</code> (OS frameworks)</span></td>
+                <td><span><strong>24.1 MB</strong> (Universal iOS)</span></td>
+                <td><span><code>~5.5 MB</code> native core + <code>~18 MB</code> TSNetKit</span></td>
                 <td>—</td>
-                <td><span class="delta-pill">Zero bundled runtime</span></td>
+                <td><span class="delta-pill">Zero WebView · OS native</span></td>
               </tr>
               <tr>
                 <th scope="row">Quick Switcher (Cmd/Ctrl+P)</th>
@@ -629,34 +629,34 @@
 
         <div class="cards-3 reveal">
           <div class="info-card">
-            <span class="tag">macOS · 5.8 MB core</span>
+            <span class="tag">macOS · 65 MB .zip / 81 MB .dmg</span>
             <h3>Apple Silicon Native</h3>
-            <p>C++20 + Qt 6 + AppKit + PDFKit. App core is <code>5.8 MB</code>; signed &amp; notarized installers (<code>45 MB .zip</code> / <code>61 MB .dmg</code>) bundle Qt 6 &amp; ICU for zero-dependency macOS compatibility.</p>
+            <p>C++20 + Qt 6 + AppKit + PDFKit + embedded Tailscale. Signed &amp; notarized installers (<code>65 MB .zip</code> / <code>81 MB .dmg</code>) bundle Qt 6, ICU &amp; <code>TSNetKit</code> for zero-dependency macOS compatibility.</p>
           </div>
           <div class="info-card">
-            <span class="tag">Linux · 7.5 MB core</span>
+            <span class="tag">Linux · 62–63 MB pkgs</span>
             <h3>Wayland &amp; X11 Parity</h3>
-            <p>C++20 + Qt 6 + Apache-2.0 PDFium. App core is <code>7.5 MB</code>; native distro packages (<code>31–45 MB</code>) + self-contained universal AppImage (<code>98 MB</code> w/ private glibc via <code>sharun</code>) run everywhere.</p>
+            <p>C++20 + Qt 6 + Apache-2.0 PDFium + embedded Tailscale. Self-contained distro packages (<code>62–63 MB</code>) + universal AppImage (<code>114 MB</code> w/ private glibc via <code>sharun</code>) run everywhere.</p>
           </div>
           <div class="info-card">
-            <span class="tag">Windows · 21 MB Setup</span>
+            <span class="tag">Windows · 28 MB Setup</span>
             <h3>Windows 10/11 Native</h3>
-            <p>C++20 + Qt 6 + PDFium + ConPTY CLI (<code>silex.com</code>). Zero-UAC NSIS installer (<code>21 MB</code>) &amp; Portable ZIP (<code>28 MB</code>), 1-click Defender Firewall allow &amp; <code>silex://</code> deep-links.</p>
+            <p>C++20 + Qt 6 + PDFium + ConPTY CLI (<code>silex.com</code>) + shared <code>tsnetkit.dll</code>. Zero-UAC NSIS installer (<code>28 MB</code>) &amp; Portable ZIP (<code>38 MB</code>), 1-click Defender Firewall allow &amp; <code>silex://</code> deep-links.</p>
           </div>
           <div class="info-card">
-            <span class="tag">Android · Google Play Beta &amp; APK</span>
+            <span class="tag">Android · ~20 MB Play / 36.6 MB APK</span>
             <h3>Native Kotlin &amp; S Pen</h3>
-            <p>C++20 JNI + Kotlin + OpenGL ES 3.0 (Android 8.0+ / arm64). Full S Pen handwriting with layers, Live Preview Markdown, Niagara Daily Index, Books EPUB/PDF, Gallery &amp; QR sync.</p>
+            <p>C++20 JNI + Kotlin + OpenGL ES 3.0 + native PDFium + embedded Tailscale (Android 8.0+ / arm64). Full S Pen handwriting with layers, Live Preview Markdown, Niagara Daily Index, Books EPUB/PDF, Gallery &amp; QR sync.</p>
           </div>
           <div class="info-card">
-            <span class="tag warm">iPadOS · 3.8 MB</span>
+            <span class="tag warm">iPadOS · 24.1 MB</span>
             <h3>Flagship Apple Pencil</h3>
-            <p>Actual <strong>3.8 MB</strong> App Store download (listed as <code>SilexNib</code>; installs as <code>Silex</code>). Built directly on UIKit, Metal, TextKit 2 &amp; PDFKit — zero bundled runtime.</p>
+            <p><strong>24.1 MB</strong> universal App Store download (listed as <code>SilexNib</code>; installs as <code>Silex</code>): <code>~5.5 MB</code> pure-native UIKit, Metal, TextKit 2 &amp; PDFKit core (zero WebView) + <code>~18 MB</code> optional built-in remote sync engine (<code>TSNetKit</code>).</p>
           </div>
           <div class="info-card">
-            <span class="tag warm">iOS · 3.8 MB</span>
+            <span class="tag warm">iOS · 24.1 MB</span>
             <h3>One-Handed iPhone</h3>
-            <p>Same <strong>3.8 MB</strong> universal App Store binary: compact Markdown &amp; Daily Notes authoring, full offline EPUB/PDF library, QR sync, and safe view-only <code>.snb</code> export.</p>
+            <p>Same <strong>24.1 MB</strong> universal App Store binary (<code>~5.5 MB</code> native core + <code>~18 MB</code> built-in remote sync): compact Markdown &amp; Daily Notes authoring, full offline EPUB/PDF library, QR sync, and safe view-only <code>.snb</code> export.</p>
           </div>
         </div>
       </div>
@@ -744,7 +744,7 @@
                     <a class="btn" href="https://github.com/keithxc/silexnib/releases/latest">Download macOS .zip</a>
                   </div>
                   <div class="dl-card">
-                    <h4>nix-darwin Flake <span class="dl-meta">5.8 MB Core</span></h4>
+                    <h4>nix-darwin Flake <span class="dl-meta">Prebuilt Binary</span></h4>
                     <p>Fetches the prebuilt binary release cleanly or declaratively manages multi-vault sync circles in your <code>flake.nix</code> with zero compilation.</p>
                     <div class="cmd-box">
                       <code>nix run github:keithxc/silexnib</code>
@@ -847,7 +847,7 @@
               <div class="panel-inner">
                 <div class="dl-grid">
                   <div class="dl-card">
-                    <h4>Google Play Closed Testing <span class="dl-meta warm">Beta · 13 MB · Recommended</span></h4>
+                    <h4>Google Play Closed Testing <span class="dl-meta warm">Beta · ~20 MB · Recommended</span></h4>
                     <p>Join in 2 quick steps with your Google Play account: <strong>1)</strong> Join the public <strong>Silex Android Testers</strong> Google Group, then <strong>2)</strong> open the Google Play opt-in link and install <strong>Silex</strong> (helps unlock public Play Store release).</p>
                     <div class="dl-actions">
                       <a class="btn primary" href="https://groups.google.com/g/silex-android-testers" target="_blank" rel="noopener">1. Join Google Group</a>
@@ -873,8 +873,8 @@
               <div class="panel-inner">
                 <div class="dl-grid">
                   <div class="dl-card">
-                    <h4>iPad &amp; iPhone Universal App <span class="dl-meta warm">3.8 MB · App Store</span></h4>
-                    <p>Only <strong>3.8 MB</strong> for both iPad and iPhone (listed on the Apple App Store as <strong>SilexNib</strong>; installs as <strong>Silex</strong>): flagship Metal Apple Pencil notebooks, Live Preview Markdown, EPUB 3 reader, ISO 32000-1 PDF editor, and QR mTLS 1.3 sync.</p>
+                    <h4>iPad &amp; iPhone Universal App <span class="dl-meta warm">24.1 MB · App Store</span></h4>
+                    <p><strong>24.1 MB</strong> on the Apple App Store for both iPad and iPhone (listed as <strong>SilexNib</strong>; installs as <strong>Silex</strong> — <code>~5.5 MB</code> pure-native UIKit/Metal/PDFKit core + <code>~18 MB</code> optional built-in Tailscale sync): flagship Apple Pencil notebooks, Live Preview Markdown, hardcover Books EPUB 3 reader, ISO 32000-1 PDF editor, and QR mTLS 1.3 sync.</p>
                     <a class="btn primary" href="https://apps.apple.com/app/silexnib/id6839505185">View on Apple App Store</a>
                   </div>
                   <div class="dl-card">

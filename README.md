@@ -59,9 +59,9 @@ Measured on the **exact same 2,383-file / 1.88 GB local vault** (`1,134` Markdow
 | **Proportional RAM (PSS)** | **164.5 MB** | **91.2 MB** | 625.2 MB | **3.8×–6.9× lower** |
 | **Private Dirty RAM** | **146.8 MB** | **66.7 MB** | 442.2 MB | **3.0×–6.6× lower** |
 | **OS Threads / Open FDs** | **17 / 40** | **15 / 33** | 116 / 302 | **6.8×–7.6× fewer** |
-| **App Core Binaries (Excl. Shared Runtime)** | **7.5 MB** Linux (`5.6 MB` + `1.8 MB`) | **5.8 MB** macOS (`4.3 MB` + `1.5 MB`) | 26 MB (`app.asar`) | **3.5×–4.5× smaller** |
-| **Self-Contained Package (Bundled Libs)** | **31–45 MB** Linux distro pkgs (**98 MB** universal AppImage w/ private glibc) | **45 MB** `.zip` / **61 MB** `.dmg` (incl. Qt 6 + ICU) | 341 MB unpacked (Electron) | **3.1× smaller** |
-| **iPad & iPhone App Store Download** | **3.8 MB** (Universal iOS, uses OS UIKit/Metal/PDFKit) | — | — | **Zero bundled runtime** |
+| **App Core Binaries (Excl. Runtime & Tailscale)** | **~13 MB** Linux / **~10 MB** macOS | **~5.5 MB** iOS (+ `~18–20 MB` TSNetKit) | 26 MB (`app.asar`) | **2.0×–4.7× smaller core** |
+| **Self-Contained Package (Bundled Libs + Tailscale)** | **28 MB** Win Setup / **62–63 MB** Linux (**114 MB** universal AppImage w/ private glibc) | **65 MB** `.zip` / **81 MB** `.dmg` (110–177 MB unpacked) | 341 MB unpacked (Electron) | **2.0×–3.1× smaller** |
+| **iPad & iPhone App Store Download** | **24.1 MB** (Universal iOS: `~5.5 MB` OS-native core + `~18 MB` TSNetKit) | — | — | **Zero WebView · OS native** |
 | **Quick Switcher (`Cmd/Ctrl+P`)** | **0.84 ms** (M4) / **1.49 ms** (Ryzen 7) | — | — | Sub-millisecond |
 | **Global Full-Text Search (1,134 `.md`)** | **2.76 ms** (M4) / **8.62 ms** (Ryzen 7) | — | — | Instant |
 | **Open EPUB 3 Book / Chapter Decode** | **0.31 ms** / **0.07 ms** (M4) | — | — | Pure native C++20 |
@@ -95,8 +95,8 @@ Measured on the **exact same 2,383-file / 1.88 GB local vault** (`1,134` Markdow
 | --- | --- | --- |
 | **macOS (Apple Silicon)** | Pure C++20 + Qt 6 + AppKit + PDFKit | Live Preview Markdown, Daily Notes + companion `.snb`, Books EPUB 2/3 & native PDF editor, mouse/KB `.snb` editing, `silex -cli` SSH viewer, tray background mTLS 1.3 sync |
 | **Linux (Wayland / X11)** | Pure C++20 + Qt 6 + PDFium | Full desktop parity, frameless native chrome, Fcitx5 CJK IME, `67 MB` systemd background sync daemon, `silex -cli` SSH viewer, DEB/RPM/Arch/AppImage/Nix |
-| **Windows 10/11 (x86_64)** | Pure C++20 + Qt 6 + PDFium + ConPTY | Full desktop parity, ConPTY `silex -cli` read-only viewer (`silex.com`), one-click Windows Defender Firewall allow, `silex://` QR handler, zero-UAC NSIS Setup (`21 MB`) & Portable ZIP (`28 MB`) |
-| **Android (arm64)** | Pure C++20 + Kotlin + OpenGL ES 3.0 + JNI | Full S Pen handwriting with layers, Live Preview Markdown + companion `.snb`, Niagara Daily Journal Index, Books EPUB/PDF, Gallery & QR/LAN mTLS 1.3 sync (`9.4 MB` signed APK) |
+| **Windows 10/11 (x86_64)** | Pure C++20 + Qt 6 + PDFium + ConPTY | Full desktop parity, ConPTY `silex -cli` (`silex.com`), embedded Tailscale (`tsnetkit.dll`), one-click Windows Defender Firewall allow, `silex://` QR handler, zero-UAC NSIS Setup (`28 MB`) & Portable ZIP (`38 MB`) |
+| **Android (arm64)** | Pure C++20 + Kotlin + OpenGL ES 3.0 + JNI | Full S Pen handwriting with layers, Live Preview Markdown + companion `.snb`, Niagara Daily Journal Index, Books EPUB/PDF, native PDFium, Gallery & QR/LAN/Tailscale mTLS 1.3 sync (`~20 MB` Play / `36.6 MB` signed APK) |
 | **iPadOS (iPad)** | Pure C++20 + Swift + UIKit + Metal + TextKit 2 + PDFKit | Flagship Apple Pencil page-by-page handwriting (`~0%` idle CPU), Live Preview Markdown, Daily Notes + companion `.snb`, Books EPUB 3, PDF Pencil annotations, QR mTLS 1.3 sync |
 | **iOS (iPhone)** | Pure C++20 + Swift + UIKit + Metal + TextKit 2 + PDFKit | Compact one-handed Markdown, Daily Notes, Books EPUB 3, PDF & search, QR mTLS 1.3 sync; `.snb`/`.ilp` notebooks open safely in **view-only + PDF/`.xopp` export** mode |
 
@@ -191,23 +191,23 @@ We warmly encourage other Markdown editors, handwriting apps, sync tools, and co
 
 - **Headless SSH Terminal Viewer (`silex -cli`)**: Browse your entire vault locally or over SSH with zero X11/Wayland/AppKit dependency — strictly read-only, GUI-style mouse clicks + drag-to-copy (OSC 52 + local clipboard), retro D-Pad (`↑↓←→` + `Enter` + `Esc`), Books folder picker & EPUB TOC, SSH-probed two-layer graphics (Kitty native + pure-UTF-8 Sextant/Quadrant/Braille), and a 5-language collapsible Manual. See **[`spec/CLI.md`](spec/CLI.md)**.
 - **Product Website & Interactive Download Hub**: **[keithxc.github.io/silexnib](https://keithxc.github.io/silexnib/#download)**
-- **iPad & iPhone (Universal `3.8 MB`)**: Available on the **[Apple App Store](https://apps.apple.com/app/silexnib/id6839505185)** (listed as **SilexNib**; installs as **Silex**) — actual **`3.8 MB`** download (`3.6 MB` `.app` bundle, zero bundled runtime thanks to native iOS/iPadOS frameworks)
-- **Android (`arm64-v8a`, Android 8.0+ / API 26+)**: Pure-native Kotlin + OpenGL ES 3.0 + C++20 `libsilex_core` with S Pen handwriting, Live Preview Markdown, Niagara Daily Journal Index, Books EPUB/PDF, Gallery & Layers, and QR/LAN mTLS 1.3 sync:
-  - **Google Play Closed Testing (Beta, `8.0 MB`)**: **1)** Join the public **[Silex Android Testers Google Group](https://groups.google.com/g/silex-android-testers)** → **2)** Opt in and install **[Silex on Google Play](https://play.google.com/apps/testing/com.keithxc.silex)**
-  - **Direct Signed APK (`9.4 MB`)**: Download **`Silex-<ver>-android-arm64.apk`** from **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)**
+- **iPad & iPhone (Universal `24.1 MB`)**: Available on the **[Apple App Store](https://apps.apple.com/app/silexnib/id6839505185)** (listed as **SilexNib**; installs as **Silex**) — actual **`24.1 MB`** download (`~5.5 MB` pure-native UIKit/Metal/PDFKit app core with zero WebView + `~18 MB` optional built-in Tailscale `TSNetKit`)
+- **Android (`arm64-v8a`, Android 8.0+ / API 26+)**: Pure-native Kotlin + OpenGL ES 3.0 + C++20 `libsilex_core` + native PDFium + embedded Tailscale with S Pen handwriting, Live Preview Markdown, Niagara Daily Journal Index, Books EPUB/PDF, Gallery & Layers, and QR/LAN/Tailscale mTLS 1.3 sync:
+  - **Google Play Closed Testing (Beta, `~20 MB`)**: **1)** Join the public **[Silex Android Testers Google Group](https://groups.google.com/g/silex-android-testers)** → **2)** Opt in and install **[Silex on Google Play](https://play.google.com/apps/testing/com.keithxc.silex)**
+  - **Direct Signed APK (`36.6 MB`)**: Download **`Silex-<ver>-android-arm64.apk`** from **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)**
 - **macOS (Apple Silicon, macOS 14+)**:
   - **Homebrew Cask** (installs signed & notarized `Silex.app` plus `silex` and `silex-syncd` CLI commands):
     ```bash
     brew install --cask keithxc/tap/silex
     ```
-  - **Direct Download**: Signed & notarized self-contained `.dmg` (`61 MB`) or `.zip` (`45 MB`) from **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)** — app core is **`5.8 MB`** (`4.3 MB` `silex` + `1.5 MB` `silex-syncd`); the rest bundles Qt 6 & ICU for zero-dependency macOS compatibility
-- **Windows 10/11 (x86_64)**: Download per-user NSIS Setup **`Silex-<ver>-windows-x86_64-setup.exe`** (`21 MB`, zero UAC, adds User `PATH` & `silex://` handler) or self-contained **`Silex-<ver>-windows-x86_64-portable.zip`** (`28 MB`) from **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)** — includes `silex.exe` GUI, `silex.com` / `silex-cli.exe` ConPTY terminal viewer, `silex-syncd.exe`, PDFium, and one-click Windows Defender Firewall allow
-- **Linux (x86_64)**: Download self-contained cross-distro packages from **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)** — app core is **`7.5 MB`** (`5.6 MB` `silex` + `1.8 MB` `silex-syncd`); native packages (`31–45 MB`, `glibc >= 2.39`) bundle Qt 6, PDFium, and ICU, while the Universal AppImage (`98 MB`) additionally bundles private glibc & Mesa via `sharun` for older & newer distros alike (verified on Ubuntu 18.04 / 22.04+):
-  - **Universal AppImage (any x86_64 distro)**: `Silex-<ver>-x86_64.AppImage` (`98 MB`, self-contained private glibc via `sharun`, `chmod +x` and run)
-  - **Debian / Ubuntu / Mint / Pop!_OS**: `silex_<ver>_amd64.deb` (`45 MB`, `sudo apt install ./silex_<ver>_amd64.deb`)
-  - **Fedora / openSUSE / RHEL / Bazzite**: `silex-<ver>.x86_64.rpm` (`45 MB`, `sudo dnf install ./silex-<ver>.x86_64.rpm`)
-  - **Arch / CachyOS / Manjaro**: `silex-<ver>-x86_64.pkg.tar.zst` (`43 MB`, `sudo pacman -U ./silex-<ver>-x86_64.pkg.tar.zst`)
-  - **Portable tarball**: `silex-<ver>-linux-x86_64.tar.gz` (`43 MB`)
+  - **Direct Download**: Signed & notarized self-contained `.dmg` (`81 MB`) or `.zip` (`65 MB`) from **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)** — bundles Qt 6, ICU, and embedded Tailscale (`TSNetKit`) for zero-dependency macOS compatibility
+- **Windows 10/11 (x86_64)**: Download per-user NSIS Setup **`Silex-<ver>-windows-x86_64-setup.exe`** (`28 MB`, zero UAC, adds User `PATH` & `silex://` handler) or self-contained **`Silex-<ver>-windows-x86_64-portable.zip`** (`38 MB`) from **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)** — includes `silex.exe` GUI, `silex.com` / `silex-cli.exe` ConPTY terminal workbench, `silex-syncd.exe`, PDFium, shared `tsnetkit.dll`, and one-click Windows Defender Firewall allow
+- **Linux (x86_64)**: Download self-contained cross-distro packages from **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)** — native packages (`62–63 MB`, `glibc >= 2.39`) bundle Qt 6, PDFium, ICU, and embedded Tailscale (`TSNetKit`), while the Universal AppImage (`114 MB`) additionally bundles private glibc & Mesa via `sharun` for older & newer distros alike (verified on Ubuntu 18.04 / 22.04+):
+  - **Universal AppImage (any x86_64 distro)**: `Silex-<ver>-x86_64.AppImage` (`114 MB`, self-contained private glibc via `sharun`, `chmod +x` and run)
+  - **Debian / Ubuntu / Mint / Pop!_OS**: `silex_<ver>_amd64.deb` (`63 MB`, `sudo apt install ./silex_<ver>_amd64.deb`)
+  - **Fedora / openSUSE / RHEL / Bazzite**: `silex-<ver>.x86_64.rpm` (`63 MB`, `sudo dnf install ./silex-<ver>.x86_64.rpm`)
+  - **Arch / CachyOS / Manjaro**: `silex-<ver>-x86_64.pkg.tar.zst` (`62 MB`, `sudo pacman -U ./silex-<ver>-x86_64.pkg.tar.zst`)
+  - **Portable tarball**: `silex-<ver>-linux-x86_64.tar.gz` (`62 MB`)
 - **NixOS / nix-darwin / Home Manager (Prebuilt Binary Flake)**:
   ```bash
   # Run directly without compiling from source
