@@ -9,14 +9,14 @@
     let
       release = builtins.fromJSON (builtins.readFile ./release.json);
 
-      mkLinuxPkg = pkgs:
+      mkLinuxPkg = pkgs: artifact: platform:
         pkgs.stdenvNoCC.mkDerivation rec {
           pname = "silex";
           version = release.version;
 
           src = pkgs.fetchurl {
-            url = release.linux_x86_64.url;
-            hash = release.linux_x86_64.hash;
+            url = artifact.url;
+            hash = artifact.hash;
           };
 
           nativeBuildInputs = [
@@ -64,7 +64,7 @@
             description = "Pure-native Markdown knowledge base, daily notes, PDF viewer & physical handwriting notebook";
             homepage = "https://keithxc.github.io/silexnib/";
             license = pkgs.lib.licenses.unfreeRedistributable;
-            platforms = [ "x86_64-linux" ];
+            platforms = [ platform ];
             mainProgram = "silex";
           };
         };
@@ -120,7 +120,7 @@
               system = "x86_64-linux";
               config.allowUnfree = true;
             };
-            pkg = mkLinuxPkg pkgs;
+            pkg = mkLinuxPkg pkgs release.linux_x86_64 "x86_64-linux";
           in {
             default = pkg;
             silex = pkg;
@@ -137,7 +137,19 @@
             default = pkg;
             silex = pkg;
           };
-      };
+      } // (if release ? linux_arm64 then {
+        aarch64-linux =
+          let
+            pkgs = import nixpkgs {
+              system = "aarch64-linux";
+              config.allowUnfree = true;
+            };
+            pkg = mkLinuxPkg pkgs release.linux_arm64 "aarch64-linux";
+          in {
+            default = pkg;
+            silex = pkg;
+          };
+      } else {});
 
       nixosModules = rec {
         silex = import ./nix/nixos-module.nix { inherit self; };

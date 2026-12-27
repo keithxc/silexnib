@@ -402,7 +402,7 @@
             <p data-i18n="qs.c1Desc">Pick an existing folder, create a vault anywhere with live full-path preview, pull from another device, or open the illustrated Demo Vault — and return anytime via Close Current Vault in Settings.</p>
           </div>
           <div class="info-card">
-            <span class="tag" data-i18n="qs.c2Tag">Windows 10/11 · x86_64</span>
+            <span class="tag" data-i18n="qs.c2Tag">Windows 10/11 · x64 &amp; ARM64</span>
             <h3 data-i18n="qs.c2Title">Full Native Windows &amp; ConPTY CLI</h3>
             <p data-i18n="qs.c2Desc">Ships as a zero-UAC per-user NSIS installer (28 MB) and self-contained Portable ZIP (38 MB) with PDFium, embedded Tailscale, ConPTY silex -cli, UTF-8 NTFS safety, and automatic one-click Windows Defender Firewall allow.</p>
           </div>
@@ -760,32 +760,32 @@
               <div class="panel-inner">
                 <div class="dl-grid">
                   <div class="dl-card">
-                    <h4>Debian / Ubuntu / Pop!_OS <span class="dl-meta">.deb · 63 MB</span></h4>
-                    <p>Self-contained x86_64 package (<code>glibc &gt;= 2.39</code>): bundled Qt 6, PDFium, embedded Tailscale &amp; ICU so every modern distro runs cleanly.</p>
+                    <h4>Debian / Ubuntu / Pop!_OS <span class="dl-meta">.deb · x64 63 MB · ARM64 61 MB</span></h4>
+                    <p>Self-contained <code>amd64</code> &amp; <code>arm64</code> packages (<code>glibc &gt;= 2.39</code>): bundled Qt 6, PDFium, embedded Tailscale &amp; ICU so every modern distro runs cleanly.</p>
                     <div class="cmd-box">
-                      <code>sudo apt install ./silex_*_amd64.deb</code>
+                      <code>sudo apt install ./silex_*_{amd64,arm64}.deb</code>
                       <button type="button" class="copy-btn" data-copy="sudo apt install ./silex_*_amd64.deb" data-i18n="dl.copy">Copy</button>
                     </div>
                   </div>
                   <div class="dl-card">
-                    <h4>Fedora / openSUSE / Bazzite <span class="dl-meta">.rpm · 63 MB</span></h4>
-                    <p>Self-contained Wayland Qt 6 + PDFium + embedded Tailscale RPM package with bundled cross-distro runtime libs.</p>
+                    <h4>Fedora / openSUSE / Bazzite <span class="dl-meta">.rpm · x64 63 MB · ARM64 61 MB</span></h4>
+                    <p>Self-contained Wayland Qt 6 + PDFium + embedded Tailscale RPM packages for <code>x86_64</code> and <code>aarch64</code>.</p>
                     <div class="cmd-box">
-                      <code>sudo dnf install ./silex-*.x86_64.rpm</code>
+                      <code>sudo dnf install ./silex-*.{x86_64,aarch64}.rpm</code>
                       <button type="button" class="copy-btn" data-copy="sudo dnf install ./silex-*.x86_64.rpm" data-i18n="dl.copy">Copy</button>
                     </div>
                   </div>
                   <div class="dl-card">
-                    <h4>Arch / CachyOS / Manjaro <span class="dl-meta">.pkg.tar.zst · 62 MB</span></h4>
-                    <p>Self-contained pacman archive (bundled Qt 6 / PDFium / embedded Tailscale) ready for Hyprland, KDE Plasma, and GNOME.</p>
+                    <h4>Arch / Arch ARM / CachyOS / Manjaro <span class="dl-meta">.pkg.tar.zst · 62 / 59 MB</span></h4>
+                    <p>Self-contained pacman archives (<code>x86_64</code> &amp; <code>aarch64</code>, bundled Qt 6 / PDFium / embedded Tailscale) ready for Hyprland, KDE Plasma, and GNOME.</p>
                     <div class="cmd-box">
-                      <code>sudo pacman -U ./silex-*-x86_64.pkg.tar.zst</code>
+                      <code>sudo pacman -U ./silex-*-{x86_64,aarch64}.pkg.tar.zst</code>
                       <button type="button" class="copy-btn" data-copy="sudo pacman -U ./silex-*-x86_64.pkg.tar.zst" data-i18n="dl.copy">Copy</button>
                     </div>
                   </div>
                   <div class="dl-card">
-                    <h4>Universal AppImage (114 MB) &amp; Portable Archive <span class="dl-meta">Portable</span></h4>
-                    <p>Self-contained AppImage (<code>114 MB</code> w/ private glibc via <code>sharun</code> — runs on Ubuntu 18.04 / 22.04+ &amp; any x86_64 distro) or portable <code>.tar.gz</code> (<code>62 MB</code>).</p>
+                    <h4>Universal AppImage &amp; Portable Archive <span class="dl-meta">x86_64 &amp; aarch64</span></h4>
+                    <p>Self-contained AppImage (<code>114 MB</code> x64 / <code>111 MB</code> ARM64 w/ private glibc via <code>sharun</code> — runs on Ubuntu 22.04+ &amp; any distro) or portable <code>.tar.gz</code> (<code>62 MB</code> / <code>59 MB</code>).</p>
                     <a class="btn primary" href="https://github.com/keithxc/silexnib/releases/latest" data-i18n="dl.releasesBtn">Browse All GitHub Releases</a>
                   </div>
                 </div>
@@ -797,13 +797,13 @@
               <div class="panel-inner">
                 <div class="dl-grid">
                   <div class="dl-card">
-                    <h4>Windows 10/11 Installer <span class="dl-meta">.exe · 28 MB</span></h4>
-                    <p>Per-user NSIS Setup (zero UAC required) with Start Menu entry, User <code>PATH</code>, <code>silex://</code> QR protocol handler, one-click Defender Firewall allow, embedded Tailscale, and full Qt 6 + PDFium runtime.</p>
+                    <h4>Windows 10/11 Installer <span class="dl-meta">.exe · x64 28 MB · ARM64 31 MB</span></h4>
+                    <p>Per-user NSIS Setup for <code>x86_64</code> and native <code>ARM64</code> (zero UAC required) with Start Menu entry, User <code>PATH</code>, <code>silex://</code> QR protocol handler, one-click Defender Firewall allow, embedded Tailscale, and full Qt 6 + PDFium runtime.</p>
                     <a class="btn primary" href="https://github.com/keithxc/silexnib/releases/latest">Download Windows Setup .exe</a>
                   </div>
                   <div class="dl-card">
-                    <h4>Windows Portable Archive <span class="dl-meta">.zip · 38 MB</span></h4>
-                    <p>Extract and run anywhere: <code>silex.exe</code> GUI, <code>silex.com</code> / <code>silex-cli.exe</code> ConPTY terminal workbench, embedded Tailscale, and <code>silex-syncd.exe</code> with zero system dependencies.</p>
+                    <h4>Windows Portable Archive <span class="dl-meta">.zip · x64 38 MB · ARM64 47 MB</span></h4>
+                    <p>Extract and run anywhere on <code>x86_64</code> or <code>ARM64</code>: <code>silex.exe</code> GUI, <code>silex.com</code> / <code>silex-cli.exe</code> ConPTY terminal workbench, embedded Tailscale, and <code>silex-syncd.exe</code> with zero system dependencies.</p>
                     <a class="btn" href="https://github.com/keithxc/silexnib/releases/latest">Download Portable .zip</a>
                   </div>
                   <div class="dl-card">
@@ -824,7 +824,7 @@
                 <div class="dl-grid">
                   <div class="dl-card">
                     <h4>Instant Prebuilt Binary Run <span class="dl-meta">Flake</span></h4>
-                    <p>Fetches verified release binaries directly with zero local C++/Qt compilation on both <code>x86_64-linux</code> and <code>aarch64-darwin</code>.</p>
+                    <p>Fetches verified release binaries directly with zero local C++/Qt compilation on <code>x86_64-linux</code>, <code>aarch64-linux</code>, and <code>aarch64-darwin</code>.</p>
                     <div class="cmd-box">
                       <code>nix run github:keithxc/silexnib</code>
                       <button type="button" class="copy-btn" data-copy="nix run github:keithxc/silexnib" data-i18n="dl.copy">Copy</button>

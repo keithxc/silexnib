@@ -152,14 +152,14 @@ Silex 應用程式免費提供使用（程式碼不開源），但**底層手寫
 - **macOS（Apple Silicon，macOS 14+）**：
   - **Homebrew Cask**（自動安裝已簽章公證的 `Silex.app` 與 `silex` / `silex-syncd` 命令列工具）：`brew install --cask keithxc/tap/silex`
   - **直接下載**：前往 **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)** 下載已簽章公證的離線獨立包 `.dmg`（`81 MB`）或 `.zip`（`65 MB`）（內建 Qt 6、ICU 與 Tailscale 遠端同步）
-- **Windows 10/11（x86_64）**：前往 **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)** 下載免權限安裝包 `Silex-<ver>-windows-x86_64-setup.exe`（`28 MB`，自動加入 `PATH` 與 `silex://` 協定）或免安裝可攜壓縮包 `Silex-<ver>-windows-x86_64-portable.zip`（`38 MB`），內建 ConPTY `silex -cli`、共享 `tsnetkit.dll` 與 Windows 防火牆一鍵放行
-- **Linux（x86_64）**：前往 **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)** 下載各發行版獨立包（發行版套件 `62–63 MB` 適用 `glibc >= 2.39`，內建 Qt 6、PDFium、ICU 與 Tailscale；通用 AppImage `114 MB` 另透過 `sharun` 內建私有 glibc，已實測相容 Ubuntu 18.04 / 22.04+）：
-  - **通用單檔 AppImage（全 x86_64 發行版）**：`Silex-<ver>-x86_64.AppImage`（`114 MB`，自包含私有 glibc）
-  - **Debian / Ubuntu / Mint / Pop!_OS**：`silex_<ver>_amd64.deb`（`63 MB`）
-  - **Fedora / openSUSE / RHEL / Bazzite**：`silex-<ver>.x86_64.rpm`（`63 MB`）
-  - **Arch / CachyOS / Manjaro**：`silex-<ver>-x86_64.pkg.tar.zst`（`62 MB`）
-  - **可攜壓縮包**：`silex-<ver>-linux-x86_64.tar.gz`（`62 MB`）
-- **NixOS / nix-darwin / Home Manager（預編譯二進位 Flake）**：`nix run github:keithxc/silexnib`（並提供 `nixosModules.silex`、`darwinModules.silex` 與 `homeManagerModules.silex`）
+- **Windows 10/11（`x86_64` 與 `ARM64`）**：前往 **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)** 下載免權限安裝包 `Silex-<ver>-windows-{x86_64,arm64}-setup.exe`（x64 `28 MB` / ARM64 `31 MB`，自動加入 `PATH` 與 `silex://` 協定）或免安裝可攜壓縮包 `Silex-<ver>-windows-{x86_64,arm64}-portable.zip`（x64 `38 MB` / ARM64 `47 MB`），內建 ConPTY `silex -cli`、共享 `tsnetkit.dll` 與 Windows 防火牆一鍵放行
+- **Linux（`x86_64` 與 `aarch64` / ARM64）**：前往 **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)** 下載各發行版獨立包（發行版套件 x86_64 `62–63 MB` / ARM64 `59–61 MB`，適用 `glibc >= 2.39`，內建 Qt 6、PDFium、ICU 與 Tailscale；通用 AppImage x86_64 `114 MB` / ARM64 `111 MB` 另透過 `sharun` 內建私有 glibc，已實測相容 Ubuntu 22.04+）：
+  - **通用單檔 AppImage（全 `x86_64` / `aarch64` 發行版）**：`Silex-<ver>-{x86_64,aarch64}.AppImage`（`114 MB` / `111 MB`，自包含私有 glibc）
+  - **Debian / Ubuntu / Mint / Pop!_OS**：`silex_<ver>_{amd64,arm64}.deb`（`63 MB` / `61 MB`）
+  - **Fedora / openSUSE / RHEL / Bazzite**：`silex-<ver>.{x86_64,aarch64}.rpm`（`63 MB` / `61 MB`）
+  - **Arch / Arch Linux ARM / CachyOS / Manjaro**：`silex-<ver>-{x86_64,aarch64}.pkg.tar.zst`（`62 MB` / `59 MB`）
+  - **可攜壓縮包**：`silex-<ver>-linux-{x86_64,aarch64}.tar.gz`（`62 MB` / `59 MB`）
+- **NixOS / nix-darwin / Home Manager（預編譯二進位 Flake，支援 `x86_64-linux`、`aarch64-linux`、`aarch64-darwin`）**：`nix run github:keithxc/silexnib`（並提供 `nixosModules.silex`、`darwinModules.silex` 與 `homeManagerModules.silex`）
 - **授權與第三方聲明**：閉源免費軟體（[LICENSE](../LICENSE)），第三方開源元件聲明（含動態連結 Qt 6 LGPL-3.0 與 PDFium Apache-2.0/BSD-3-Clause）見 [THIRD_PARTY_LICENSES.md](../THIRD_PARTY_LICENSES.md)
 - **隱私權政策**：[https://keithxc.github.io/silexnib/privacy.html](https://keithxc.github.io/silexnib/privacy.html)
 - **問題回報與建議**：[GitHub Issues](https://github.com/keithxc/silexnib/issues)

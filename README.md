@@ -94,8 +94,8 @@ Measured on the **exact same 2,383-file / 1.88 GB local vault** (`1,134` Markdow
 | Platform | Engine | Capabilities |
 | --- | --- | --- |
 | **macOS (Apple Silicon)** | Pure C++20 + Qt 6 + AppKit + PDFKit | Live Preview Markdown, Daily Notes + companion `.snb`, Books EPUB 2/3 & native PDF editor, mouse/KB `.snb` editing, `silex -cli` SSH viewer, tray background mTLS 1.3 sync |
-| **Linux (Wayland / X11)** | Pure C++20 + Qt 6 + PDFium | Full desktop parity, frameless native chrome, Fcitx5 CJK IME, `67 MB` systemd background sync daemon, `silex -cli` SSH viewer, DEB/RPM/Arch/AppImage/Nix |
-| **Windows 10/11 (x86_64)** | Pure C++20 + Qt 6 + PDFium + ConPTY | Full desktop parity, ConPTY `silex -cli` (`silex.com`), embedded Tailscale (`tsnetkit.dll`), one-click Windows Defender Firewall allow, `silex://` QR handler, zero-UAC NSIS Setup (`28 MB`) & Portable ZIP (`38 MB`) |
+| **Linux (Wayland / X11 · x86_64 & ARM64)** | Pure C++20 + Qt 6 + PDFium | Full desktop parity, frameless native chrome, Fcitx5 CJK IME, `67 MB` systemd background sync daemon, `silex -cli` SSH viewer, DEB/RPM/Arch/AppImage/Nix (`x86_64` & `aarch64`) |
+| **Windows 10/11 (x86_64 & ARM64)** | Pure C++20 + Qt 6 + PDFium + ConPTY | Full desktop parity, ConPTY `silex -cli` (`silex.com`), embedded Tailscale (`tsnetkit.dll`), one-click Windows Defender Firewall allow, `silex://` QR handler, zero-UAC NSIS Setup (`28 MB` x64 / `31 MB` ARM64) & Portable ZIP (`38 MB` x64 / `47 MB` ARM64) |
 | **Android (arm64)** | Pure C++20 + Kotlin + OpenGL ES 3.0 + JNI | Full S Pen handwriting with layers, Live Preview Markdown + companion `.snb`, Niagara Daily Journal Index, Books EPUB/PDF, native PDFium, Gallery & QR/LAN/Tailscale mTLS 1.3 sync (`~20 MB` Play / `36.6 MB` signed APK) |
 | **iPadOS (iPad)** | Pure C++20 + Swift + UIKit + Metal + TextKit 2 + PDFKit | Flagship Apple Pencil page-by-page handwriting (`~0%` idle CPU), Live Preview Markdown, Daily Notes + companion `.snb`, Books EPUB 3, PDF Pencil annotations, QR mTLS 1.3 sync |
 | **iOS (iPhone)** | Pure C++20 + Swift + UIKit + Metal + TextKit 2 + PDFKit | Compact one-handed Markdown, Daily Notes, Books EPUB 3, PDF & search, QR mTLS 1.3 sync; `.snb`/`.ilp` notebooks open safely in **view-only + PDF/`.xopp` export** mode |
@@ -201,14 +201,14 @@ We warmly encourage other Markdown editors, handwriting apps, sync tools, and co
     brew install --cask keithxc/tap/silex
     ```
   - **Direct Download**: Signed & notarized self-contained `.dmg` (`81 MB`) or `.zip` (`65 MB`) from **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)** — bundles Qt 6, ICU, and embedded Tailscale (`TSNetKit`) for zero-dependency macOS compatibility
-- **Windows 10/11 (x86_64)**: Download per-user NSIS Setup **`Silex-<ver>-windows-x86_64-setup.exe`** (`28 MB`, zero UAC, adds User `PATH` & `silex://` handler) or self-contained **`Silex-<ver>-windows-x86_64-portable.zip`** (`38 MB`) from **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)** — includes `silex.exe` GUI, `silex.com` / `silex-cli.exe` ConPTY terminal workbench, `silex-syncd.exe`, PDFium, shared `tsnetkit.dll`, and one-click Windows Defender Firewall allow
-- **Linux (x86_64)**: Download self-contained cross-distro packages from **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)** — native packages (`62–63 MB`, `glibc >= 2.39`) bundle Qt 6, PDFium, ICU, and embedded Tailscale (`TSNetKit`), while the Universal AppImage (`114 MB`) additionally bundles private glibc & Mesa via `sharun` for older & newer distros alike (verified on Ubuntu 18.04 / 22.04+):
-  - **Universal AppImage (any x86_64 distro)**: `Silex-<ver>-x86_64.AppImage` (`114 MB`, self-contained private glibc via `sharun`, `chmod +x` and run)
-  - **Debian / Ubuntu / Mint / Pop!_OS**: `silex_<ver>_amd64.deb` (`63 MB`, `sudo apt install ./silex_<ver>_amd64.deb`)
-  - **Fedora / openSUSE / RHEL / Bazzite**: `silex-<ver>.x86_64.rpm` (`63 MB`, `sudo dnf install ./silex-<ver>.x86_64.rpm`)
-  - **Arch / CachyOS / Manjaro**: `silex-<ver>-x86_64.pkg.tar.zst` (`62 MB`, `sudo pacman -U ./silex-<ver>-x86_64.pkg.tar.zst`)
-  - **Portable tarball**: `silex-<ver>-linux-x86_64.tar.gz` (`62 MB`)
-- **NixOS / nix-darwin / Home Manager (Prebuilt Binary Flake)**:
+- **Windows 10/11 (`x86_64` & `ARM64`)**: Download per-user NSIS Setup **`Silex-<ver>-windows-{x86_64,arm64}-setup.exe`** (`28 MB` x64 / `31 MB` ARM64, zero UAC, adds User `PATH` & `silex://` handler) or self-contained **`Silex-<ver>-windows-{x86_64,arm64}-portable.zip`** (`38 MB` x64 / `47 MB` ARM64) from **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)** — includes `silex.exe` GUI, `silex.com` / `silex-cli.exe` ConPTY terminal workbench, `silex-syncd.exe`, PDFium, shared `tsnetkit.dll`, and one-click Windows Defender Firewall allow
+- **Linux (`x86_64` & `aarch64` / ARM64)**: Download self-contained cross-distro packages from **[GitHub Releases](https://github.com/keithxc/silexnib/releases/latest)** — native packages (`62–63 MB` x86_64 / `59–61 MB` ARM64, `glibc >= 2.39`) bundle Qt 6, PDFium, ICU, and embedded Tailscale (`TSNetKit`), while the Universal AppImage (`114 MB` x86_64 / `111 MB` ARM64) additionally bundles private glibc & Mesa via `sharun` for older & newer distros alike (verified on Ubuntu 22.04+):
+  - **Universal AppImage (any `x86_64` or `aarch64` distro)**: `Silex-<ver>-{x86_64,aarch64}.AppImage` (`114 MB` / `111 MB`, self-contained private glibc via `sharun`, `chmod +x` and run)
+  - **Debian / Ubuntu / Mint / Pop!_OS**: `silex_<ver>_{amd64,arm64}.deb` (`63 MB` / `61 MB`)
+  - **Fedora / openSUSE / RHEL / Bazzite**: `silex-<ver>.{x86_64,aarch64}.rpm` (`63 MB` / `61 MB`)
+  - **Arch / Arch Linux ARM / CachyOS / Manjaro**: `silex-<ver>-{x86_64,aarch64}.pkg.tar.zst` (`62 MB` / `59 MB`)
+  - **Portable tarball**: `silex-<ver>-linux-{x86_64,aarch64}.tar.gz` (`62 MB` / `59 MB`)
+- **NixOS / nix-darwin / Home Manager (Prebuilt Binary Flake — `x86_64-linux`, `aarch64-linux`, `aarch64-darwin`)**:
   ```bash
   # Run directly without compiling from source
   nix run github:keithxc/silexnib
