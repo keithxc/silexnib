@@ -57,12 +57,22 @@ typedef struct snb_deleted_page {
     uint64_t deleted_hlc_ms;
 } snb_deleted_page;
 
+typedef enum snb_paper_preset {
+    SNB_PRESET_A5          = 0, /* 420 x 595 pt (148 x 210 mm, physical planner default) */
+    SNB_PRESET_B5          = 1, /* 499 x 709 pt (176 x 250 mm) */
+    SNB_PRESET_A4          = 2, /* 595 x 842 pt (210 x 297 mm) */
+    SNB_PRESET_IPAD_3X4    = 3, /* 768 x 1024 pt (3:4 full-screen) */
+    SNB_PRESET_SQUARE_1X1  = 4, /* 768 x 768 pt (1:1 Gallery square canvas) */
+    SNB_PRESET_CANVAS_4X3  = 5, /* 1024 x 768 pt (4:3 Gallery landscape canvas) */
+    SNB_PRESET_CANVAS_16X9 = 6  /* 1280 x 720 pt (16:9 Gallery widescreen canvas) */
+} snb_paper_preset;
+
 typedef struct snb_manifest {
     uint32_t          version;
     char             *id;
     char             *title;
     char             *cover_color;
-    char             *default_preset;      /* "A5", "B5", "A4", "iPad3x4" */
+    char             *default_preset;      /* "A5", "B5", "A4", "iPad3x4", "Square1x1", "Canvas4x3", "Canvas16x9" */
     bool              default_landscape;
     char             *default_paper_style; /* "grid", "ruled", "dotted", "blank" */
     uint32_t          default_bg_argb;
@@ -73,6 +83,10 @@ typedef struct snb_manifest {
     uint32_t          deleted_count;
 } snb_manifest;
 
+SNB_API const char      *snb_preset_name(snb_paper_preset preset);
+SNB_API snb_paper_preset snb_parse_preset(const char *name);
+SNB_API bool             snb_preset_dimensions_pt(snb_paper_preset preset, bool landscape,
+                                                  float *out_width_pt, float *out_height_pt);
 SNB_API bool       snb_is_safe_page_rel_file(const char *rel_file);
 SNB_API void       snb_manifest_init(snb_manifest *m);
 SNB_API void       snb_manifest_free(snb_manifest *m);
@@ -125,6 +139,63 @@ static int snb__stricmp_ascii(const char *a, const char *b) {
         if (ca != cb) return ca - cb;
     }
     return tolower((unsigned char)*a) - tolower((unsigned char)*b);
+}
+
+SNB_API const char *snb_preset_name(snb_paper_preset preset) {
+    switch (preset) {
+        case SNB_PRESET_A5:          return "A5";
+        case SNB_PRESET_B5:          return "B5";
+        case SNB_PRESET_A4:          return "A4";
+        case SNB_PRESET_IPAD_3X4:    return "iPad3x4";
+        case SNB_PRESET_SQUARE_1X1:  return "Square1x1";
+        case SNB_PRESET_CANVAS_4X3:  return "Canvas4x3";
+        case SNB_PRESET_CANVAS_16X9: return "Canvas16x9";
+    }
+    return "A5";
+}
+
+SNB_API snb_paper_preset snb_parse_preset(const char *name) {
+    if (!name) return SNB_PRESET_A5;
+    if (snb__stricmp_ascii(name, "b5") == 0) return SNB_PRESET_B5;
+    if (snb__stricmp_ascii(name, "a4") == 0) return SNB_PRESET_A4;
+    if (snb__stricmp_ascii(name, "ipad3x4") == 0 || snb__stricmp_ascii(name, "ipad") == 0) return SNB_PRESET_IPAD_3X4;
+    if (snb__stricmp_ascii(name, "square1x1") == 0 || strcmp(name, "1:1") == 0 ||
+        snb__stricmp_ascii(name, "square") == 0) return SNB_PRESET_SQUARE_1X1;
+    if (snb__stricmp_ascii(name, "canvas4x3") == 0 || strcmp(name, "4:3") == 0) return SNB_PRESET_CANVAS_4X3;
+    if (snb__stricmp_ascii(name, "canvas16x9") == 0 || strcmp(name, "16:9") == 0) return SNB_PRESET_CANVAS_16X9;
+    return SNB_PRESET_A5;
+}
+
+SNB_API bool snb_preset_dimensions_pt(snb_paper_preset preset, bool landscape,
+                                      float *out_width_pt, float *out_height_pt) {
+    float w = 420.0f, h = 595.0f;
+    bool ok = true;
+    switch (preset) {
+        case SNB_PRESET_A5:          w = 420.0f; h = 595.0f; break;
+        case SNB_PRESET_B5:          w = 499.0f; h = 709.0f; break;
+        case SNB_PRESET_A4:          w = 595.0f; h = 842.0f; break;
+        case SNB_PRESET_IPAD_3X4:    w = 768.0f; h = 1024.0f; break;
+        case SNB_PRESET_SQUARE_1X1:
+            if (out_width_pt)  *out_width_pt  = 768.0f;
+            if (out_height_pt) *out_height_pt = 768.0f;
+            return true;
+        case SNB_PRESET_CANVAS_4X3:
+            /* Landscape by default (1024x768); setting landscape=true rotates to 768x1024 */
+            if (out_width_pt)  *out_width_pt  = landscape ? 768.0f : 1024.0f;
+            if (out_height_pt) *out_height_pt = landscape ? 1024.0f : 768.0f;
+            return true;
+        case SNB_PRESET_CANVAS_16X9:
+            /* Widescreen by default (1280x720); setting landscape=true rotates to 720x1280 */
+            if (out_width_pt)  *out_width_pt  = landscape ? 720.0f : 1280.0f;
+            if (out_height_pt) *out_height_pt = landscape ? 1280.0f : 720.0f;
+            return true;
+        default:
+            ok = false;
+            break;
+    }
+    if (out_width_pt)  *out_width_pt  = landscape ? h : w;
+    if (out_height_pt) *out_height_pt = landscape ? w : h;
+    return ok;
 }
 
 SNB_API bool snb_is_safe_page_rel_file(const char *rel_file) {
@@ -285,12 +356,16 @@ static char *snb__parse_string(snb__jp *p) {
                 case 'u': {
                     uint32_t hi = 0;
                     if (!snb__parse_hex4(p, &hi)) { SNB_FREE(buf); return NULL; }
-                    if (hi >= 0xD800u && hi <= 0xDBFFu && p->pos + 6u <= p->len &&
-                        p->src[p->pos] == '\\' && p->src[p->pos + 1u] == 'u') {
+                    if (hi >= 0xD800u && hi <= 0xDBFFu) {
                         uint32_t lo = 0;
+                        if (p->pos + 6u > p->len || p->src[p->pos] != '\\' || p->src[p->pos + 1u] != 'u') {
+                            SNB_FREE(buf); return NULL;
+                        }
                         p->pos += 2u;
                         if (!snb__parse_hex4(p, &lo) || lo < 0xDC00u || lo > 0xDFFFu) { SNB_FREE(buf); return NULL; }
                         hi = 0x10000u + (((hi - 0xD800u) << 10) | (lo - 0xDC00u));
+                    } else if (hi >= 0xDC00u && hi <= 0xDFFFu) {
+                        SNB_FREE(buf); return NULL;
                     }
                     if (!snb__append_utf8(&buf, &len, &cap, hi)) { SNB_FREE(buf); return NULL; }
                     break;
@@ -692,10 +767,27 @@ static const snb_deleted_page *snb__find_del(const snb_deleted_page *arr, uint32
 }
 
 static bool snb__page_meta_wins(const snb_page_ref *cur, const snb_page_ref *cand) {
+    int c;
     if (cand->order_updated_hlc_ms != cur->order_updated_hlc_ms) {
         return cand->order_updated_hlc_ms > cur->order_updated_hlc_ms;
     }
-    return strcmp(cand->order_key, cur->order_key) > 0;
+    c = strcmp(cand->order_key ? cand->order_key : "", cur->order_key ? cur->order_key : "");
+    if (c != 0) return c > 0;
+    if (cand->created_hlc_ms != cur->created_hlc_ms) {
+        return cand->created_hlc_ms > cur->created_hlc_ms;
+    }
+    return strcmp(cand->file ? cand->file : "", cur->file ? cur->file : "") > 0;
+}
+
+static bool snb__manifest_meta_b_wins(const snb_manifest *a, const snb_manifest *b) {
+    int c;
+    if (b->updated_hlc_ms != a->updated_hlc_ms) return b->updated_hlc_ms > a->updated_hlc_ms;
+    if ((c = strcmp(b->title ? b->title : "", a->title ? a->title : "")) != 0) return c > 0;
+    if ((c = strcmp(b->cover_color ? b->cover_color : "", a->cover_color ? a->cover_color : "")) != 0) return c > 0;
+    if ((c = strcmp(b->default_preset ? b->default_preset : "", a->default_preset ? a->default_preset : "")) != 0) return c > 0;
+    if ((int)b->default_landscape != (int)a->default_landscape) return (int)b->default_landscape > (int)a->default_landscape;
+    if ((c = strcmp(b->default_paper_style ? b->default_paper_style : "", a->default_paper_style ? a->default_paper_style : "")) != 0) return c > 0;
+    return b->default_bg_argb > a->default_bg_argb;
 }
 
 SNB_API snb_status snb_manifest_merge(const snb_manifest *a, const snb_manifest *b, snb_manifest *out_merged) {
@@ -713,8 +805,7 @@ SNB_API snb_status snb_manifest_merge(const snb_manifest *a, const snb_manifest 
 
     memset(&res, 0, sizeof(res));
     res.version = SNB_VERSION;
-    if (b->updated_hlc_ms > a->updated_hlc_ms ||
-        (b->updated_hlc_ms == a->updated_hlc_ms && strcmp(b->title ? b->title : "", a->title ? a->title : "") > 0)) {
+    if (snb__manifest_meta_b_wins(a, b)) {
         meta_win = b; meta_other = a;
     } else {
         meta_win = a; meta_other = b;

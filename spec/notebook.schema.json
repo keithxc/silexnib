@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://keithxc.github.io/silexnib/spec/notebook.schema.json",
   "title": "Silex Notebook Manifest (notebook.json)",
-  "description": "Schema for <notebook>.snb/notebook.json (v1.1, CC0 1.0 Public Domain).",
+  "description": "Schema for <notebook>.snb/notebook.json (v1.2, CC0 1.0 Public Domain).",
   "type": "object",
   "required": ["format", "version", "id", "title", "pages"],
   "properties": {
@@ -28,7 +28,7 @@
     },
     "defaultPreset": {
       "type": "string",
-      "enum": ["A5", "B5", "A4", "iPad3x4"]
+      "enum": ["A5", "B5", "A4", "iPad3x4", "Square1x1", "Canvas4x3", "Canvas16x9"]
     },
     "defaultLandscape": {
       "type": "boolean",
