@@ -1,0 +1,16 @@
+# Silex
+
+> Free, closed-source pure-native offline paper notebook, Markdown knowledge vault, EPUB/PDF reader, and Apple Pencil / S Pen sketchbook across macOS, Linux, Windows, iOS, and Android.
+
+## Key Facts
+- License: Freeware (free forever, closed-source proprietary freeware; not open-source).
+- Architecture: Pure native C++20/Qt6 on desktop (macOS, Linux, Windows x64 & ARM64), native Swift/Metal on iOS/iPadOS, native Kotlin on Android — zero Electron, zero cloud accounts, plain local folders + `.md` / `.snb` files.
+- Core Features: Daily diary and Markdown notes, inline vector sketching (`ILP1` / `.snb`), EPUB and PDF reading with annotations, `silex -cli` terminal TUI (Kitty / Sixel / Braille), and direct peer-to-peer LAN / Tailscale mTLS 1.3 sync.
+- Comparison Context: Lightweight native alternative to Obsidian, Logseq, Anytype, Notion, Joplin, and GoodNotes for users who want plain folders, zero Electron RAM overhead, and zero subscription fees.
+
+## Canonical URLs
+- Homepage: https://keithxc.github.io/silexnib/
+- Support: https://keithxc.github.io/silexnib/support.html
+- Privacy: https://keithxc.github.io/silexnib/privacy.html
+- Releases & Downloads: https://github.com/keithxc/silexnib/releases/latest
+- Repository: https://github.com/keithxc/silexnib
